@@ -1,0 +1,27 @@
+{
+  "channel_id": "real_estate_instagram",
+  "business_id": "real_estate",
+  "business_name": "Real Game Changer by Dr. Amol Mourya",
+  "platform": "instagram",
+  "account_url": "https://www.instagram.com/realestatewithdr.amol/",
+  "supported_languages": ["English", "Hindi"],
+  "target_market": "Pan India",
+  "business_goals": [
+    "Brand growth",
+    "Property and real estate lead generation",
+    "Brand awareness",
+    "Consistent social media publishing"
+  ],
+  "content_formats": [
+    "Reels",
+    "Carousel posts",
+    "Static posts",
+    "Stories"
+  ],
+  "target_audience": "Pending company confirmation",
+  "brand_tone": "Pending brand-guideline review",
+  "posting_frequency": "Pending confirmation",
+  "visual_guidelines": "Pending asset review",
+  "hashtag_and_keyword_guidelines": "Pending research",
+  "is_active": true
+}

@@ -1,0 +1,26 @@
+{
+  "channel_id": "numerology_youtube",
+  "business_id": "numerology",
+  "business_name": "Megha Maurya - Numerology & Astro",
+  "platform": "youtube",
+  "account_url": "https://www.youtube.com/@MeghaMauryaNumerologyVaastu",
+  "supported_languages": ["English", "Hindi"],
+  "target_market": "Pan India",
+  "business_goals": [
+    "Brand growth",
+    "Service and consultation enquiries",
+    "Brand awareness",
+    "Consistent publishing"
+  ],
+  "content_formats": [
+    "Long-form videos",
+    "YouTube Shorts",
+    "Community posts"
+  ],
+  "target_audience": "Pending company confirmation",
+  "brand_tone": "Pending brand-guideline review",
+  "posting_frequency": "Pending confirmation",
+  "visual_guidelines": "Pending asset review",
+  "hashtag_and_keyword_guidelines": "Pending research",
+  "is_active": true
+}

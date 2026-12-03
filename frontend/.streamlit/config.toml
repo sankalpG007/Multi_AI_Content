@@ -1,0 +1,13 @@
+[theme]
+primaryColor = "#7C6BFF"
+backgroundColor = "#0B0F19"
+secondaryBackgroundColor = "#131926"
+textColor = "#F1F5F9"
+font = "sans serif"
+
+[server]
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false

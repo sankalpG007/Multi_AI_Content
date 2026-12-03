@@ -1,0 +1,26 @@
+{
+  "channel_id": "real_estate_youtube",
+  "business_id": "real_estate",
+  "business_name": "Real Game Changer by Dr. Amol Mourya",
+  "platform": "youtube",
+  "account_url": "https://www.youtube.com/@dramolmourya",
+  "supported_languages": ["English", "Hindi"],
+  "target_market": "Pan India",
+  "business_goals": [
+    "Brand growth",
+    "Property and real estate lead generation",
+    "Brand awareness",
+    "Consistent social media publishing"
+  ],
+  "content_formats": [
+    "Long-form videos",
+    "YouTube Shorts",
+    "Community posts"
+  ],
+  "target_audience": "Pending company confirmation",
+  "brand_tone": "Pending brand-guideline review",
+  "posting_frequency": "Pending confirmation",
+  "visual_guidelines": "Pending asset review",
+  "hashtag_and_keyword_guidelines": "Pending research",
+  "is_active": true
+}

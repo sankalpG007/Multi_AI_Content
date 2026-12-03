@@ -1,0 +1,27 @@
+{
+  "channel_id": "numerology_instagram",
+  "business_id": "numerology",
+  "business_name": "Megha Maurya - Numerology & Astro",
+  "platform": "instagram",
+  "account_url": "https://www.instagram.com/meghamaurya001/",
+  "supported_languages": ["English", "Hindi"],
+  "target_market": "Pan India",
+  "business_goals": [
+    "Brand growth",
+    "Service and consultation enquiries",
+    "Brand awareness",
+    "Consistent publishing"
+  ],
+  "content_formats": [
+    "Reels",
+    "Carousel posts",
+    "Static posts",
+    "Stories"
+  ],
+  "target_audience": "Pending company confirmation",
+  "brand_tone": "Pending brand-guideline review",
+  "posting_frequency": "Pending confirmation",
+  "visual_guidelines": "Pending asset review",
+  "hashtag_and_keyword_guidelines": "Pending research",
+  "is_active": true
+}

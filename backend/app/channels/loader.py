@@ -1,0 +1,28 @@
+"""Shared loader for channel profile JSON files."""
+
+import json
+from typing import Dict, Iterable, Literal
+
+from app.config import DATA_DIR
+from app.schemas.channel import ChannelProfileSchema
+
+CHANNEL_PROFILES_DIR = DATA_DIR / "channel_profiles"
+
+
+def load_channel_profiles(
+    channel_ids: Iterable[str],
+    expected_platform: Literal["instagram", "youtube"],
+) -> Dict[str, ChannelProfileSchema]:
+    """Load and validate channel profiles for the expected platform."""
+    profiles: Dict[str, ChannelProfileSchema] = {}
+    for channel_id in channel_ids:
+        path = CHANNEL_PROFILES_DIR / f"{channel_id}.json"
+        with path.open("r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+        profile = ChannelProfileSchema.model_validate(payload)
+        if profile.platform != expected_platform:
+            raise ValueError(
+                f"Expected {expected_platform} platform for {channel_id}, got {profile.platform}"
+            )
+        profiles[channel_id] = profile
+    return profiles
