@@ -1,4 +1,4 @@
-"""Content Library: Visual gallery & list view connected to GET /content."""
+"""Content Library: Neo-Brutalist gallery, filters, Hinglish support, and safe 2-step delete."""
 
 import html
 from typing import Any, Dict, List, Optional
@@ -8,18 +8,80 @@ import streamlit as st
 from api_client import ApiError, MarketingStudioApiClient
 from components.badges import (
     approval_badge_html,
+    brutal_card,
+    language_badge_html,
     pill_html,
     qc_badge_html,
     render_api_error,
+    render_html,
 )
 from state import get_channels_for_business, navigate_to
 
 
-def _render_package_card(pkg: Dict[str, Any], biz_names: Dict[str, str], *, compact: bool = False) -> None:
+def _render_library_delete_control(
+    *,
+    pid: str,
+    biz_id: str,
+    client: Optional[MarketingStudioApiClient],
+) -> None:
+    """Render two-step inline confirmation before permanently deleting a ContentPackage."""
+    if client is None:
+        return
+    confirm_key = f"lib_del_pending_{pid}"
+    if not st.session_state.get(confirm_key):
+        if st.button(
+            "🗑 Delete",
+            key=f"lib_del_init_{pid}",
+            use_container_width=True,
+        ):
+            st.session_state[confirm_key] = True
+            st.rerun()
+        return
+
+    st.warning("Delete this content package permanently (including attached media & schedules)?")
+    c_yes, c_no = st.columns(2, gap="small")
+    with c_yes:
+        if st.button(
+            "✓ Confirm Delete",
+            type="primary",
+            key=f"lib_del_confirm_{pid}",
+            use_container_width=True,
+        ):
+            try:
+                client.delete_content(pid, biz_id)
+            except ApiError as exc:
+                render_api_error(exc, context="Delete failed")
+            else:
+                st.session_state.pop(confirm_key, None)
+                if st.session_state.get("selected_content_id") == pid:
+                    st.session_state["selected_content_id"] = None
+                if st.session_state.get("air_launchpad_content_id") == pid:
+                    st.session_state.pop("air_launchpad_content_id", None)
+                st.session_state["library_flash_msg"] = "✓ Content package permanently deleted."
+                st.rerun()
+    with c_no:
+        if st.button(
+            "Cancel",
+            key=f"lib_del_cancel_{pid}",
+            use_container_width=True,
+        ):
+            st.session_state.pop(confirm_key, None)
+            st.rerun()
+
+
+def _render_package_card(
+    pkg: Dict[str, Any],
+    biz_names: Dict[str, str],
+    *,
+    client: Optional[MarketingStudioApiClient] = None,
+    compact: bool = False,
+) -> None:
+    pid = str(pkg.get("id", ""))
     biz_id = str(pkg.get("business_id", ""))
     biz_label = biz_names.get(biz_id, biz_id)
     plat_label = str(pkg.get("platform", "")).title()
     fmt_label = str(pkg.get("content_format", ""))
+    lang_label = str(pkg.get("language", ""))
     created_date = str(pkg.get("created_at", ""))[:10]
 
     with st.container(border=True):
@@ -27,26 +89,29 @@ def _render_package_card(pkg: Dict[str, Any], biz_names: Dict[str, str], *, comp
             [
                 pill_html("pill-brand", biz_label),
                 pill_html("pill-blue", f"{plat_label} · {fmt_label}"),
+                language_badge_html(lang_label),
                 qc_badge_html(str(pkg.get("qc_status", "NOT_RUN"))),
                 approval_badge_html(str(pkg.get("approval_status", "draft"))),
             ]
         )
-        st.markdown(pills, unsafe_allow_html=True)
+        render_html(f'<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.4rem;">{pills}</div>')
         st.markdown(f"#### {pkg.get('topic', 'Untitled')}")
         st.caption(
-            f"ID: `{pkg.get('id')}` · {pkg.get('language', '')} · v{pkg.get('version', 1)} · {created_date}"
+            f"ID: `{pid}` · {lang_label} · v{pkg.get('version', 1)} · {created_date}"
         )
         hook_txt = str(pkg.get("hook") or "")
         if not compact:
             st.write(hook_txt[:150] + ("..." if len(hook_txt) > 150 else ""))
 
-        b1, b2, b3 = st.columns(3)
-        if b1.button("Open / Edit", key=f"lib_open_{pkg['id']}", type="primary", use_container_width=True):
-            navigate_to("Content Details / Editor", content_id=pkg["id"])
-        if b2.button("Run QC", key=f"lib_qc_{pkg['id']}", use_container_width=True):
-            navigate_to("Quality Control", content_id=pkg["id"])
-        if b3.button("Approval", key=f"lib_app_{pkg['id']}", use_container_width=True):
-            navigate_to("Approval Center", content_id=pkg["id"])
+        b1, b2, b3 = st.columns(3, gap="small")
+        if b1.button("Open / Edit", key=f"lib_open_{pid}", type="primary", use_container_width=True):
+            navigate_to("Content Details / Editor", content_id=pid)
+        if b2.button("Run QC", key=f"lib_qc_{pid}", use_container_width=True):
+            navigate_to("Quality Control", content_id=pid)
+        if b3.button("Approval", key=f"lib_app_{pid}", use_container_width=True):
+            navigate_to("Approval Center", content_id=pid)
+
+        _render_library_delete_control(pid=pid, biz_id=biz_id, client=client)
 
 
 def render_content_library(
@@ -56,6 +121,16 @@ def render_content_library(
     channels: List[Dict[str, Any]],
     active_business: Optional[Dict[str, Any]],
 ) -> None:
+    flash_msg = st.session_state.pop("library_flash_msg", None)
+    if flash_msg:
+        st.success(flash_msg)
+
+    brutal_card(
+        title="▤ Content Library",
+        subtitle="Filter by brand, channel, format, or language (English, Hindi, Hinglish) and open or safely delete posts.",
+        accent_color="blue",
+    )
+
     biz_options = ["All Businesses"] + [b["business_id"] for b in businesses]
     default_biz = (
         active_business["business_id"]
@@ -111,7 +186,11 @@ def render_content_library(
 
         f5, f6, f7, f8 = st.columns(4)
         with f5:
-            selected_lang = st.selectbox("Language", options=["All Languages", "English", "Hindi"], key="lib_lang_filter")
+            selected_lang = st.selectbox(
+                "Language",
+                options=["All Languages", "English", "Hindi", "Hinglish"],
+                key="lib_lang_filter",
+            )
         lang_filter = None if selected_lang == "All Languages" else selected_lang
 
         with f6:
@@ -192,11 +271,10 @@ def render_content_library(
         ]
 
     with tb1:
-        st.markdown(
-            f'<div style="padding-top:1.4rem;color:#52596E;font-size:0.88rem;">'
+        render_html(
+            f'<div style="padding-top:1.4rem;color:#111111;font-size:16px;font-weight:600;">'
             f'Showing <strong>{len(packages)}</strong> item(s) · Page <strong>{current_page}</strong> of <strong>{total_pages}</strong> · Total: <strong>{total}</strong>'
-            f'</div>',
-            unsafe_allow_html=True,
+            f'</div>'
         )
 
     if not packages:
@@ -207,10 +285,10 @@ def render_content_library(
             for offset in range(2):
                 if idx + offset < len(packages):
                     with cols[offset]:
-                        _render_package_card(packages[idx + offset], biz_names, compact=False)
+                        _render_package_card(packages[idx + offset], biz_names, client=client, compact=False)
     else:
         for pkg in packages:
-            _render_package_card(pkg, biz_names, compact=True)
+            _render_package_card(pkg, biz_names, client=client, compact=True)
 
     p_prev, _, p_next = st.columns([1, 3, 1])
     with p_prev:

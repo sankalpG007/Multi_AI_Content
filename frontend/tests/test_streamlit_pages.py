@@ -1632,3 +1632,236 @@ def test_phase14_analytics_dashboard_and_metric_logging(monkeypatch) -> None:
     assert not at.exception
     assert at.session_state["current_page"] == "Create Content"
     assert at.session_state["gen_creation_mode"] == "Research + Strategy-Backed"
+
+
+def test_neo_brutalist_creator_studio_theme_and_layout(monkeypatch) -> None:
+    import styles
+
+    css = styles.DESIGN_SYSTEM_CSS
+    for token in (
+        "#FAF8F2",
+        "#FFE033",
+        "#2B8CFF",
+        "#1ED760",
+        "#F04438",
+        "#161616",
+        "Space Grotesk",
+        "Plus Jakarta Sans",
+        "16.5px",
+        "38px",
+        "4px 4px 0px #111111",
+        "padding-top: 5rem !important",
+        "stMainBlockContainer",
+        "max-width: 1320px !important",
+        "background: transparent !important",
+        "[data-baseweb=\"tab-list\"] button[data-baseweb=\"tab\"] p",
+        "quick-idea-card",
+        "st-key-gen_quick_idea_",
+    ):
+        assert token in css, f"Missing Neo-Brutalist token {token!r} in DESIGN_SYSTEM_CSS"
+    assert "#0B0F19" not in css
+
+    packages = _make_sample_packages()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        params = dict(request.url.params)
+        if path == "/businesses":
+            return httpx.Response(200, json={"businesses": _BUSINESSES, "total": 2})
+        if path == "/channels":
+            biz = params.get("business_id")
+            chs = [c for c in _CHANNELS if not biz or c["business_id"] == biz]
+            return httpx.Response(200, json={"channels": chs, "total": len(chs)})
+        if path == "/content":
+            biz = params.get("business_id")
+            filtered = [p for p in packages if not biz or p["business_id"] == biz]
+            return httpx.Response(
+                200,
+                json={"packages": filtered, "total": len(filtered), "page": 1, "page_size": 20, "total_pages": 1},
+            )
+        if path.startswith("/content/") and path.endswith("/assets"):
+            return httpx.Response(200, json={"assets": [], "total": 0})
+        if path.startswith("/content/"):
+            cid = path.split("/")[-1]
+            for p in packages:
+                if p["id"] == cid:
+                    return httpx.Response(200, json=p)
+        if path == "/schedules":
+            return httpx.Response(200, json={"schedules": [], "total": 0})
+        if path == "/analytics/metrics":
+            return httpx.Response(200, json={"metrics": [], "total": 0})
+        if path == "/analytics/overview":
+            return httpx.Response(
+                200,
+                json={
+                    "business_id": params.get("business_id", "all"),
+                    "total_posts_tracked": 0,
+                    "total_views": 0,
+                    "total_reach": 0,
+                    "total_engagements": 0,
+                    "avg_engagement_rate": 0.0,
+                    "channel_breakdown": [],
+                    "top_performing_posts": [],
+                    "winning_formats": [],
+                    "strategy_feedback_summary": "Ready for performance insights.",
+                },
+            )
+        if path.endswith("/templates") or path.endswith("/knowledge") or path.endswith("/assets"):
+            return httpx.Response(200, json={"templates": [], "items": [], "assets": [], "total": 0})
+        return httpx.Response(200, json={})
+
+    monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
+    at = AppTest.from_file(APP_PATH, default_timeout=15)
+    at.run()
+    assert not at.exception
+
+    sidebar_md = "\n".join(m.value for m in at.sidebar.markdown)
+    assert "sb-cta-card" in sidebar_md
+    assert "Create Something Amazing" in sidebar_md
+
+    overview_md = "\n".join(m.value for m in at.markdown)
+    for expected_cls in (
+        "brutal-hero-grid",
+        "brutal-hero-main",
+        "brutal-hero-cta",
+        "CREATE · REVIEW · SCHEDULE · AIR →",
+        "brutal-kpi-yellow",
+        "brutal-kpi-blue",
+        "brutal-kpi-green",
+        "brutal-kpi-red",
+        "Latest Content",
+        "Creator Quick Tools",
+        "Brand Safety &amp; Accuracy Guardrails",
+    ):
+        assert expected_cls in overview_md, f"Expected {expected_cls!r} in Overview HTML"
+
+    # Quick Tools navigation button check + all pages zero indented HTML check
+    for nav_key in (
+        "nav_Overview",
+        "nav_Create Content",
+        "nav_Content Library",
+        "nav_Quality Control",
+        "nav_Approval Center",
+        "nav_Content Calendar",
+        "nav_Analytics & Insights",
+        "nav_Settings",
+    ):
+        at.sidebar.button(key=nav_key).click()
+        at.run()
+        assert not at.exception, f"Exception on {nav_key}: {at.exception}"
+        for md in at.markdown:
+            for line in md.value.splitlines():
+                if line.lstrip().startswith("<div"):
+                    assert not line.startswith("    "), f"Indented HTML block on {nav_key}: {line}"
+        if nav_key == "nav_Create Content":
+            gen_md = "\n".join(m.value for m in at.markdown)
+            assert "quick-idea-card" in gen_md
+            assert "step-header-row" in gen_md
+            assert at.button(key="gen_quick_idea_0").label == "Use This Topic →"
+
+
+def test_hinglish_selector_library_filter_and_safe_delete(monkeypatch) -> None:
+    packages = _make_sample_packages()
+    hinglish_pkg = dict(packages[0])
+    hinglish_pkg["id"] = "pkg-re-hinglish"
+    hinglish_pkg["language"] = "Hinglish"
+    hinglish_pkg["topic"] = "RERA verification ke 3 zaroori steps"
+    hinglish_pkg["hook"] = "Aaj hum baat karenge RERA verification ke 3 sabse zaroori steps ke baare mein"
+
+    store = [dict(packages[0]), hinglish_pkg]
+    seen_calls: List[tuple[str, str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        params = dict(request.url.params)
+        if path == "/businesses":
+            return httpx.Response(200, json={"businesses": _BUSINESSES, "total": 2})
+        if path == "/channels":
+            biz = params.get("business_id")
+            chs = [c for c in _CHANNELS if not biz or c["business_id"] == biz]
+            return httpx.Response(200, json={"channels": chs, "total": len(chs)})
+        if path == "/content" and request.method == "GET":
+            seen_calls.append(("GET", path, params))
+            biz = params.get("business_id")
+            lang = params.get("language")
+            filtered = [
+                p
+                for p in store
+                if (not biz or p["business_id"] == biz)
+                and (not lang or str(p.get("language", "")).lower() == str(lang).lower())
+            ]
+            return httpx.Response(
+                200,
+                json={"packages": filtered, "total": len(filtered), "page": 1, "page_size": 20, "total_pages": 1},
+            )
+        if path == "/content/generate" and request.method == "POST":
+            body = json.loads(request.content.decode("utf-8"))
+            seen_calls.append(("POST", path, body))
+            created = dict(hinglish_pkg)
+            created["id"] = "pkg-re-hinglish-new"
+            created["language"] = body["language"]
+            created["topic"] = body["topic"]
+            store.append(created)
+            return httpx.Response(201, json=created)
+        if path.startswith("/content/") and request.method == "DELETE":
+            pid = path.split("/")[-1]
+            seen_calls.append(("DELETE", path, params))
+            store[:] = [p for p in store if p["id"] != pid]
+            return httpx.Response(200, json={"status": "deleted", "content_id": pid})
+        if path.startswith("/content/") and request.method == "GET":
+            pid = path.split("/")[-1]
+            for p in store:
+                if p["id"] == pid:
+                    return httpx.Response(200, json=p)
+            return httpx.Response(404, json={"error_code": "content_not_found", "message": "Missing"})
+        if path.endswith("/templates"):
+            return httpx.Response(200, json={"templates": [], "total": 0})
+        return httpx.Response(200, json={})
+
+    monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
+    at = AppTest.from_file(APP_PATH, default_timeout=15)
+    at.run()
+
+    # 1. Create Content shows Hinglish option + helper note and posts language="Hinglish"
+    at.sidebar.button(key="nav_Create Content").click()
+    at.run()
+    assert not at.exception
+    lang_opts = at.selectbox(key="gen_language_select").options
+    assert "Hinglish" in lang_opts
+    assert any("Hindi written in English letters" in c.value for c in at.caption)
+    at.selectbox(key="gen_language_select").set_value("Hinglish")
+    at.text_area(key="gen_topic_input").set_value("RERA verification ke 3 zaroori steps")
+    at.button(key="gen_submit_btn").click()
+    at.run()
+    assert not at.exception
+    gen_posts = [c for c in seen_calls if c[0] == "POST" and c[1] == "/content/generate"]
+    assert len(gen_posts) == 1
+    assert gen_posts[0][2]["language"] == "Hinglish"
+
+    # 2. Content Library filters by Hinglish and shows Hinglish badge
+    at.sidebar.button(key="nav_Content Library").click()
+    at.run()
+    assert not at.exception
+    assert "Hinglish" in at.selectbox(key="lib_lang_filter").options
+    at.selectbox(key="lib_lang_filter").set_value("Hinglish")
+    at.run()
+    assert not at.exception
+    lib_gets = [c for c in seen_calls if c[0] == "GET" and c[2].get("language") == "Hinglish"]
+    assert len(lib_gets) >= 1
+    lib_md = "\n".join(m.value for m in at.markdown)
+    assert "Hinglish" in lib_md
+
+    # 3. Safe 2-step delete from Content Library
+    at.button(key="lib_del_init_pkg-re-hinglish").click()
+    at.run()
+    assert not at.exception
+    assert any("Delete this content package permanently" in w.value for w in at.warning)
+    at.button(key="lib_del_confirm_pkg-re-hinglish").click()
+    at.run()
+    assert not at.exception
+    del_calls = [c for c in seen_calls if c[0] == "DELETE"]
+    assert len(del_calls) == 1
+    assert del_calls[0][1] == "/content/pkg-re-hinglish"
+    assert del_calls[0][2] == {"business_id": "real_estate"}
+    assert all(p["id"] != "pkg-re-hinglish" for p in store)
+    assert any("permanently deleted" in s.value for s in at.success)

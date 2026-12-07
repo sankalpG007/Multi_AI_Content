@@ -26,11 +26,11 @@ _CURRENCY_OR_PRICE_RE = re.compile(
     re.IGNORECASE,
 )
 _RE_GUARANTEED_ROI_RE = re.compile(
-    r"(?:\b(?:guaranteed|assured|fixed|100%)\s+(?:roi|return|returns|appreciation|profit)\b|निश्चित\s+रिटर्न|गारंटीड\s+रिटर्न)",
+    r"(?:\b(?:guaranteed|assured|fixed|100%|pakka|nishchit)\s+(?:roi|return|returns|appreciation|profit)\b|निश्चित\s+रिटर्न|गारंटीड\s+रिटर्न)",
     re.IGNORECASE,
 )
 _RE_UNVERIFIED_RERA_RE = re.compile(
-    r"(?:\brera\s+approved\b|\brera\s+registered\s+project\b|\brera\s+(?:id|no|number)\s*[:#]?\s*[a-z0-9\-/]{5,}|रेरा\s+अप्रूव्ड)",
+    r"(?:\brera\s+approved\b|\brera\s+registered\s+project\b|\brera\s+(?:id|no|number)\s*[:#]?\s*(?=[a-z0-9\-/]*\d)[a-z0-9\-/]{5,}|रेरा\s+अप्रूव्ड)",
     re.IGNORECASE,
 )
 _RE_ACHIEVEMENT_RE = re.compile(
@@ -51,6 +51,7 @@ _NUM_SCIENTIFIC_PROOF_RE = re.compile(
 _NUM_GUARANTEE_RE = re.compile(
     r"(?:\bguarantee[sd]?\b|\b100%\s+(?:success|results?|accurate|certain|sure)\b|"
     r"\bdefinitely\s+(?:change|improve|attract|bring)\s+(?:wealth|health|money|love|marriage|life)\b|"
+    r"\b(?:pakka|nishchit)\s+(?:labh|fayda|parinam|safalta|results?)\b|"
     r"गारंटी|पक्का\s+(?:लाभ|परिणाम|उपाय)|निश्चित\s+सफलता)",
     re.IGNORECASE,
 )
@@ -60,7 +61,7 @@ _NUM_SERVICE_CLAIM_RE = re.compile(
     re.IGNORECASE,
 )
 _NUM_TRADITIONAL_FRAMING_RE = re.compile(
-    r"(?:\b(?:traditional|tradition|symbolic|spiritual|belief|beliefs|perspective)\b|"
+    r"(?:\b(?:traditional|tradition|symbolic|spiritual|belief|beliefs|perspective|paramparik|pratik|manyata|adhyatmik)\b|"
     r"पारंपरिक|प्रतीकात्मक|आध्यात्मिक|मान्यता|मान्यताएं|दृष्टिकोण)",
     re.IGNORECASE,
 )
@@ -479,19 +480,28 @@ class QualityControlAgent:
                         recommendation="Rewrite the flagged nested fields in natural Devanagari Hindi.",
                     )
                 )
-            elif package.language == "English" and lang_res.mixed_language_paths:
+            elif package.language in ("English", "Hinglish") and lang_res.mixed_language_paths:
+                detail_msg = (
+                    f"English package contains non-English Devanagari script in nested fields: "
+                    f"{', '.join(lang_res.mixed_language_paths[:6])}."
+                    if package.language == "English"
+                    else f"Hinglish package contains Devanagari script instead of Roman-alphabet Hinglish: "
+                    f"{', '.join(lang_res.mixed_language_paths[:6])}."
+                )
+                rec_msg = (
+                    "Ensure all narrative fields are cleanly written in English."
+                    if package.language == "English"
+                    else "Rewrite the flagged sections strictly in Roman-script Hinglish (English alphabet), without Devanagari characters."
+                )
                 checks.append(
                     QualityCheckItem(
                         check_name="language_consistency",
                         status="FAIL",
-                        detail=(
-                            f"English package contains non-English Devanagari script in nested fields: "
-                            f"{', '.join(lang_res.mixed_language_paths[:6])}."
-                        ),
+                        detail=detail_msg,
                         category="language",
                         severity="HIGH",
                         affected_field=", ".join(lang_res.mixed_language_paths[:3]),
-                        recommendation="Ensure all narrative fields are cleanly written in English.",
+                        recommendation=rec_msg,
                     )
                 )
             else:
@@ -910,12 +920,20 @@ class QualityControlAgent:
                 "\nApproved company facts in verified_company_facts below are pre-verified by Brand Studio; "
                 "flag only claims that contradict or extend beyond them."
             )
+        hinglish_guidance = (
+            "\nNote: This package is written in Hinglish (spoken Hindi in Roman/English script). "
+            "Evaluate Roman-script Hinglish readability, clarity, and natural conversational tone "
+            "without penalizing Hinglish for mixing Hindi and English words in Latin script."
+            if package.language == "Hinglish"
+            else ""
+        )
         system_instruction = (
             "You are an independent Quality Control reviewer for social media marketing content.\n"
             "Evaluate clarity, audience relevance, hook strength, structure/readability, brand voice, "
             "repetition, CTA relevance, platform suitability, and unsupported or exaggerated claims.\n"
             "IMPORTANT: Do NOT certify factual truth. Flag any factual or company-specific claims that require verification."
-            f"{knowledge_guidance}\n"
+            f"{knowledge_guidance}"
+            f"{hinglish_guidance}\n"
             f"Remember channel brand tone is '{channel.brand_tone}' and target audience is '{channel.target_audience}'.\n"
             f"Mandatory business guardrails:\n{guardrails}"
         )

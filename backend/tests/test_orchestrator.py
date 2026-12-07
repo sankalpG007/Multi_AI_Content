@@ -29,6 +29,8 @@ def _build_orchestrator(db_session, test_settings) -> OrchestratorAgent:
         ("real_estate", "real_estate_youtube", "hindi", "Hindi"),
         ("numerology", "numerology_instagram", "hi", "Hindi"),
         ("numerology", "numerology_youtube", "en", "English"),
+        ("real_estate", "real_estate_instagram", "hinglish", "Hinglish"),
+        ("numerology", "numerology_youtube", "Hinglish", "Hinglish"),
     ],
 )
 def test_valid_business_channel_language_combinations(

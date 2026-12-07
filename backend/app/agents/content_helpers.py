@@ -281,11 +281,16 @@ def validate_generated_language(
             status_code=502,
             retryable=True,
         )
-    if language == "English" and lang_check.mixed_language_paths:
+    if language in ("English", "Hinglish") and lang_check.mixed_language_paths:
+        leak_desc = (
+            "non-English script"
+            if language == "English"
+            else "Devanagari script (expected Roman-alphabet Hinglish)"
+        )
         raise ExternalServiceError(
             service="gemini",
             message=(
-                f"Generated English content leaked non-English script in nested fields: "
+                f"Generated {language} content leaked {leak_desc} in nested fields: "
                 f"{', '.join(lang_check.mixed_language_paths[:5])}."
             ),
             error_code="gemini_language_mismatch",

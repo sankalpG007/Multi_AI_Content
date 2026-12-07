@@ -86,6 +86,9 @@ _LANGUAGE_ALIASES: Dict[str, str] = {
     "en": "English",
     "hindi": "Hindi",
     "hi": "Hindi",
+    "hinglish": "Hinglish",
+    "hi-latn": "Hinglish",
+    "roman hindi": "Hinglish",
 }
 
 _FORMAT_DEFAULT_ASPECT_RATIOS: Dict[str, str] = {
@@ -233,7 +236,7 @@ class OrchestratorAgent:
         key = language.strip().lower()
         if key not in _LANGUAGE_ALIASES:
             raise ValidationRoutingError(
-                f"Unsupported language '{language}'. Supported languages are: English, Hindi.",
+                f"Unsupported language '{language}'. Supported languages are: English, Hindi, Hinglish.",
                 error_code="unsupported_language",
                 status_code=400,
             )
@@ -1341,6 +1344,10 @@ class OrchestratorAgent:
             f"Topic: {package.topic}",
             f"Opening Hook: {package.hook}",
         ]
+        if package.language == "Hinglish":
+            prompt_parts.append(
+                "Language note: Keep text_overlay_suggestion in natural Hinglish or crisp English using Roman/English letters only (do NOT use Devanagari script)."
+            )
         if package.thumbnail_concept:
             prompt_parts.append(f"Existing Thumbnail Concept: {package.thumbnail_concept}")
         if package.visual_prompts:

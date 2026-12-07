@@ -90,27 +90,27 @@ def _render_check_group(title: str, items: List[Dict[str, Any]]) -> None:
             else ("pill-warning" if c_status == "WARNING" else "pill-fail")
         )
         border_color = (
-            "#10B981"
+            "#1ED760"
             if c_status == "PASS"
-            else ("#F59E0B" if c_status == "WARNING" else "#F43F5E")
+            else ("#FFE033" if c_status == "WARNING" else "#F04438")
         )
         friendly_title = _friendly_check_label(str(check.get("check_name", "")))
         detail_txt = _plain_english_text(check.get("detail"))
         rec_txt = _plain_english_text(check.get("recommendation"))
         rec_html = (
-            f'<div style="margin-top:0.45rem;font-size:0.88rem;color:#CBD5E1;">'
-            f'<strong style="color:#F8FAFC;">Suggestion:</strong> {html.escape(rec_txt)}</div>'
+            f'<div style="margin-top:0.5rem;font-size:0.96rem;color:#111111;">'
+            f'<strong>Suggestion:</strong> {html.escape(rec_txt)}</div>'
             if rec_txt
             else ""
         )
         render_html(
             f"""
             <div class="scene-card" style="border-left-color:{border_color};">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.4rem;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.45rem;">
                     {pill_html(pill_cls, c_status)}
-                    <span style="font-size:0.95rem;font-weight:600;color:#F8FAFC;">{html.escape(friendly_title)}</span>
+                    <span style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:#111111;">{html.escape(friendly_title)}</span>
                 </div>
-                <div style="font-size:0.88rem;color:#CBD5E1;line-height:1.5;">{html.escape(detail_txt)}</div>
+                <div style="font-size:1rem;color:#111111;line-height:1.5;">{html.escape(detail_txt)}</div>
                 {rec_html}
             </div>
             """
@@ -138,10 +138,10 @@ def _render_approval_next_step_panel(
         render_html(
             """
             <div class="qc-action-card-fail">
-                <div style="font-size:1.05rem;font-weight:700;color:#FDA4AF;margin-bottom:0.25rem;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#111111;margin-bottom:0.3rem;">
                     ⛔ Fix Required Before Approval
                 </div>
-                <div style="font-size:0.88rem;color:#CBD5E1;">
+                <div style="font-size:1rem;font-weight:600;color:#111111;">
                     Approval is paused because one or more safety or formatting checks failed below. Edit the content to resolve the flagged issue, then re-run this check.
                 </div>
             </div>
@@ -162,10 +162,10 @@ def _render_approval_next_step_panel(
     render_html(
         """
         <div class="qc-action-card">
-            <div style="font-size:1.05rem;font-weight:700;color:#6EE7B7;margin-bottom:0.25rem;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#111111;margin-bottom:0.3rem;">
                 ✓ Next Step: Ready for Approval
             </div>
-            <div style="font-size:0.88rem;color:#CBD5E1;">
+            <div style="font-size:1rem;font-weight:600;color:#111111;">
                 This content passed Quality Control! Confirm below to approve it right away, or open the Approval Center for full side-by-side review.
             </div>
         </div>

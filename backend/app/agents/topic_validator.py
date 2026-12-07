@@ -26,7 +26,8 @@ _REAL_ESTATE_PATTERNS: Tuple[re.Pattern[str], ...] = (
     re.compile(
         r"\b(?:real\s*estate|property|properties|rera|maha\s*rera|flat|flats|apartment|apartments|"
         r"villa|villas|plot|plots|home\s*buy(?:er|ers|ing)|house\s*buy(?:er|ers|ing)|"
-        r"residential|commercial\s*(?:space|property|project)|stamp\s*duty|carpet\s*area|"
+        r"ghar\s*khareed|ghar\s*kharid|makan|zameen|carpet\s*area|"
+        r"residential|commercial\s*(?:space|property|project)|stamp\s*duty|"
         r"super\s*built[\s-]?up|occupancy\s*certificate|completion\s*certificate|title\s*deed|"
         r"encumbrance|home\s*loan|housing\s*loan|mortgage|emi|builder|developer|broker|township|"
         r"possession|booking\s*(?:a\s*)?(?:flat|home|property)|project\s*(?:tour|launch|review)|"
@@ -44,7 +45,7 @@ _REAL_ESTATE_PATTERNS: Tuple[re.Pattern[str], ...] = (
 _NUMEROLOGY_PATTERNS: Tuple[re.Pattern[str], ...] = (
     re.compile(
         r"\b(?:numerology|numerologist|birth\s*number|life\s*path|destiny\s*number|psychic\s*number|"
-        r"mulank|moolank|bhagyank|chaldean|pythagorean|lo\s*shu|name\s*(?:spelling|correction|number)|"
+        r"mulank|moolank|bhagyank|ankshastra|ank\s*jyotish|bhagyoday|chaldean|pythagorean|lo\s*shu|name\s*(?:spelling|correction|number)|"
         r"angel\s*numbers?|master\s*numbers?|personal\s*year|astrolog(?:y|er|ical)|kundli|kundali|"
         r"horoscope|zodiac|nakshatra|planetary\s*(?:period|dasha|transit)|tarot|palmistry|"
         r"spiritual\s*(?:guidance|numbers)|lucky\s*number|expression\s*number|soul\s*urge|"
@@ -84,6 +85,11 @@ _SUGGESTED_ALTERNATIVES: Dict[Tuple[str, str], List[str]] = {
         "कार्पेट एरिया और सुपर बिल्ट-अप एरिया में अंतर: पहली बार घर खरीदने वालों के लिए गाइड",
         "नए बुनियादी ढांचे और कनेक्टिविटी का आवासीय क्षेत्र की मांग पर असर",
     ],
+    ("real_estate", "Hinglish"): [
+        "Flat book karne se pehle 5 zaroori RERA aur title-deed checks in India",
+        "Carpet area vs built-up area kya hota hai: first-time homebuyers ke liye simple guide",
+        "Naye metro aur highway projects ka real estate demand par kya asar padta hai",
+    ],
     ("numerology", "English"): [
         "Traditional meaning of Birth Number (Mulank) and Life Path Number in numerology",
         "How Chaldean and Pythagorean numerology differ as traditional symbolic systems",
@@ -93,6 +99,11 @@ _SUGGESTED_ALTERNATIVES: Dict[Tuple[str, str], List[str]] = {
         "पारंपरिक अंकशास्त्र में मूलांक और भाग्यांक का प्रतीकात्मक अर्थ",
         "जन्म तिथि के आधार पर संख्याओं की पारंपरिक व्याख्या: शुरुआती मार्गदर्शन",
         "अंकशास्त्र कार्यशाला और परामर्श से पहले जानने योग्य पारंपरिक बातें",
+    ],
+    ("numerology", "Hinglish"): [
+        "Traditional ankshastra mein Mulank aur Life Path number ka symbolic matlab",
+        "Chaldean aur Pythagorean numerology mein kya difference hai (traditional guide)",
+        "Beginner numerology workshop join karne se pehle kya jaanna zaroori hai",
     ],
 }
 
@@ -112,7 +123,13 @@ class TopicValidator:
 
     @staticmethod
     def alternatives_for(business_id: str, language: str) -> List[str]:
-        normalized_lang = "Hindi" if language.strip().lower() in ("hindi", "hi") else "English"
+        low = language.strip().lower()
+        if low in ("hindi", "hi"):
+            normalized_lang = "Hindi"
+        elif low in ("hinglish", "hi-latn", "roman hindi"):
+            normalized_lang = "Hinglish"
+        else:
+            normalized_lang = "English"
         return list(_SUGGESTED_ALTERNATIVES.get((business_id, normalized_lang), []))
 
     def validate(

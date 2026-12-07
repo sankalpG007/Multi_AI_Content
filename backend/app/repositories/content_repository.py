@@ -144,7 +144,7 @@ class ContentRepository:
         if content_format is not None:
             conditions.append(ContentPackage.content_format == content_format)
         if language is not None:
-            conditions.append(ContentPackage.language == language)
+            conditions.append(func.lower(ContentPackage.language) == language.strip().lower())
         if approval_status is not None:
             conditions.append(ContentPackage.approval_status == approval_status)
         if qc_status is not None:

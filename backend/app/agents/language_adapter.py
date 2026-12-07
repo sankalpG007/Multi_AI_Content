@@ -146,6 +146,30 @@ class LanguageAdapter:
                 "- Never alter factual meaning or weaken compliance disclaimers during Hindi adaptation."
             )
 
+        if language == "Hinglish":
+            domain_glossary = (
+                "Keep Pan-India real estate terms natural in conversational Roman Hinglish "
+                "(e.g., 'Ghar book karne se pehle state RERA portal, OC aur title deed zaroor check karein'), "
+                "keeping technical terms like RERA, ROI, EMI, OC, CC, BHK crisp."
+                if business.business_id == "real_estate"
+                else "Keep numerology concepts warm, respectful, and conversational in Roman Hinglish "
+                "(e.g., 'Traditional ankshastra aur Mulank / Life Path ke symbolic perspective ko samjhein'), "
+                "while maintaining clear distinction from scientific claims and avoiding outcome guarantees."
+            )
+            return (
+                "Language: Hinglish (natural, conversational spoken Hindi written strictly in the Roman/English alphabet).\n"
+                "- Write EVERY narrative field (hook, scenes/slides/frames/chapters copy, voiceover, on-screen text, "
+                "titles, captions, descriptions, poll options, and CTAs) in natural Indian Hinglish — Hindi sentences "
+                "and expressions written strictly in English/Latin letters (e.g., \"Aaj hum baat karenge RERA verification "
+                "ke 3 sabse zaroori steps ke baare mein\").\n"
+                "- NEVER use Devanagari script (हिंदी अक्षर) in Hinglish output.\n"
+                "- Keep technical and brand terms (RERA, ROI, EMI, Life Path, Numerology, Dr. Amol Mourya, Megha Maurya) crisp and accurate.\n"
+                f"- Preserve official brand name EXACTLY untranslated: '{business.company_name}'.\n"
+                "- Preserve `[COMPANY CONFIRMATION REQUIRED: ...]` markers intact.\n"
+                f"- {domain_glossary}\n"
+                "- Never alter factual meaning or weaken compliance disclaimers."
+            )
+
         return (
             "Language: English (Pan-India audience).\n"
             "- Write crisp, vivid, natural English suited to Indian social media audiences — avoid generic clichés or robotic filler.\n"
@@ -264,6 +288,10 @@ class LanguageAdapter:
                         missing_devanagari.append(path)
                     elif len(latin_words) >= 4 and len(latin_words) > len(dev_words):
                         mixed_language.append(path)
+                elif language == "Hinglish":
+                    # Hinglish uses Roman/English alphabet strictly (Devanagari characters must not leak).
+                    if dev_words or self.contains_devanagari(stripped):
+                        mixed_language.append(path)
                 elif language == "English":
                     if len(dev_words) >= 2 or (dev_words and len(dev_words) >= len(latin_words)):
                         mixed_language.append(path)
@@ -282,7 +310,7 @@ class LanguageAdapter:
                 )
 
         is_valid = len(missing_devanagari) == 0 and (
-            language != "English" or len(mixed_language) == 0
+            language not in ("English", "Hinglish") or len(mixed_language) == 0
         )
         return LanguageValidationResult(
             language=language,

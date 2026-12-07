@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import streamlit as st
 
 from api_client import ApiError, MarketingStudioApiClient
-from components.badges import pill_html, render_api_error, render_html
+from components.badges import brutal_card, pill_html, render_api_error, render_html
 from state import navigate_to
 
 _IST_FALLBACK = timezone(timedelta(hours=5, minutes=30))
@@ -71,6 +71,12 @@ def render_content_calendar(
     flash_msg = st.session_state.pop("calendar_flash_msg", None)
     if flash_msg:
         st.success(flash_msg)
+
+    brutal_card(
+        title="📅 Social Media Publishing Calendar (IST)",
+        subtitle="Plan human-approved posts in India Standard Time, jump straight to Air Launchpad, or log post performance.",
+        accent_color="blue",
+    )
 
     active_biz_id = str(active_business["business_id"]) if active_business else None
 
@@ -220,9 +226,9 @@ def render_content_calendar(
     for date_heading, day_entries in grouped.items():
         render_html(
             f"""
-            <div style="margin:0.85rem 0 0.45rem 0;padding-bottom:0.25rem;border-bottom:1px solid rgba(148,163,184,0.2);">
-                <strong style="font-size:0.98rem;color:#E2E8F0;letter-spacing:0.02em;">📅 {html.escape(date_heading)}</strong>
-                <span style="font-size:0.78rem;color:#94A3B8;margin-left:0.5rem;">({len(day_entries)} post{'s' if len(day_entries) != 1 else ''})</span>
+            <div style="margin:0.95rem 0 0.55rem 0;padding:0.55rem 0.9rem;background:#FFE033;border:2px solid #111111;border-radius:10px;box-shadow:3px 3px 0px #111111;display:flex;align-items:center;justify-content:space-between;">
+                <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.08rem;color:#111111;">📅 {html.escape(date_heading)}</strong>
+                <span class="pill pill-neutral">{len(day_entries)} post{'s' if len(day_entries) != 1 else ''}</span>
             </div>
             """
         )
@@ -247,7 +253,7 @@ def render_content_calendar(
 
             with st.container(border=True):
                 note_html = (
-                    f'<div style="font-size:0.82rem;color:#94A3B8;margin-top:0.3rem;">Note: {html.escape(note)}</div>'
+                    f'<div style="font-size:0.95rem;font-weight:600;color:#27272A;margin-top:0.35rem;">Note: {html.escape(note)}</div>'
                     if note
                     else ""
                 )
@@ -262,7 +268,7 @@ def render_content_calendar(
                             {pill_html("pill-neutral", lang)}
                             {pill_html(status_cls, status_lbl)}
                         </div>
-                        <div style="font-size:1.02rem;font-weight:700;color:#F8FAFC;">
+                        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#111111;">
                             {html.escape(title)}
                         </div>
                         {note_html}

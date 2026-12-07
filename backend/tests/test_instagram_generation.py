@@ -453,3 +453,119 @@ def test_stage3_routing_errors_and_malformed_gemini_responses(
     assert malformed.status_code == 502
     assert malformed.json()["service"] == "gemini"
     assert malformed.json()["error_code"] == "gemini_invalid_json"
+
+
+def test_hinglish_generation_qc_and_devanagari_rejection(
+    make_test_client,
+    test_settings: Settings,
+) -> None:
+    from app.agents.quality_control_agent import _GeminiQCFinding, _GeminiQCReview
+
+    hinglish_reel = _GeminiReelOutput(
+        hook="Aaj hum baat karenge RERA verification ke 3 sabse zaroori steps ke baare mein",
+        scenes=[
+            InstagramReelScene(
+                scene_number=1,
+                duration_seconds=7,
+                voiceover="Sabse pehle apne state RERA portal par project ki RERA ID zaroor check karein.",
+                on_screen_text="1. RERA Portal Check Karein",
+                visual_direction="Homebuyer checking state RERA portal on laptop",
+            ),
+            InstagramReelScene(
+                scene_number=2,
+                duration_seconds=8,
+                voiceover="Doosra step: Carpet area aur occupancy certificate OC verify kiye bina token mat dein.",
+                on_screen_text="2. Carpet Area & OC Verify",
+                visual_direction="Checklist graphic highlighting carpet area and OC",
+            ),
+        ],
+        caption="Flat book karne se pehle ye 3 RERA checks har homebuyer ko karne chahiye. Real Game Changer by Dr. Amol Mourya.",
+        cta="Is reel ko save karein aur apni family ke saath share karein.",
+        hashtags=["#RealEstateIndia", "#RERA", "#HomebuyerGuide"],
+        visual_prompts=["Clean modern Indian apartment architectural walkthrough"],
+        thumbnail_concept="3 RERA Checks Har Buyer Ke Liye",
+        claims_requiring_verification=["Confirm project-specific RERA documents with company team."],
+    )
+    qc_review = _GeminiQCReview(
+        clarity_score=9,
+        audience_relevance_score=9,
+        hook_strength_score=8,
+        structure_readability_score=9,
+        brand_voice_score=9,
+        cta_relevance_score=8,
+        platform_suitability_score=9,
+        claims_needing_verification=["Verify project-specific RERA filings."],
+        findings=[
+            _GeminiQCFinding(
+                category="language",
+                severity="INFO",
+                status="PASS",
+                affected_field="main_body",
+                explanation="Roman-script Hinglish reads naturally and clearly for Indian homebuyers.",
+                recommendation="Keep conversational Hinglish flow intact.",
+            )
+        ],
+        actionable_feedback=["Strong educational Hinglish hook."],
+    )
+    devanagari_leak_reel = _GeminiReelOutput(
+        hook="आज हम बात करेंगे RERA verification की",
+        scenes=hinglish_reel.scenes,
+        caption=hinglish_reel.caption,
+        cta=hinglish_reel.cta,
+        hashtags=hinglish_reel.hashtags,
+        visual_prompts=hinglish_reel.visual_prompts,
+        thumbnail_concept=hinglish_reel.thumbnail_concept,
+        claims_requiring_verification=hinglish_reel.claims_requiring_verification,
+    )
+
+    fake_gemini_client = FakeGeminiClient(payloads=[hinglish_reel, qc_review, devanagari_leak_reel])
+    gemini_service = GeminiService(settings=test_settings, client=fake_gemini_client)
+    client = make_test_client(gemini_service=gemini_service)
+
+    # 1. Generate Hinglish package using lowercase input -> normalized to "Hinglish"
+    gen_res = client.post(
+        "/content/generate",
+        json={
+            "business_id": "real_estate",
+            "channel_id": "real_estate_instagram",
+            "language": "hinglish",
+            "content_format": "Reels",
+            "topic": "3 RERA checks ghar book karne se pehle",
+            "run_qc": False,
+        },
+    )
+    assert gen_res.status_code == 201, gen_res.text
+    pkg = gen_res.json()
+    assert pkg["language"] == "Hinglish"
+    assert "Roman/English alphabet" in fake_gemini_client.models.calls[0]["config"].system_instruction
+
+    # 2. List/filter by case-insensitive language=hinglish returns package
+    list_res = client.get("/content", params={"business_id": "real_estate", "language": "hinglish"})
+    assert list_res.status_code == 200
+    assert list_res.json()["total"] == 1
+    assert list_res.json()["packages"][0]["id"] == pkg["id"]
+
+    # 3. QC evaluates Hinglish cleanly without mixed-script penalty
+    qc_res = client.post(f"/content/{pkg['id']}/quality-check")
+    assert qc_res.status_code == 200, qc_res.text
+    qc_report = qc_res.json()["qc_results"]
+    assert qc_report["deterministic_passed"] is True
+    assert qc_report["overall_status"] in ("PASS", "WARNING")
+    checks_by_name = {c["check_name"]: c for c in qc_report["checks"]}
+    assert checks_by_name["language_consistency"]["status"] == "PASS"
+    assert "language_mixed_script" not in checks_by_name
+
+    # 4. Devanagari leak during Hinglish generation is caught safely with 502 gemini_language_mismatch
+    leak_res = client.post(
+        "/content/generate",
+        json={
+            "business_id": "real_estate",
+            "channel_id": "real_estate_instagram",
+            "language": "Hinglish",
+            "content_format": "Reels",
+            "topic": "3 RERA checks ghar book karne se pehle",
+            "run_qc": False,
+        },
+    )
+    assert leak_res.status_code == 502
+    assert leak_res.json()["error_code"] == "gemini_language_mismatch"

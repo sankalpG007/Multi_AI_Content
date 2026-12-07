@@ -1,52 +1,56 @@
-"""Dark-slate SaaS design system for AI Marketing Studio (Brandlix & TOPHTMLCSS inspired)."""
+"""Neo-Brutalist Creator Studio design system for AI Marketing Studio."""
 
 import streamlit as st
 
 DESIGN_SYSTEM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    --bg-canvas: #0B0F19;
-    --bg-sidebar: #080B12;
-    --bg-card: #131926;
-    --bg-input: #1A2234;
-    --primary: #7C6BFF;
-    --primary-start: #6558F5;
-    --primary-end: #8B5CF6;
-    --accent-cyan: #22D3EE;
-    --accent-emerald: #10B981;
-    --accent-amber: #F59E0B;
-    --accent-rose: #F43F5E;
-    --text-main: #F1F5F9;
-    --text-heading: #F8FAFC;
-    --text-muted: #94A3B8;
-    --border-card: rgba(148, 163, 184, 0.14);
-    --border-input: #334155;
+    --bg-canvas: #FAF8F2;
+    --bg-sidebar: #FAF8F2;
+    --bg-card: #FFFFFF;
+    --bg-input: #FFFFFF;
+    --ink: #111111;
+    --ink-muted: #27272A;
+    --yellow: #FFE033;
+    --blue: #2B8CFF;
+    --green: #1ED760;
+    --red: #F04438;
+    --charcoal: #161616;
+    --border-ink: #111111;
+    --shadow-hard: 4px 4px 0px #111111;
+    --shadow-hard-sm: 3px 3px 0px #111111;
 }
 
-/* Base dark-slate canvas & breathable typography */
+/* Warm Cream Canvas & Ultra-Legible Typography */
 html, body, .stApp {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     background-color: var(--bg-canvas) !important;
-    color: var(--text-main) !important;
-    font-size: 15px;
-    line-height: 1.55;
+    color: var(--ink) !important;
+    font-size: 16.5px !important;
+    line-height: 1.55 !important;
 }
 
+section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+div[data-testid="stMainBlockContainer"],
+.stMainBlockContainer,
+.main .block-container,
 .block-container {
-    padding-top: 1.35rem !important;
-    padding-bottom: 2.5rem !important;
+    padding-top: 5rem !important;
+    padding-bottom: 2.75rem !important;
     padding-left: 2.2rem !important;
     padding-right: 2.2rem !important;
-    max-width: 1440px !important;
+    max-width: 1320px !important;
 }
 
 header[data-testid="stHeader"] {
-    background: rgba(11, 15, 25, 0.84) !important;
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-    height: 2.75rem !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    height: 3.25rem !important;
 }
 
 [data-testid="stToolbar"] {
@@ -54,45 +58,60 @@ header[data-testid="stHeader"] {
 }
 
 h1, h2, h3, h4, h5 {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    color: var(--text-heading) !important;
-    letter-spacing: -0.02em;
-    font-weight: 600 !important;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #111111 !important;
+    letter-spacing: -0.025em !important;
+    font-weight: 700 !important;
 }
 
-.stMarkdown p, .stMarkdown li {
-    color: #CBD5E1;
+h1 { font-size: 2.15rem !important; }
+h2 { font-size: 1.7rem !important; }
+h3 { font-size: 1.38rem !important; }
+h4 { font-size: 1.16rem !important; }
+h5 { font-size: 1.04rem !important; }
+
+.stMarkdown p,
+.stMarkdown li,
+[data-testid="stText"] {
+    color: #111111 !important;
+    font-size: 16.5px !important;
+    line-height: 1.55 !important;
 }
 
 .stMarkdown a {
-    color: #93C5FD !important;
-    text-decoration: none;
+    color: #111111 !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-decoration-color: #2B8CFF !important;
 }
 
 .stMarkdown a:hover {
-    color: #C4B5FD !important;
-    text-decoration: underline;
+    background-color: #FFE033 !important;
 }
 
 code {
-    background: rgba(124, 107, 255, 0.15) !important;
-    color: #C4B5FD !important;
-    border: 1px solid rgba(124, 107, 255, 0.25);
+    background: #FFE033 !important;
+    color: #111111 !important;
+    border: 1.5px solid #111111 !important;
     border-radius: 6px !important;
-    padding: 0.1rem 0.38rem !important;
-    font-size: 0.84em !important;
+    padding: 0.12rem 0.42rem !important;
+    font-size: 0.88em !important;
+    font-weight: 700 !important;
 }
 
 hr {
-    border-color: rgba(148, 163, 184, 0.14) !important;
+    border: none !important;
+    border-top: 2.5px solid #111111 !important;
+    margin: 1.25rem 0 !important;
 }
 
-/* Deep Slate Sidebar */
+/* Neo-Brutalist Navigation Rail Sidebar */
 section[data-testid="stSidebar"] {
-    background-color: #080B12 !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.12) !important;
-    min-width: 285px !important;
-    max-width: 300px !important;
+    background-color: #FAF8F2 !important;
+    border-right: 2.5px solid #111111 !important;
+    min-width: 295px !important;
+    max-width: 315px !important;
 }
 
 section[data-testid="stSidebar"] .block-container,
@@ -106,117 +125,173 @@ section[data-testid="stSidebar"] h3,
 section[data-testid="stSidebar"] p,
 section[data-testid="stSidebar"] span,
 section[data-testid="stSidebar"] label {
-    color: #E2E8F0 !important;
+    color: #111111 !important;
 }
 
-/* Sidebar Brand Lockup */
 .sb-brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.35rem 0.25rem 0.9rem 0.25rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    margin-bottom: 0.95rem;
+    padding: 0.7rem 0.75rem;
+    background: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0px #111111;
+    margin-bottom: 0.85rem;
 }
 
 .sb-brand-icon {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #6558F5 0%, #8B5CF6 100%);
+    background: #FFE033;
+    border: 2px solid #111111;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #FFFFFF !important;
+    color: #111111 !important;
     font-weight: 800;
-    font-size: 1.05rem;
-    box-shadow: 0 4px 16px rgba(124, 107, 255, 0.4);
+    font-size: 1.2rem;
+    box-shadow: 2px 2px 0px #111111;
     flex-shrink: 0;
 }
 
 .sb-brand-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 0.95rem;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #F8FAFC !important;
+    letter-spacing: 0.02em;
+    color: #111111 !important;
     line-height: 1.15;
 }
 
 .sb-brand-sub {
-    font-size: 0.73rem;
-    color: #94A3B8 !important;
-    letter-spacing: 0.02em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #27272A !important;
+    margin-top: 0.12rem;
+}
+
+.sb-cta-card {
+    background: #F04438;
+    color: #FFFFFF !important;
+    border: 2.5px solid #111111;
+    border-radius: 14px;
+    padding: 0.78rem 0.9rem;
+    box-shadow: 4px 4px 0px #111111;
+    margin-bottom: 0.95rem;
+}
+
+.sb-cta-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #FFE033 !important;
+}
+
+.sb-cta-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    margin-top: 0.15rem;
+    line-height: 1.25;
 }
 
 .sb-section-label {
-    font-size: 0.7rem;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: #64748B !important;
-    margin: 0.8rem 0 0.45rem 0.2rem;
+    letter-spacing: 0.08em;
+    color: #111111 !important;
+    margin: 0.85rem 0 0.45rem 0.15rem;
 }
 
 /* Sidebar Navigation Buttons */
 section[data-testid="stSidebar"] .stButton > button {
     justify-content: flex-start !important;
     text-align: left !important;
-    border-radius: 10px !important;
-    padding: 0.58rem 0.85rem !important;
-    font-size: 0.88rem !important;
-    font-weight: 500 !important;
-    margin-bottom: 0.18rem !important;
-    transition: all 0.16s ease !important;
+    border-radius: 12px !important;
+    padding: 0.62rem 0.9rem !important;
+    min-height: 48px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.35rem !important;
+    border: 2px solid #111111 !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
 }
 
-section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
-    background: transparent !important;
-    border: 1px solid transparent !important;
-    color: #CBD5E1 !important;
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+    box-shadow: 2px 2px 0px #111111 !important;
 }
 
-section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
-    background: #131926 !important;
-    border-color: rgba(148, 163, 184, 0.2) !important;
-    color: #F8FAFC !important;
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"] p,
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"] span,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] p,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] span {
+    color: #111111 !important;
 }
 
-section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
-    background: linear-gradient(90deg, rgba(124, 107, 255, 0.26) 0%, rgba(139, 92, 246, 0.12) 100%) !important;
-    border: 1px solid rgba(124, 107, 255, 0.55) !important;
-    border-left: 3px solid #7C6BFF !important;
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"]:hover {
+    background: #FFE033 !important;
+    background-color: #FFE033 !important;
+    color: #111111 !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px #111111 !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] {
+    background: #F04438 !important;
+    background-color: #F04438 !important;
+    border: 2.5px solid #111111 !important;
     color: #FFFFFF !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 12px rgba(124, 107, 255, 0.18);
+    font-weight: 700 !important;
+    box-shadow: 3px 3px 0px #111111 !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] p,
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] span,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] p,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] span {
+    color: #FFFFFF !important;
 }
 
 /* Sidebar Business Identity Cards */
 .sb-biz-card {
-    background: #111725;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: #FFFFFF;
+    border: 2px solid #111111;
     border-radius: 12px;
-    padding: 0.7rem 0.8rem;
-    margin-bottom: 0.4rem;
+    padding: 0.72rem 0.82rem;
+    margin-bottom: 0.45rem;
+    box-shadow: 2px 2px 0px #111111;
 }
 
 .sb-biz-card-active {
-    background: linear-gradient(135deg, rgba(124, 107, 255, 0.16) 0%, #131926 100%);
-    border: 1px solid rgba(124, 107, 255, 0.65);
-    box-shadow: 0 0 0 1px rgba(124, 107, 255, 0.2);
+    background: #FFE033;
+    border: 2.5px solid #111111;
+    box-shadow: 3px 3px 0px #111111;
 }
 
 .sb-biz-name {
-    font-size: 0.83rem;
-    font-weight: 600;
-    color: #F8FAFC !important;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #111111 !important;
     line-height: 1.25;
 }
 
 .sb-biz-meta {
-    font-size: 0.72rem;
-    color: #94A3B8 !important;
-    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #27272A !important;
+    margin-top: 0.22rem;
 }
 
 /* Top Header Bar */
@@ -225,160 +300,371 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding-bottom: 0.95rem;
-    margin-bottom: 1.2rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    gap: 12px;
+    background: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 0.95rem 1.2rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 4px 4px 0px #111111;
 }
 
 .studio-header-left {
     display: flex;
     flex-direction: column;
-    gap: 0.18rem;
+    gap: 0.16rem;
+    min-width: 220px;
 }
 
 .studio-greeting {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: #94A3B8;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #27272A;
 }
 
 .studio-page-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 1.6rem;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.85rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #111111;
     letter-spacing: -0.025em;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 .studio-header-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 10px;
 }
 
-/* Welcome Hero Banner */
-.hero-banner {
-    background: linear-gradient(135deg, #131926 0%, #1A1F38 55%, #122136 100%);
-    border: 1px solid rgba(124, 107, 255, 0.28);
-    border-radius: 14px;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.hero-eyebrow {
-    display: inline-block;
-    font-size: 0.73rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: #C4B5FD;
-    background: rgba(124, 107, 255, 0.18);
-    border: 1px solid rgba(124, 107, 255, 0.35);
-    padding: 0.22rem 0.65rem;
-    border-radius: 999px;
-    margin-bottom: 0.6rem;
-}
-
-.hero-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 1.7rem;
-    font-weight: 700;
-    color: #F8FAFC;
-    letter-spacing: -0.025em;
-    margin: 0 0 0.35rem 0;
-}
-
-.hero-subtitle {
-    font-size: 0.95rem;
-    color: #94A3B8;
-    margin: 0;
-}
-
-/* Elevated Slate / Glass KPI Cards */
-.kpi-card {
-    background: #131926;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-top: 3px solid #7C6BFF;
-    border-radius: 14px;
-    padding: 1.05rem 1.15rem;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-    margin-bottom: 0.75rem;
-    min-height: 114px;
-}
-
-.kpi-card.kpi-blue { border-top-color: #22D3EE; }
-.kpi-card.kpi-green { border-top-color: #10B981; }
-.kpi-card.kpi-amber { border-top-color: #F59E0B; }
-.kpi-card.kpi-red { border-top-color: #F43F5E; }
-.kpi-card.kpi-slate { border-top-color: #64748B; }
-
-.kpi-head {
+/* Numbered Step Headers & High-Contrast Quick Topic Idea Cards */
+.step-header-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
 }
 
-.kpi-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94A3B8;
-}
-
-.kpi-icon {
-    font-size: 0.95rem;
-    color: #C4B5FD;
-    background: rgba(124, 107, 255, 0.16);
-    border: 1px solid rgba(124, 107, 255, 0.25);
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+.step-num-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-}
-
-.kpi-card.kpi-blue .kpi-icon { color: #67E8F9; background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.25); }
-.kpi-card.kpi-green .kpi-icon { color: #6EE7B7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.25); }
-.kpi-card.kpi-amber .kpi-icon { color: #FCD34D; background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.28); }
-.kpi-card.kpi-red .kpi-icon { color: #FDA4AF; background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.28); }
-.kpi-card.kpi-slate .kpi-icon { color: #CBD5E1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.22); }
-
-.kpi-value {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 1.95rem;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #FFE033;
+    color: #111111 !important;
+    border: 2px solid #111111;
+    box-shadow: 2px 2px 0px #111111;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 1rem;
     font-weight: 700;
-    color: #F8FAFC;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    flex-shrink: 0;
 }
 
-.kpi-sub {
-    font-size: 0.78rem;
-    color: #94A3B8;
-    margin-top: 0.35rem;
+.step-header-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #111111 !important;
+    line-height: 1.25;
 }
 
-/* Brand Workspace Showcase Cards */
-.brand-card {
-    background: #131926;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+.step-header-sub {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #27272A !important;
+    margin-top: 0.15rem;
+}
+
+.quick-idea-card {
+    background: #FFFBEB;
+    color: #111111 !important;
+    border: 2.5px solid #111111;
     border-radius: 14px;
-    padding: 1.25rem 1.35rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.24);
-    margin-bottom: 0.8rem;
+    padding: 0.95rem 1rem;
+    box-shadow: 4px 4px 0px #111111;
+    min-height: 122px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.45rem;
+}
+
+.quick-idea-tag {
+    display: inline-block;
+    width: fit-content;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #FFE033;
+    color: #111111 !important;
+    border: 1.5px solid #111111;
+    border-radius: 999px;
+    padding: 0.14rem 0.55rem;
+}
+
+.quick-idea-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111 !important;
+    line-height: 1.38;
+}
+
+.quick-idea-hint {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #27272A !important;
+}
+
+/* Neo-Brutalist Hero Banner (Charcoal Left + Sunshine Yellow Right) */
+.brutal-hero-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 900px) {
+    .brutal-hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.brutal-hero-main {
+    background: #161616;
+    color: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 4px 4px 0px #111111;
+}
+
+.brutal-hero-eyebrow {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #111111;
+    background: #FFE033;
+    border: 2px solid #111111;
+    padding: 0.25rem 0.72rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+.brutal-hero-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 34px !important;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    margin: 0 0 0.5rem 0;
+}
+
+.brutal-hero-subtitle,
+.brutal-hero-main .brutal-hero-subtitle,
+.stMarkdown .brutal-hero-main p {
+    font-size: 16.5px !important;
+    font-weight: 500 !important;
+    color: #F4F4F5 !important;
+    line-height: 1.5 !important;
+    margin: 0;
+}
+
+.brutal-hero-cta {
+    background: #FFE033;
+    color: #111111;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.45rem 1.5rem;
+    box-shadow: 4px 4px 0px #111111;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.brutal-hero-cta-kicker {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #111111;
+}
+
+.brutal-hero-cta-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.2;
+}
+
+.brutal-hero-cta-sub {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #111111;
+    line-height: 1.45;
+}
+
+/* Color-Blocked Neo-Brutalist KPI Cards */
+.brutal-kpi {
+    background: #FFE033;
+    color: #111111;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 4px 4px 0px #111111;
+    margin-bottom: 0.85rem;
+    min-height: 142px;
+}
+
+.brutal-kpi-yellow { background: #FFE033; color: #111111 !important; }
+.brutal-kpi-blue   { background: #2B8CFF; color: #FFFFFF !important; }
+.brutal-kpi-green  { background: #1ED760; color: #111111 !important; }
+.brutal-kpi-red    { background: #F04438; color: #FFFFFF !important; }
+.brutal-kpi-blue .brutal-kpi-label,
+.brutal-kpi-blue .brutal-kpi-value,
+.brutal-kpi-blue .brutal-kpi-delta,
+.brutal-kpi-red .brutal-kpi-label,
+.brutal-kpi-red .brutal-kpi-value,
+.brutal-kpi-red .brutal-kpi-delta { color: #FFFFFF !important; }
+
+.brutal-kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+}
+
+.brutal-kpi-label {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.brutal-kpi-icon {
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 0px #111111;
+    flex-shrink: 0;
+}
+
+.brutal-kpi-value {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 38px !important;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+}
+
+.brutal-kpi-delta {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Reusable Neo-Brutalist Content & Tool Cards */
+.brutal-card {
+    background: #FFFFFF;
+    color: #111111;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0px #111111;
+    margin-bottom: 0.9rem;
+}
+
+.brutal-card-bar {
+    padding: 0.65rem 1.15rem;
+    border-bottom: 2.5px solid #111111;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.brutal-bar-yellow { background: #FFE033; color: #111111 !important; }
+.brutal-bar-blue   { background: #2B8CFF; color: #FFFFFF !important; }
+.brutal-bar-green  { background: #1ED760; color: #111111 !important; }
+.brutal-bar-red    { background: #F04438; color: #FFFFFF !important; }
+.brutal-bar-charcoal { background: #161616; color: #FFFFFF !important; }
+.brutal-bar-blue .brutal-card-title,
+.brutal-bar-blue .brutal-card-sub,
+.brutal-bar-red .brutal-card-title,
+.brutal-bar-red .brutal-card-sub,
+.brutal-bar-charcoal .brutal-card-title,
+.brutal-bar-charcoal .brutal-card-sub { color: #FFFFFF !important; }
+
+.brutal-card-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.brutal-card-sub {
+    font-size: 0.92rem;
+    font-weight: 600;
+    opacity: 0.92;
+}
+
+.brutal-card-body {
+    padding: 1rem 1.15rem;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #111111;
+}
+
+/* Studio Surfaces, Brand Cards & Storyboards */
+.surface-card {
+    background: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.1rem 1.2rem;
+    box-shadow: 4px 4px 0px #111111;
+    margin-bottom: 0.9rem;
+    color: #111111;
+}
+
+.brand-card {
+    background: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 4px 4px 0px #111111;
+    margin-bottom: 0.85rem;
+    color: #111111;
 }
 
 .brand-card-active {
-    background: linear-gradient(145deg, rgba(124, 107, 255, 0.11) 0%, #131926 55%);
-    border-color: rgba(124, 107, 255, 0.6);
-    box-shadow: 0 6px 24px rgba(124, 107, 255, 0.16);
+    background: #FFFDF0;
+    border: 2.5px solid #111111;
+    box-shadow: 4px 4px 0px #111111;
 }
 
 .brand-card-top {
@@ -390,33 +676,35 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 }
 
 .brand-avatar {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 11px;
+    border: 2px solid #111111;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-family: 'Space Grotesk', sans-serif !important;
     font-weight: 700;
-    font-size: 0.92rem;
-    color: #FFFFFF;
+    font-size: 1rem;
     flex-shrink: 0;
+    box-shadow: 2px 2px 0px #111111;
 }
 
-.brand-avatar-re { background: linear-gradient(135deg, #6558F5 0%, #22D3EE 100%); }
-.brand-avatar-num { background: linear-gradient(135deg, #8B5CF6 0%, #F43F5E 100%); }
+.brand-avatar-re { background: #2B8CFF; color: #FFFFFF; }
+.brand-avatar-num { background: #FFE033; color: #111111; }
 
 .brand-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 1.05rem;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.08rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #111111;
     line-height: 1.25;
 }
 
 .brand-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem;
     margin: 0.45rem 0 0.85rem 0;
 }
 
@@ -424,268 +712,185 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.65rem;
-    background: #0E131F;
-    border: 1px solid rgba(148, 163, 184, 0.12);
-    border-radius: 11px;
-    padding: 0.7rem 0.8rem;
+    background: #FAF8F2;
+    border: 2px solid #111111;
+    border-radius: 12px;
+    padding: 0.75rem 0.85rem;
 }
 
 .brand-stat-num {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 1.25rem;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 1.45rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #111111;
 }
 
 .brand-stat-lbl {
-    font-size: 0.74rem;
-    color: #94A3B8;
-}
-
-/* Studio Surfaces & Storyboards */
-.surface-card {
-    background: #131926;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 14px;
-    padding: 1.15rem 1.25rem;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
-    margin-bottom: 0.85rem;
-    color: #E2E8F0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #27272A;
 }
 
 .scene-card {
-    background: #131926;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-left: 4px solid #7C6BFF;
+    background: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-left: 7px solid #2B8CFF;
     border-radius: 14px;
-    padding: 1rem 1.15rem;
-    margin-bottom: 0.75rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    color: #E2E8F0;
+    padding: 1.05rem 1.15rem;
+    margin-bottom: 0.85rem;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 .scene-label {
-    font-size: 0.74rem;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.84rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #C4B5FD;
-    margin-bottom: 0.4rem;
+    color: #111111;
+    margin-bottom: 0.45rem;
 }
 
-/* Telemetry Chart Card Headers */
 .chart-head {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    margin-bottom: 0.65rem;
+    gap: 0.18rem;
+    margin-bottom: 0.7rem;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    border-bottom: 2px solid #111111;
 }
 
 .chart-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 1rem;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.08rem;
     font-weight: 700;
-    color: #F8FAFC;
-    letter-spacing: -0.015em;
+    color: #111111;
 }
 
 .chart-subtitle {
-    font-size: 0.8rem;
-    color: #94A3B8;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #27272A;
 }
 
 /* Studio Brand Banners & Dedicated Output Stage */
 .brand-identity-banner {
+    border: 2.5px solid #111111;
     border-radius: 14px;
-    padding: 0.95rem 1.15rem;
+    padding: 1rem 1.2rem;
     margin-bottom: 1rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.65rem;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 .brand-identity-re {
-    background: linear-gradient(135deg, rgba(101, 88, 245, 0.22) 0%, rgba(6, 182, 212, 0.14) 100%);
-    border: 1px solid rgba(124, 107, 255, 0.45);
-    box-shadow: 0 4px 18px rgba(101, 88, 245, 0.14);
+    background: #E8F3FF;
 }
 
 .brand-identity-num {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.22) 0%, rgba(245, 158, 11, 0.14) 100%);
-    border: 1px solid rgba(245, 158, 11, 0.42);
-    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.14);
-}
-
-.output-stage-card {
-    background: linear-gradient(155deg, #131926 0%, #171E35 55%, #111D2E 100%);
-    border: 1.5px solid rgba(124, 107, 255, 0.44);
-    border-radius: 16px;
-    padding: 1.2rem 1.3rem;
-    box-shadow: 0 10px 34px rgba(101, 88, 245, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    margin-bottom: 0.9rem;
+    background: #FFF6CC;
 }
 
 .output-stage-live {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(124, 107, 255, 0.16) 100%);
-    border: 1px solid rgba(16, 185, 129, 0.42);
-    border-radius: 12px;
-    padding: 0.85rem 1.05rem;
-    margin-bottom: 0.85rem;
+    background: #DCFCE7;
+    border: 2.5px solid #111111;
+    border-radius: 14px;
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.95rem;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 .output-empty-card {
-    background: rgba(11, 15, 25, 0.68);
-    border: 1px dashed rgba(124, 107, 255, 0.38);
-    border-radius: 14px;
-    padding: 1.15rem 1.25rem;
-    margin-bottom: 0.9rem;
+    background: #FFFFFF;
+    border: 2.5px dashed #111111;
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 0.95rem;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 .action-anchor-card {
-    background: linear-gradient(135deg, rgba(101, 88, 245, 0.14) 0%, #131926 55%, rgba(6, 182, 212, 0.1) 100%);
-    border: 1.5px solid rgba(124, 107, 255, 0.42);
+    background: #FFE033;
+    border: 2.5px solid #111111;
     border-radius: 16px;
-    padding: 1.15rem 1.35rem;
-    margin-top: 0.45rem;
-    margin-bottom: 0.85rem;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    padding: 1.2rem 1.35rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.95rem;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 .linear-output-divider {
-    height: 1px;
-    background: linear-gradient(90deg, rgba(124, 107, 255, 0) 0%, rgba(124, 107, 255, 0.48) 50%, rgba(124, 107, 255, 0) 100%);
-    margin: 1.4rem 0 1.1rem 0;
+    height: 3px;
+    background: #111111;
+    margin: 1.5rem 0 1.2rem 0;
 }
 
-/* Beginner 4-Step Workflow Flowchart */
-.flowchart-row {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-    gap: 0.55rem;
-    align-items: stretch;
-    padding: 0.25rem 0;
-}
-
-.flow-step {
-    background: #0F1524;
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-top: 3px solid #7C6BFF;
-    border-radius: 12px;
-    padding: 0.85rem 0.9rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.flow-step-2 { border-top-color: #06B6D4; }
-.flow-step-3 { border-top-color: #F59E0B; }
-.flow-step-4 { border-top-color: #10B981; }
-
-.flow-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    background: #7C6BFF;
-    margin-right: 0.4rem;
-}
-
-.flow-step-2 .flow-badge { background: #06B6D4; }
-.flow-step-3 .flow-badge { background: #F59E0B; color: #0B0F19; }
-.flow-step-4 .flow-badge { background: #10B981; color: #0B0F19; }
-
-.flow-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-    font-size: 0.94rem;
-    font-weight: 600;
-    color: #F8FAFC;
-    display: flex;
-    align-items: center;
-}
-
-.flow-desc {
-    font-size: 0.83rem;
-    color: #CBD5E1;
-    line-height: 1.42;
-}
-
-.flow-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #7C6BFF;
-    padding: 0 0.1rem;
-}
-
-@media (max-width: 960px) {
-    .flowchart-row {
-        grid-template-columns: 1fr;
-    }
-    .flow-arrow {
-        display: none;
-    }
-}
-
-/* Quality Control Next-Step Action Card */
+/* Quality Control Action Cards */
 .qc-action-card {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, #131926 60%, rgba(124, 107, 255, 0.12) 100%);
-    border: 1.5px solid rgba(16, 185, 129, 0.45);
-    border-radius: 14px;
-    padding: 1.05rem 1.2rem;
-    margin: 0.75rem 0 0.85rem 0;
+    background: #DCFCE7;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    margin: 0.75rem 0 0.9rem 0;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 .qc-action-card-fail {
-    background: linear-gradient(135deg, rgba(244, 63, 94, 0.15) 0%, #131926 65%);
-    border: 1.5px solid rgba(244, 63, 94, 0.45);
-    border-radius: 14px;
-    padding: 1.05rem 1.2rem;
-    margin: 0.75rem 0 0.85rem 0;
+    background: #FEE2E2;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    margin: 0.75rem 0 0.9rem 0;
+    box-shadow: 4px 4px 0px #111111;
+    color: #111111;
 }
 
 [data-testid="stStatusWidget"] {
-    background-color: #131926 !important;
-    border: 1px solid rgba(124, 107, 255, 0.35) !important;
+    background-color: #FFFFFF !important;
+    border: 2.5px solid #111111 !important;
     border-radius: 14px !important;
+    box-shadow: 4px 4px 0px #111111 !important;
 }
 
 [data-testid="stStatusWidget"] summary,
 [data-testid="stStatusWidget"] p {
-    color: #E2E8F0 !important;
+    color: #111111 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
 }
 
-/* Translucent Dark-Mode Status Pills & Badges */
+/* High-Contrast Neo-Brutalist Status Pills */
 .pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    padding: 0.24rem 0.68rem;
+    gap: 0.35rem;
+    padding: 0.28rem 0.72rem;
     border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    border: 1px solid transparent;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 2px solid #111111;
     white-space: nowrap;
 }
 
-.pill-brand { background: rgba(124, 107, 255, 0.16); color: #C4B5FD; border-color: rgba(124, 107, 255, 0.36); }
-.pill-blue { background: rgba(34, 211, 238, 0.14); color: #67E8F9; border-color: rgba(34, 211, 238, 0.32); }
-.pill-pass { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.36); }
-.pill-warning, .pill-warn { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(245, 158, 11, 0.36); }
-.pill-fail { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border-color: rgba(244, 63, 94, 0.36); }
-.pill-neutral { background: rgba(148, 163, 184, 0.14); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.25); }
+.pill-brand { background: #FFE033; color: #111111; }
+.pill-blue { background: #2B8CFF; color: #FFFFFF; }
+.pill-pass { background: #1ED760; color: #111111; }
+.pill-warning, .pill-warn { background: #FFE033; color: #111111; }
+.pill-fail { background: #F04438; color: #FFFFFF; }
+.pill-neutral { background: #FFFFFF; color: #111111; }
 
-/* Bold, High-Contrast Form Labels & Controls */
+/* Bold 16px Inputs, Labels, Selectboxes & Radios */
 [data-testid="stWidgetLabel"],
 [data-testid="stWidgetLabel"] p,
 .stTextInput label,
@@ -693,214 +898,349 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 .stSelectbox label,
 .stMultiSelect label,
 .stNumberInput label,
+.stDateInput label,
+.stTimeInput label,
 .stRadio > label {
-    color: #E2E8F0 !important;
-    font-weight: 600 !important;
-    font-size: 0.88rem !important;
-    letter-spacing: 0.01em;
-    margin-bottom: 0.32rem !important;
+    color: #111111 !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    margin-bottom: 0.35rem !important;
 }
 
 .stTextInput input,
 .stTextArea textarea,
-.stNumberInput input {
-    background-color: #1A2234 !important;
-    color: #F8FAFC !important;
-    border: 1.5px solid #334155 !important;
+.stNumberInput input,
+.stDateInput input,
+.stTimeInput input {
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+    border: 2px solid #111111 !important;
     border-radius: 10px !important;
-    padding: 0.58rem 0.8rem !important;
-    font-size: 0.94rem !important;
-    font-weight: 500 !important;
-    caret-color: #7C6BFF !important;
+    padding: 0.6rem 0.85rem !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    caret-color: #111111 !important;
 }
 
 .stTextInput input::placeholder,
 .stTextArea textarea::placeholder {
-    color: #64748B !important;
+    color: #52525B !important;
     opacity: 1 !important;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus,
 .stNumberInput input:focus {
-    border-color: #7C6BFF !important;
-    box-shadow: 0 0 0 3px rgba(124, 107, 255, 0.28) !important;
-    background-color: #1E283D !important;
+    border-color: #111111 !important;
+    box-shadow: 3px 3px 0px #111111 !important;
+    background-color: #FFFDF5 !important;
 }
 
-/* Selectbox & MultiSelect Dark Surface */
 .stSelectbox div[data-baseweb="select"] > div,
 .stMultiSelect div[data-baseweb="select"] > div {
-    background-color: #1A2234 !important;
-    border: 1.5px solid #334155 !important;
+    background-color: #FFFFFF !important;
+    border: 2px solid #111111 !important;
     border-radius: 10px !important;
-    color: #F8FAFC !important;
-    min-height: 42px !important;
+    color: #111111 !important;
+    min-height: 46px !important;
+    font-size: 16px !important;
 }
 
 .stSelectbox div[data-baseweb="select"] > div:focus-within,
 .stMultiSelect div[data-baseweb="select"] > div:focus-within {
-    border-color: #7C6BFF !important;
-    box-shadow: 0 0 0 3px rgba(124, 107, 255, 0.28) !important;
+    box-shadow: 3px 3px 0px #111111 !important;
 }
 
 .stSelectbox div[data-baseweb="select"] span,
 .stSelectbox div[data-baseweb="select"] input,
 .stMultiSelect div[data-baseweb="select"] span {
-    color: #F8FAFC !important;
-    font-weight: 500 !important;
+    color: #111111 !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
 }
 
 div[data-baseweb="popover"],
 ul[role="listbox"] {
-    background-color: #131926 !important;
-    border: 1px solid #334155 !important;
-    border-radius: 10px !important;
-    color: #F8FAFC !important;
+    background-color: #FFFFFF !important;
+    border: 2.5px solid #111111 !important;
+    border-radius: 12px !important;
+    box-shadow: 4px 4px 0px #111111 !important;
+    color: #111111 !important;
 }
 
 ul[role="listbox"] li[role="option"] {
-    color: #E2E8F0 !important;
+    color: #111111 !important;
     background-color: transparent !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
 }
 
 ul[role="listbox"] li[role="option"]:hover,
 ul[role="listbox"] li[aria-selected="true"] {
-    background-color: rgba(124, 107, 255, 0.22) !important;
-    color: #FFFFFF !important;
+    background-color: #FFE033 !important;
+    color: #111111 !important;
 }
 
-/* Radio & Checkbox Readability */
 .stRadio div[role="radiogroup"] {
-    gap: 0.55rem;
+    gap: 0.6rem;
 }
 
 .stRadio div[role="radiogroup"] label {
-    background: #1A2234 !important;
-    border: 1.5px solid #334155 !important;
+    background: #FFFFFF !important;
+    border: 2px solid #111111 !important;
     border-radius: 10px !important;
-    padding: 0.42rem 0.85rem !important;
-    color: #E2E8F0 !important;
-    font-weight: 500 !important;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    padding: 0.48rem 0.95rem !important;
+    color: #111111 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    box-shadow: 2px 2px 0px #111111 !important;
 }
 
 .stRadio div[role="radiogroup"] label:has(input:checked) {
-    background: rgba(124, 107, 255, 0.2) !important;
-    border-color: #7C6BFF !important;
-    color: #FFFFFF !important;
+    background: #FFE033 !important;
+    border-color: #111111 !important;
+    color: #111111 !important;
+    box-shadow: 3px 3px 0px #111111 !important;
 }
 
 .stCheckbox label span {
-    color: #E2E8F0 !important;
-    font-weight: 500 !important;
+    color: #111111 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
 }
 
-/* Primary & Secondary Workspace Action Buttons */
-.stApp .stButton > button[kind="primary"],
-.stApp .stFormSubmitButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #6558F5 0%, #8B5CF6 100%) !important;
-    border: 1px solid rgba(167, 139, 250, 0.4) !important;
-    color: #FFFFFF !important;
-    font-weight: 600 !important;
-    border-radius: 10px !important;
+/* Tactile Neo-Brutalist Buttons */
+.stApp .stButton > button,
+.stApp .stDownloadButton > button,
+.stApp .stFormSubmitButton > button,
+.stApp .stLinkButton > a {
+    min-height: 48px !important;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    border: 2.5px solid #111111 !important;
+    border-radius: 12px !important;
     padding: 0.55rem 1.15rem !important;
-    box-shadow: 0 4px 14px rgba(101, 88, 245, 0.35) !important;
-    transition: all 0.16s ease !important;
+    box-shadow: 3px 3px 0px #111111 !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.stApp .stButton > button[kind="primary"],
+.stApp .stButton > button[data-testid="stBaseButton-primary"],
+.stApp .stFormSubmitButton > button[kind="primary"],
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: #F04438 !important;
+    background-color: #F04438 !important;
+    color: #FFFFFF !important;
+}
+
+.stApp .stButton > button[kind="primary"] *,
+.stApp .stButton > button[data-testid="stBaseButton-primary"] *,
+.stApp .stFormSubmitButton > button[kind="primary"] *,
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"] * {
+    color: #FFFFFF !important;
 }
 
 .stApp .stButton > button[kind="primary"]:hover,
-.stApp .stFormSubmitButton > button[kind="primary"]:hover {
-    background: linear-gradient(135deg, #5648EB 0%, #7C3AED 100%) !important;
-    box-shadow: 0 6px 20px rgba(124, 107, 255, 0.45) !important;
-    transform: translateY(-1px);
+.stApp .stButton > button[data-testid="stBaseButton-primary"]:hover,
+.stApp .stFormSubmitButton > button[kind="primary"]:hover,
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    background: #D92D20 !important;
+    background-color: #D92D20 !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #111111 !important;
 }
 
 .stApp .stButton > button[kind="secondary"],
-.stApp .stFormSubmitButton > button[kind="secondary"] {
-    background: #1A2234 !important;
-    border: 1.5px solid #334155 !important;
-    color: #E2E8F0 !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-    transition: all 0.15s ease !important;
+.stApp .stButton > button[data-testid="stBaseButton-secondary"],
+.stApp .stDownloadButton > button,
+.stApp .stFormSubmitButton > button[kind="secondary"],
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-secondaryFormSubmit"],
+.stApp .stLinkButton > a {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+}
+
+.stApp .stButton > button[kind="secondary"] *,
+.stApp .stButton > button[data-testid="stBaseButton-secondary"] *,
+.stApp .stDownloadButton > button *,
+.stApp .stFormSubmitButton > button[kind="secondary"] *,
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-secondaryFormSubmit"] *,
+.stApp .stLinkButton > a * {
+    color: #111111 !important;
 }
 
 .stApp .stButton > button[kind="secondary"]:hover,
-.stApp .stFormSubmitButton > button[kind="secondary"]:hover {
-    background: #222C42 !important;
-    border-color: #7C6BFF !important;
+.stApp .stButton > button[data-testid="stBaseButton-secondary"]:hover,
+.stApp .stDownloadButton > button:hover,
+.stApp .stFormSubmitButton > button[kind="secondary"]:hover,
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
+.stApp .stLinkButton > a:hover {
+    background: #FFE033 !important;
+    background-color: #FFE033 !important;
+    color: #111111 !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #111111 !important;
+}
+
+/* Step 5 Quick Topic Ideas: Explicit Sunshine Yellow Tactile Action Buttons */
+[class*="st-key-gen_quick_idea_"] button {
+    background: #FFE033 !important;
+    background-color: #FFE033 !important;
+    color: #111111 !important;
+    border: 2.5px solid #111111 !important;
+    box-shadow: 3px 3px 0px #111111 !important;
+}
+
+[class*="st-key-gen_quick_idea_"] button * {
+    color: #111111 !important;
+}
+
+[class*="st-key-gen_quick_idea_"] button:hover {
+    background: #2B8CFF !important;
+    background-color: #2B8CFF !important;
     color: #FFFFFF !important;
 }
 
-/* Elevated Bordered Containers, Expanders, Tabs, Metrics, Code */
+[class*="st-key-gen_quick_idea_"] button:hover * {
+    color: #FFFFFF !important;
+}
+
+/* File Uploader Light Surface */
+[data-testid="stFileUploader"] section {
+    background-color: #FFFFFF !important;
+    border: 2px dashed #111111 !important;
+    border-radius: 12px !important;
+    color: #111111 !important;
+}
+
+[data-testid="stFileUploader"] section * {
+    color: #111111 !important;
+}
+
+/* Containers, Expanders, Tabs, Metrics, Code & Captions */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #131926 !important;
-    border: 1px solid rgba(148, 163, 184, 0.14) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    background-color: #FFFFFF !important;
+    border: 2.5px solid #111111 !important;
+    border-radius: 16px !important;
+    box-shadow: 4px 4px 0px #111111 !important;
+    padding: 0.35rem !important;
 }
 
 [data-testid="stExpander"] {
-    background-color: #131926 !important;
-    border: 1px solid rgba(148, 163, 184, 0.14) !important;
+    background-color: #FFFFFF !important;
+    border: 2.5px solid #111111 !important;
     border-radius: 14px !important;
+    box-shadow: 4px 4px 0px #111111 !important;
 }
 
 [data-testid="stExpander"] summary,
 [data-testid="stExpander"] summary p {
-    color: #E2E8F0 !important;
-    font-weight: 600 !important;
+    color: #111111 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
 }
 
+[data-baseweb="tab-list"],
 .stTabs [data-baseweb="tab-list"] {
-    gap: 0.35rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    gap: 10px !important;
+    border-bottom: 2.5px solid #111111 !important;
+    padding-bottom: 8px !important;
+    flex-wrap: wrap !important;
 }
 
+[data-baseweb="tab-list"] button[data-baseweb="tab"],
 .stTabs button[data-baseweb="tab"] {
-    color: #94A3B8 !important;
-    font-weight: 600 !important;
-    border-radius: 8px 8px 0 0;
-    padding: 0.55rem 0.95rem;
+    color: #111111 !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 2px solid #111111 !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1.05rem !important;
+    opacity: 1 !important;
 }
 
+[data-baseweb="tab-list"] button[data-baseweb="tab"] p,
+[data-baseweb="tab-list"] button[data-baseweb="tab"] span,
+[data-baseweb="tab-list"] button[data-baseweb="tab"] div,
+.stTabs button[data-baseweb="tab"] p,
+.stTabs button[data-baseweb="tab"] span,
+.stTabs button[data-baseweb="tab"] div {
+    color: #111111 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+[data-baseweb="tab-list"] button[data-baseweb="tab"]:hover,
+.stTabs button[data-baseweb="tab"]:hover {
+    background: #FFF6CC !important;
+    background-color: #FFF6CC !important;
+    color: #111111 !important;
+}
+
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"],
 .stTabs button[data-baseweb="tab"][aria-selected="true"] {
-    color: #F8FAFC !important;
-    background: rgba(124, 107, 255, 0.12) !important;
+    color: #111111 !important;
+    background: #FFE033 !important;
+    background-color: #FFE033 !important;
+    border: 2.5px solid #111111 !important;
+    box-shadow: 3px 3px 0px #111111 !important;
+}
+
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] p,
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] span,
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] div {
+    color: #111111 !important;
 }
 
 [data-testid="stMetric"] {
-    background: #131926;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 12px;
-    padding: 0.75rem 0.9rem;
+    background: #FFFFFF !important;
+    border: 2.5px solid #111111 !important;
+    border-radius: 14px !important;
+    padding: 0.85rem 1rem !important;
+    box-shadow: 4px 4px 0px #111111 !important;
 }
 
 [data-testid="stMetricLabel"] p {
-    color: #94A3B8 !important;
-    font-size: 0.8rem !important;
+    color: #27272A !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
 }
 
 [data-testid="stMetricValue"] {
-    color: #F8FAFC !important;
+    color: #111111 !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
 }
 
 [data-testid="stCodeBlock"] pre {
-    background-color: #0D121E !important;
-    border: 1px solid rgba(148, 163, 184, 0.16) !important;
-    border-radius: 10px !important;
-    color: #E2E8F0 !important;
+    background-color: #FAF8F2 !important;
+    border: 2px solid #111111 !important;
+    border-radius: 12px !important;
+    color: #111111 !important;
+    font-size: 15px !important;
 }
 
 [data-testid="stCaptionContainer"] p {
-    color: #94A3B8 !important;
+    color: #27272A !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #111111 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
 }
 </style>
 """
 
 
 def inject_custom_css() -> None:
-    """Inject the AI Marketing Studio dark-slate SaaS design system CSS."""
+    """Inject the AI Marketing Studio Neo-Brutalist Creator Studio CSS."""
     compact = "\n".join(line.strip() for line in DESIGN_SYSTEM_CSS.splitlines() if line.strip())
     st.markdown(compact, unsafe_allow_html=True)

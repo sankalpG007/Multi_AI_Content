@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional
 import streamlit as st
 
 from api_client import ApiError, MarketingStudioApiClient
-from components.badges import pill_html, qc_badge_html, render_api_error, render_html
+from components.badges import brutal_card, pill_html, qc_badge_html, render_api_error, render_html
 from components.content_preview import render_content_preview
 from components.media_gallery import render_media_asset_gallery
 from state import navigate_to
@@ -261,10 +261,10 @@ def _render_air_launchpad(
             render_html(
                 f"""
                 <div class="qc-action-card" style="margin-top:0;">
-                    <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6EE7B7;margin-bottom:0.25rem;">
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.84rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#111111;margin-bottom:0.25rem;">
                         📡 Air Content — Social Media Launchpad
                     </div>
-                    <div style="font-size:1.12rem;font-weight:700;color:#F8FAFC;margin-bottom:0.45rem;">
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:1.22rem;font-weight:700;color:#111111;margin-bottom:0.45rem;">
                         {html.escape(str(pkg.get("topic", "Approved Content")))}
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
@@ -571,11 +571,11 @@ def _render_ready_to_push_card(
             st.caption(f"Approved by **{reviewer}** · Ready to publish manually on social media.")
             render_html(
                 """
-                <div class="qc-action-card" style="padding:0.8rem 1rem;margin:0.45rem 0;">
-                    <div style="font-size:0.9rem;font-weight:700;color:#6EE7B7;">
+                <div class="qc-action-card" style="padding:0.9rem 1.05rem;margin:0.45rem 0;">
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:1.02rem;font-weight:700;color:#111111;">
                         📡 Air Content Stage
                     </div>
-                    <div style="font-size:0.83rem;color:#CBD5E1;">
+                    <div style="font-size:0.95rem;font-weight:600;color:#111111;margin-top:0.2rem;">
                         Open the Social Media Launchpad to copy/download the finished post, open your social page, and mark it as aired.
                     </div>
                 </div>
@@ -689,6 +689,12 @@ def render_approval_center(
     flash_msg = st.session_state.pop("approval_flash_msg", None)
     if flash_msg:
         st.success(flash_msg)
+
+    brutal_card(
+        title="⚑ Approval Center & Air Launchpad",
+        subtitle="Review QC-passed scripts in Ready to Push, approve for social airing, schedule in IST, or log live post results.",
+        accent_color="green",
+    )
 
     biz_filter = active_business["business_id"] if active_business else None
     try:

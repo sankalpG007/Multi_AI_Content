@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 import streamlit as st
 
 from api_client import ApiError, MarketingStudioApiClient
-from components.badges import pill_html, render_api_error, render_html
+from components.badges import brutal_card, language_badge_html, pill_html, render_api_error, render_html
 from components.media_gallery import render_media_asset_gallery
 from state import DEFAULT_BACKEND_URL, get_channels_for_business
 
@@ -66,20 +66,24 @@ def _render_brand_voice_tab(
 
     is_re = selected_biz_id == "real_estate"
     brand_pill = pill_html("pill-blue" if is_re else "pill-warning", "Real Estate" if is_re else "Numerology & Astro")
-    langs = ", ".join(selected_biz.get("supported_languages") or [])
+    lang_list = list(selected_biz.get("supported_languages") or ["English", "Hindi", "Hinglish"])
+    if "Hinglish" not in lang_list:
+        lang_list.append("Hinglish")
+    lang_pills = " ".join(language_badge_html(l) for l in lang_list)
     render_html(
         f"""
         <div class="surface-card" style="margin-bottom:0.85rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
                 <div>
-                    <strong style="font-size:1.02rem;color:#F8FAFC;">{html.escape(str(selected_biz.get("company_name", "")))}</strong>
-                    <div style="font-size:0.82rem;color:#94A3B8;margin-top:0.18rem;">
-                        Market: {html.escape(str(selected_biz.get("target_market", "Pan India")))} · Languages: {html.escape(langs)}
+                    <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;color:#111111;">{html.escape(str(selected_biz.get("company_name", "")))}</strong>
+                    <div style="font-size:0.95rem;font-weight:600;color:#27272A;margin-top:0.2rem;">
+                        Market: {html.escape(str(selected_biz.get("target_market", "Pan India")))}
                     </div>
+                    <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.4rem;">{lang_pills}</div>
                 </div>
                 <div>{brand_pill}</div>
             </div>
-            <div style="font-size:0.8rem;color:#CBD5E1;margin-top:0.45rem;">
+            <div style="font-size:0.95rem;font-weight:600;color:#111111;margin-top:0.5rem;">
                 <strong>Knowledge Status:</strong> {html.escape(str(selected_biz.get("verified_knowledge_status", "")))}
             </div>
         </div>
@@ -102,8 +106,8 @@ def _render_brand_voice_tab(
                 f"""
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">
                     <div>
-                        <strong style="font-size:1rem;color:#F8FAFC;">{html.escape(platform)} Channel</strong>
-                        <span style="font-size:0.78rem;color:#94A3B8;margin-left:0.4rem;">({html.escape(ch_id)})</span>
+                        <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;color:#111111;">{html.escape(platform)} Channel</strong>
+                        <span style="font-size:0.92rem;font-weight:600;color:#27272A;margin-left:0.4rem;">({html.escape(ch_id)})</span>
                     </div>
                     <div>{pill_html("pill-blue", platform)} {formats_html}</div>
                 </div>
@@ -292,12 +296,12 @@ def _render_verified_facts_tab(
                 render_html(
                     f"""
                     <div>
-                        <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                        <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;">
                             {pill_html("pill-pass", category)}
-                            <strong style="font-size:0.96rem;color:#F8FAFC;">{html.escape(title)}</strong>
+                            <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;color:#111111;">{html.escape(title)}</strong>
                             {source_pill}
                         </div>
-                        <div style="font-size:0.86rem;color:#CBD5E1;line-height:1.45;">
+                        <div style="font-size:1rem;color:#111111;line-height:1.5;">
                             {html.escape(content)}
                         </div>
                     </div>
@@ -481,16 +485,16 @@ def _render_system_connection_tab(
                 render_html(
                     f"""
                     <div class="surface-card">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
-                            <strong style="font-size:1.02rem;color:#F8FAFC;">{html.escape(biz.get('company_name', ''))}</strong>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+                            <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;color:#111111;">{html.escape(biz.get('company_name', ''))}</strong>
                             {pill_html("pill-brand", str(biz.get('business_id', '')))}
                         </div>
-                        <div style="font-size:0.84rem;color:#94A3B8;margin-bottom:0.45rem;">
+                        <div style="font-size:0.95rem;font-weight:600;color:#27272A;margin-bottom:0.45rem;">
                             Market: {html.escape(str(biz.get('target_market', '')))} ·
                             Languages: {html.escape(', '.join(biz.get('supported_languages') or []))}
                         </div>
-                        <div style="font-size:0.84rem;color:#CBD5E1;"><strong>Goals:</strong> {html.escape(', '.join(biz.get('business_goals') or []))}</div>
-                        <div style="font-size:0.79rem;color:#94A3B8;margin-top:0.35rem;">{html.escape(str(biz.get('verified_knowledge_status', '')))}</div>
+                        <div style="font-size:0.95rem;color:#111111;"><strong>Goals:</strong> {html.escape(', '.join(biz.get('business_goals') or []))}</div>
+                        <div style="font-size:0.9rem;font-weight:600;color:#27272A;margin-top:0.35rem;">{html.escape(str(biz.get('verified_knowledge_status', '')))}</div>
                     </div>
                     """
                 )
@@ -514,19 +518,23 @@ def _render_system_connection_tab(
                         pill_html("pill-neutral", str(f))
                         for f in (ch.get("content_formats") or [])
                     )
+                    ch_langs = list(ch.get("supported_languages") or ["English", "Hindi", "Hinglish"])
+                    if "Hinglish" not in ch_langs:
+                        ch_langs.append("Hinglish")
+                    ch_lang_pills = " ".join(language_badge_html(l) for l in ch_langs)
                     render_html(
                         f"""
                         <div class="surface-card">
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-                                <strong style="color:#F8FAFC;">{html.escape(str(ch.get('channel_id', '')))}</strong>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                                <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;color:#111111;">{html.escape(str(ch.get('channel_id', '')))}</strong>
                                 <div>{pill_html("pill-blue", str(ch.get('platform', '')).title())} {status_pill}</div>
                             </div>
-                            <div style="font-size:0.82rem;color:#94A3B8;margin-bottom:0.5rem;">
-                                Business: <code>{html.escape(str(ch.get('business_id', '')))}</code> ·
-                                Languages: {html.escape(', '.join(ch.get('supported_languages') or []))}
+                            <div style="font-size:0.94rem;font-weight:600;color:#27272A;margin-bottom:0.45rem;">
+                                Business: <code>{html.escape(str(ch.get('business_id', '')))}</code>
                             </div>
-                            <div style="margin-bottom:0.45rem;">{fmts}</div>
-                            <div style="font-size:0.78rem;color:#CBD5E1;">
+                            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.45rem;">{ch_lang_pills}</div>
+                            <div style="margin-bottom:0.5rem;">{fmts}</div>
+                            <div style="font-size:0.94rem;color:#111111;">
                                 Tone: {html.escape(str(ch.get('brand_tone', '')))} ·
                                 Audience: {html.escape(str(ch.get('target_audience', '')))}
                             </div>
@@ -542,8 +550,10 @@ def render_settings(
     channels: List[Dict[str, Any]],
     active_business: Optional[Dict[str, Any]] = None,
 ) -> None:
-    st.caption(
-        "Customize each brand's speaking style, manage approved company facts, and check backend health."
+    brutal_card(
+        title="⚙ Brand Studio & Settings",
+        subtitle="Customize each brand's speaking style, add approved company facts, manage logos & media, and check API health.",
+        accent_color="charcoal",
     )
     tab_voice, tab_facts, tab_media, tab_system = st.tabs(
         [

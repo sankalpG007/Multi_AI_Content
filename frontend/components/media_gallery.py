@@ -59,7 +59,7 @@ def render_media_asset_gallery(
                     render_html(
                         f"""
                         <div style="margin-bottom:0.45rem;">
-                            <div style="font-size:0.9rem;font-weight:700;color:#F8FAFC;margin-bottom:0.25rem;">
+                            <div style="font-family:'Space Grotesk',sans-serif;font-size:1.02rem;font-weight:700;color:#111111;margin-bottom:0.3rem;">
                                 {html.escape(title)}
                             </div>
                             <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">

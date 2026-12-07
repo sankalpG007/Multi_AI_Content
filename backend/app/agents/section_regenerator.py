@@ -148,7 +148,7 @@ class SectionRegenerator:
         result: ContentUpdateRequest,
         company_name: str,
     ) -> None:
-        if effective_lang != "Hindi":
+        if effective_lang not in ("Hindi", "Hinglish"):
             return
         fields_to_check: Dict[str, Any] = {}
         if result.hook is not None:
@@ -164,16 +164,27 @@ class SectionRegenerator:
         if not fields_to_check:
             return
         res = self._language_adapter.validate_nested_content(
-            language="Hindi",
+            language=effective_lang,
             company_name=company_name,
             content_fields=fields_to_check,
         )
-        if res.missing_devanagari_paths:
+        if effective_lang == "Hindi" and res.missing_devanagari_paths:
             raise ExternalServiceError(
                 service="gemini",
                 message=(
                     f"Regenerated '{section}' for Hindi did not contain Devanagari script: "
                     f"{', '.join(res.missing_devanagari_paths[:4])}."
+                ),
+                error_code="gemini_language_mismatch",
+                status_code=502,
+                retryable=True,
+            )
+        if effective_lang == "Hinglish" and res.mixed_language_paths:
+            raise ExternalServiceError(
+                service="gemini",
+                message=(
+                    f"Regenerated '{section}' for Hinglish contained Devanagari script instead of Roman-alphabet Hinglish: "
+                    f"{', '.join(res.mixed_language_paths[:4])}."
                 ),
                 error_code="gemini_language_mismatch",
                 status_code=502,

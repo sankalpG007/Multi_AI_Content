@@ -21,7 +21,7 @@ def _render_instagram_reels(payload: Dict[str, Any]) -> None:
     hook = str(payload.get("hook") or "")
     render_html(
         f'<div class="scene-card"><div class="scene-label">Opening Hook (First 3 Seconds)</div>'
-        f'<div style="font-size:1.05rem;font-weight:600;color:#F8FAFC;">{html.escape(hook)}</div></div>'
+        f'<div style="font-size:1.12rem;font-weight:700;color:#111111;">{html.escape(hook)}</div></div>'
     )
 
     scenes: List[Dict[str, Any]] = payload.get("scenes") or []
@@ -38,9 +38,9 @@ def _render_instagram_reels(payload: Dict[str, Any]) -> None:
                     f"""
                     <div class="scene-card">
                         <div class="scene-label">Scene {html.escape(str(scene.get('scene_number', '?')))} {html.escape(dur_txt)}</div>
-                        <div style="margin-bottom:0.45rem;color:#E2E8F0;"><strong>What to Say (Spoken Script):</strong> {html.escape(str(scene.get('voiceover', '')))}</div>
-                        <div style="margin-bottom:0.45rem;color:#E2E8F0;"><strong>Text Shown on Screen:</strong> <span class="pill pill-brand">{html.escape(str(scene.get('on_screen_text', '')))}</span></div>
-                        <div style="font-size:0.84rem;color:#94A3B8;"><strong>Visual / Camera Idea:</strong> {html.escape(str(scene.get('visual_direction', '')))}</div>
+                        <div style="margin-bottom:0.45rem;color:#111111;"><strong>What to Say (Spoken Script):</strong> {html.escape(str(scene.get('voiceover', '')))}</div>
+                        <div style="margin-bottom:0.45rem;color:#111111;"><strong>Text Shown on Screen:</strong> <span class="pill pill-brand">{html.escape(str(scene.get('on_screen_text', '')))}</span></div>
+                        <div style="font-size:0.94rem;color:#27272A;"><strong>Visual / Camera Idea:</strong> {html.escape(str(scene.get('visual_direction', '')))}</div>
                     </div>
                     """
                 )
@@ -60,7 +60,7 @@ def _render_instagram_carousel(payload: Dict[str, Any]) -> None:
     cover = str(payload.get("cover_headline") or "")
     render_html(
         f'<div class="scene-card"><div class="scene-label">Cover Slide Headline</div>'
-        f'<div style="font-size:1.1rem;font-weight:700;color:#F8FAFC;">{html.escape(cover)}</div></div>'
+        f'<div style="font-size:1.12rem;font-weight:700;color:#111111;">{html.escape(cover)}</div></div>'
     )
 
     slides: List[Dict[str, Any]] = payload.get("slides") or []
@@ -75,9 +75,9 @@ def _render_instagram_carousel(payload: Dict[str, Any]) -> None:
                     f"""
                     <div class="scene-card">
                         <div class="scene-label">Slide {html.escape(str(slide.get('slide_number', '?')))}</div>
-                        <div style="font-size:0.98rem;font-weight:700;margin-bottom:0.35rem;color:#F8FAFC;">{html.escape(str(slide.get('headline', '')))}</div>
-                        <div style="margin-bottom:0.45rem;color:#E2E8F0;">{html.escape(str(slide.get('body_text', '')))}</div>
-                        <div style="font-size:0.82rem;color:#94A3B8;"><strong>Visual / Camera Idea:</strong> {html.escape(str(slide.get('visual_direction', '')))}</div>
+                        <div style="font-size:1.04rem;font-weight:700;margin-bottom:0.35rem;color:#111111;">{html.escape(str(slide.get('headline', '')))}</div>
+                        <div style="margin-bottom:0.45rem;color:#111111;">{html.escape(str(slide.get('body_text', '')))}</div>
+                        <div style="font-size:0.92rem;color:#27272A;"><strong>Visual / Camera Idea:</strong> {html.escape(str(slide.get('visual_direction', '')))}</div>
                     </div>
                     """
                 )
@@ -103,9 +103,9 @@ def _render_instagram_stories(payload: Dict[str, Any]) -> None:
                 f"""
                 <div class="scene-card">
                     <div class="scene-label">Frame {html.escape(str(frame.get('frame_number', '?')))}</div>
-                    <div style="font-weight:600;color:#F8FAFC;margin-bottom:0.45rem;"><strong>Text Shown on Screen:</strong> {html.escape(str(frame.get('text_overlay', '')))}</div>
-                    <div style="font-size:0.82rem;color:#94A3B8;margin-bottom:0.35rem;"><strong>Visual / Camera Idea:</strong> {html.escape(str(frame.get('visual_direction', '')))}</div>
-                    <div style="font-size:0.82rem;"><span class="pill pill-blue">{html.escape(str(sticker))}</span></div>
+                    <div style="font-weight:700;color:#111111;margin-bottom:0.45rem;"><strong>Text Shown on Screen:</strong> {html.escape(str(frame.get('text_overlay', '')))}</div>
+                    <div style="font-size:0.92rem;color:#27272A;margin-bottom:0.35rem;"><strong>Visual / Camera Idea:</strong> {html.escape(str(frame.get('visual_direction', '')))}</div>
+                    <div style="font-size:0.88rem;"><span class="pill pill-blue">{html.escape(str(sticker))}</span></div>
                 </div>
                 """
             )
@@ -157,8 +157,8 @@ def _render_youtube_long_form(payload: Dict[str, Any]) -> None:
                 f"""
                 <div class="scene-card">
                     <div class="scene-label">{html.escape(str(ch.get('timestamp_hint', '')))} · Chapter {html.escape(str(ch.get('chapter_number', '?')))}</div>
-                    <div style="font-weight:700;font-size:1rem;color:#F8FAFC;margin-bottom:0.35rem;">{html.escape(str(ch.get('title', '')))}</div>
-                    <ul style="margin:0;padding-left:1.2rem;color:#CBD5E1;">{pts}</ul>
+                    <div style="font-weight:700;font-size:1.05rem;color:#111111;margin-bottom:0.35rem;">{html.escape(str(ch.get('title', '')))}</div>
+                    <ul style="margin:0;padding-left:1.2rem;color:#111111;">{pts}</ul>
                 </div>
                 """
             )
@@ -176,8 +176,8 @@ def _render_youtube_long_form(payload: Dict[str, Any]) -> None:
                 f"""
                 <div class="scene-card">
                     <div class="scene-label">{html.escape(str(sec.get('section', 'Section')))}</div>
-                    <div style="margin-bottom:0.45rem;color:#E2E8F0;"><strong>What to Say (Spoken Script):</strong> {html.escape(str(sec.get('spoken_script', '')))}</div>
-                    <div style="font-size:0.84rem;color:#94A3B8;"><strong>Visual / Camera Idea:</strong> {html.escape(str(sec.get('b_roll_or_visual_note', '')))}</div>
+                    <div style="margin-bottom:0.45rem;color:#111111;"><strong>What to Say (Spoken Script):</strong> {html.escape(str(sec.get('spoken_script', '')))}</div>
+                    <div style="font-size:0.94rem;color:#27272A;"><strong>Visual / Camera Idea:</strong> {html.escape(str(sec.get('b_roll_or_visual_note', '')))}</div>
                     {ost_html}
                 </div>
                 """
@@ -224,9 +224,9 @@ def _render_youtube_shorts(payload: Dict[str, Any]) -> None:
                     f"""
                     <div class="scene-card">
                         <div class="scene-label">Scene {html.escape(str(scene.get('scene_number', '?')))} {html.escape(dur_txt)}</div>
-                        <div style="margin-bottom:0.45rem;color:#E2E8F0;"><strong>What to Say (Spoken Script):</strong> {html.escape(str(scene.get('spoken_line', '')))}</div>
-                        <div style="margin-bottom:0.45rem;color:#E2E8F0;"><strong>Text Shown on Screen:</strong> <span class="pill pill-brand">{html.escape(str(scene.get('on_screen_text', '')))}</span></div>
-                        <div style="font-size:0.84rem;color:#94A3B8;"><strong>Visual / Camera Idea:</strong> {html.escape(str(scene.get('visual_direction', '')))}</div>
+                        <div style="margin-bottom:0.45rem;color:#111111;"><strong>What to Say (Spoken Script):</strong> {html.escape(str(scene.get('spoken_line', '')))}</div>
+                        <div style="margin-bottom:0.45rem;color:#111111;"><strong>Text Shown on Screen:</strong> <span class="pill pill-brand">{html.escape(str(scene.get('on_screen_text', '')))}</span></div>
+                        <div style="font-size:0.94rem;color:#27272A;"><strong>Visual / Camera Idea:</strong> {html.escape(str(scene.get('visual_direction', '')))}</div>
                     </div>
                     """
                 )

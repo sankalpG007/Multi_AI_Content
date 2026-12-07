@@ -15,7 +15,7 @@ NUMEROLOGY_BUSINESS = BusinessProfileSchema(
         "youtube": "https://www.youtube.com/@MeghaMauryaNumerologyVaastu",
     },
     target_market="Pan India",
-    supported_languages=["English", "Hindi"],
+    supported_languages=["English", "Hindi", "Hinglish"],
     business_goals=[
         "Brand growth",
         "Service and consultation enquiries",

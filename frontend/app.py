@@ -64,8 +64,12 @@ def main() -> None:
                 <div class="sb-brand-icon">✦</div>
                 <div>
                     <div class="sb-brand-title">AI MARKETING STUDIO</div>
-                    <div class="sb-brand-sub">Multi-Agent Command Center</div>
+                    <div class="sb-brand-sub">Creator Studio Command Center</div>
                 </div>
+            </div>
+            <div class="sb-cta-card">
+                <div class="sb-cta-eyebrow">Studio Ready</div>
+                <div class="sb-cta-title">✨ Create Something Amazing →</div>
             </div>
             """
         )
@@ -136,9 +140,9 @@ def main() -> None:
     current_page = str(st.session_state.get("current_page", "Overview"))
     nav_history = list(st.session_state.get("nav_history") or [])
     if nav_history:
-        back_col, hdr_col = st.columns([1.15, 8.85], gap="small")
+        back_col, hdr_col = st.columns([1.45, 8.55], gap="medium")
         with back_col:
-            st.markdown("<div style='height: 0.45rem;'></div>", unsafe_allow_html=True)
+            st.markdown("<div style='height: 0.7rem;'></div>", unsafe_allow_html=True)
             if st.button("← Back", key="global_back_btn", use_container_width=True):
                 navigate_back()
                 st.rerun()

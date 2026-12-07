@@ -88,10 +88,15 @@ class StrategyAgent:
     ) -> List[CampaignIdeaItem]:
         """Generate AI-suggested campaign ideas constrained to business & channel rules."""
         guardrails = "\n".join(f"- {rule}" for rule in business.accuracy_guardrails)
+        lang_guidance = (
+            "Write all outputs in Hinglish (conversational spoken Hindi written strictly in Roman/English letters, NEVER Devanagari script; keep technical terms like RERA, ROI, EMI, Mulank, Life Path clear)."
+            if language == "Hinglish"
+            else f"Write all outputs in {language}."
+        )
         system_instruction = (
             "You are a senior social media marketing strategist for Phase 1 planning. "
             "Generate campaign ideas ONLY (no full scripts, captions, or finished posts). "
-            f"Write all outputs in {language}. "
+            f"{lang_guidance} "
             f"Restrict `suggested_format` strictly to one of: {', '.join(channel.content_formats)}.\n"
             f"Mandatory guardrails:\n{guardrails}"
         )
@@ -162,10 +167,15 @@ class StrategyAgent:
         audience_pending = "pending" in channel.target_audience.lower()
         guardrails = "\n".join(f"- {rule}" for rule in business.accuracy_guardrails)
 
+        lang_guidance = (
+            "Write all outputs in Hinglish (conversational spoken Hindi written strictly in Roman/English letters, NEVER Devanagari script; keep technical terms clear)."
+            if language == "Hinglish"
+            else f"Write all outputs in {language}."
+        )
         system_instruction = (
             "You are a senior social media strategy architect for Phase 1 campaign planning. "
             "Do NOT generate full finished content packages, full video scripts, or final captions (Phase 2). "
-            f"Write all outputs in {language}. "
+            f"{lang_guidance} "
             f"Restrict `recommended_formats` strictly to: {', '.join(channel.content_formats)}. "
             "Do not invent unverified company claims, pricing, credentials, or guaranteed outcomes.\n"
             f"Mandatory guardrails:\n{guardrails}"

@@ -93,6 +93,10 @@ From `backend\`:
 - Health check: http://127.0.0.1:8000/health
 - Swagger docs: http://127.0.0.1:8000/docs
 
+
+cd D:\Desktop\vscode\RGC\Multi_AI_Content\frontend
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+
 ## Starting n8n (Docker Compose)
 
 From `n8n\`:

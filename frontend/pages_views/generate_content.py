@@ -8,6 +8,7 @@ import streamlit as st
 from api_client import ApiError, MarketingStudioApiClient
 from components.badges import (
     approval_badge_html,
+    brutal_card,
     pill_html,
     qc_badge_html,
     render_api_error,
@@ -122,17 +123,17 @@ def _render_brand_identity_banner(selected_biz: Dict[str, Any]) -> None:
         f"""
         <div class="{banner_cls}">
             <div>
-                <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#C4B5FD;margin-bottom:0.2rem;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#111111;margin-bottom:0.2rem;">
                     Active Brand Workspace · Isolated Pipeline
                 </div>
-                <div style="font-size:1.08rem;font-weight:700;color:#F8FAFC;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:1.18rem;font-weight:700;color:#111111;">
                     {html.escape(str(selected_biz.get("company_name", bid)))}
                 </div>
-                <div style="font-size:0.8rem;color:#CBD5E1;margin-top:0.2rem;">
+                <div style="font-size:0.95rem;font-weight:600;color:#27272A;margin-top:0.2rem;">
                     Market: {html.escape(str(selected_biz.get("target_market", "Pan India")))} · Languages: {html.escape(langs)}
                 </div>
             </div>
-            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
                 {accent_pill}
             </div>
         </div>
@@ -227,6 +228,12 @@ def render_generate_content(
     if saved_tpl_msg:
         st.success(saved_tpl_msg)
 
+    brutal_card(
+        title="✦ Create Content Studio",
+        subtitle="Pick your brand, channel, format & topic to generate a ready-to-post script in English, Hindi, or Hinglish.",
+        accent_color="yellow",
+    )
+
     # ------------------------------------------------------------------
     # QUICK START — SAVED TEMPLATES (1-Click Auto-Fill)
     # ------------------------------------------------------------------
@@ -239,8 +246,7 @@ def render_generate_content(
     except ApiError:
         brand_templates = []
 
-    with st.container(border=True):
-        st.markdown("##### ⚡ Quick Start from a Saved Template (Optional)")
+    with st.expander("⚡ Quick Start from a Saved Template (Optional)", expanded=False):
         st.caption(
             f"Auto-fill channel, format, topic, and style for {biz_map[preview_biz_id]['company_name']} in 1 click."
         )
@@ -297,18 +303,27 @@ def render_generate_content(
             st.caption("No saved templates found for this brand yet — save any setup below in Step 5.")
 
     # ------------------------------------------------------------------
-    # TOP FLOW — STEPS 1 TO 6 (Full Width, Top-to-Bottom)
+    # TOP FLOW — STEPS 1 TO 6 (Clean, Numbered & Progressive)
     # ------------------------------------------------------------------
 
     # Card 1: Steps 1-4 (Brand, Channel, Format, Language)
     with st.container(border=True):
-        st.markdown("#### Step 1–4 · Brand, Channel & Format")
-        st.caption("Select which brand you are creating for, the social channel, and the exact post or video format.")
+        render_html(
+            """
+            <div class="step-header-row">
+                <div class="step-num-badge">1–4</div>
+                <div>
+                    <div class="step-header-title">Setup Brand, Channel, Format &amp; Language</div>
+                    <div class="step-header-sub">Pick which brand you are writing for, where it goes, and what language viewers speak.</div>
+                </div>
+            </div>
+            """
+        )
 
         row_biz, row_ch = st.columns(2, gap="large")
         with row_biz:
             selected_biz_id = st.selectbox(
-                "Step 1 · Select Business",
+                "1. Business Brand",
                 options=biz_ids,
                 index=default_biz_idx,
                 format_func=lambda bid: f"{biz_map[bid]['company_name']} ({bid})",
@@ -328,7 +343,7 @@ def render_generate_content(
 
         with row_ch:
             selected_ch_id = st.selectbox(
-                "Step 2 · Select Channel",
+                "2. Platform & Channel",
                 options=ch_ids,
                 format_func=lambda cid: f"{cid} ({ch_map[cid]['platform'].title()})",
                 key="gen_channel_select",
@@ -342,22 +357,32 @@ def render_generate_content(
         c_fmt, c_lang = st.columns(2, gap="large")
         with c_fmt:
             selected_format = st.selectbox(
-                "Step 3 · Select Format",
+                "3. Content Format",
                 options=list(selected_channel.get("content_formats") or []),
                 key="gen_format_select",
             )
         with c_lang:
+            raw_langs = list(selected_channel.get("supported_languages") or ["English", "Hindi"])
+            lang_options = list(dict.fromkeys([*raw_langs, "Hinglish"]))
             selected_language = st.selectbox(
-                "Step 4 · Select Language",
-                options=list(selected_channel.get("supported_languages") or []),
+                "4. Language",
+                options=lang_options,
                 key="gen_language_select",
             )
+            st.caption("Hinglish = Hindi written in English letters (e.g., 'Aaj hum dekhenge...')")
 
-    # Card 2: Step 5 (Spacious Topic & Viewer Details)
+    # Card 2: Step 5 (Topic / Idea + Progressive Optional Settings)
     with st.container(border=True):
-        st.markdown("#### Step 5 · Describe Your Video / Post Idea")
-        st.caption(
-            "Write your topic in plain words or pick one of the starter ideas below, then tailor who is watching."
+        render_html(
+            """
+            <div class="step-header-row">
+                <div class="step-num-badge">5</div>
+                <div>
+                    <div class="step-header-title">Topic / Idea</div>
+                    <div class="step-header-sub">Pick a starter topic card below or write your own idea in plain words.</div>
+                </div>
+            </div>
+            """
         )
 
         quick_ideas = _QUICK_TOPIC_IDEAS.get(
@@ -368,18 +393,26 @@ def render_generate_content(
                 "Step-by-step introductory guide",
             ],
         )
-        st.caption("**Quick Topic Ideas (click to fill automatically):**")
-        q_cols = st.columns(3)
+        q_cols = st.columns(3, gap="medium")
         for idx, idea_text in enumerate(quick_ideas[:3]):
-            short_lbl = idea_text[:40] + ("..." if len(idea_text) > 40 else "")
-            if q_cols[idx].button(
-                f"✦ {short_lbl}",
-                key=f"gen_quick_idea_{idx}",
-                help=idea_text,
-                use_container_width=True,
-            ):
-                st.session_state["gen_topic_input"] = idea_text
-                st.session_state.pop("last_topic_validation", None)
+            with q_cols[idx]:
+                render_html(
+                    f"""
+                    <div class="quick-idea-card">
+                        <span class="quick-idea-tag">Quick Idea #{idx + 1}</span>
+                        <div class="quick-idea-title">{html.escape(idea_text)}</div>
+                        <div class="quick-idea-hint">Ready-to-customize brand topic</div>
+                    </div>
+                    """
+                )
+                if st.button(
+                    "Use This Topic →",
+                    key=f"gen_quick_idea_{idx}",
+                    help=idea_text,
+                    use_container_width=True,
+                ):
+                    st.session_state["gen_topic_input"] = idea_text
+                    st.session_state.pop("last_topic_validation", None)
 
         topic = st.text_area(
             "Your Topic / Video or Post Idea",
@@ -388,45 +421,66 @@ def render_generate_content(
             key="gen_topic_input",
         )
 
-        val_col1, val_col2 = st.columns([1.1, 2.9])
-        with val_col1:
-            check_topic_clicked = st.button(
-                "Check Topic Fit",
-                use_container_width=True,
-                key="gen_validate_topic_btn",
-            )
-        with val_col2:
-            st.caption("Optional check: confirms your topic aligns with your selected business before writing.")
-
-        if check_topic_clicked:
-            if not topic.strip():
-                st.warning("Enter a topic first to check brand fit.")
-            else:
-                try:
-                    with st.status("Checking brand & topic alignment...", expanded=True) as val_status:
-                        st.write("1/2 Reviewing topic against brand guidelines...")
-                        bar = st.progress(0.5)
-                        verdict = client.validate_topic(
-                            {
-                                "business_id": selected_biz_id,
-                                "channel_id": selected_ch_id,
-                                "language": selected_language,
-                                "topic": topic.strip(),
-                            }
-                        )
-                        bar.progress(1.0)
-                        val_status.update(
-                            label=f"Topic check complete: {str(verdict.get('classification', '')).upper()}",
-                            state="complete",
-                            expanded=False,
-                        )
-                    st.session_state["last_topic_validation"] = verdict
-                except ApiError as exc:
-                    render_api_error(exc, context="Topic validation failed")
-
         ack_warning = True
         override_auth = False
         override_reason = ""
+
+        with st.expander("🎛 Optional Details (Goal, Target Viewer, Style & Brand Fit Check)", expanded=False):
+            val_col1, val_col2 = st.columns([1.2, 2.8], gap="medium")
+            with val_col1:
+                check_topic_clicked = st.button(
+                    "Check Topic Fit",
+                    use_container_width=True,
+                    key="gen_validate_topic_btn",
+                )
+            with val_col2:
+                st.caption("Confirms your topic aligns with your selected business before writing.")
+
+            if check_topic_clicked:
+                if not topic.strip():
+                    st.warning("Enter a topic first to check brand fit.")
+                else:
+                    try:
+                        with st.status("Checking brand & topic alignment...", expanded=True) as val_status:
+                            st.write("1/2 Reviewing topic against brand guidelines...")
+                            bar = st.progress(0.5)
+                            verdict = client.validate_topic(
+                                {
+                                    "business_id": selected_biz_id,
+                                    "channel_id": selected_ch_id,
+                                    "language": selected_language,
+                                    "topic": topic.strip(),
+                                }
+                            )
+                            bar.progress(1.0)
+                            val_status.update(
+                                label=f"Topic check complete: {str(verdict.get('classification', '')).upper()}",
+                                state="complete",
+                                expanded=False,
+                            )
+                        st.session_state["last_topic_validation"] = verdict
+                    except ApiError as exc:
+                        render_api_error(exc, context="Topic validation failed")
+
+            objective = st.text_input(
+                "Goal of This Video / Post",
+                placeholder="e.g., Educate buyers and generate genuine enquiries",
+                key="gen_objective_input",
+            )
+            a_col, t_col = st.columns(2, gap="large")
+            with a_col:
+                target_audience = st.text_input(
+                    "Who Is Watching? (Target Viewer)",
+                    placeholder="e.g., First-time homebuyers in India",
+                    key="gen_audience_input",
+                )
+            with t_col:
+                tone_style = st.text_input(
+                    "Speaking Style & Tone",
+                    placeholder="e.g., Friendly, trustworthy expert",
+                    key="gen_tone_input",
+                )
+
         cached_verdict = st.session_state.get("last_topic_validation")
         if (
             isinstance(cached_verdict, dict)
@@ -436,26 +490,6 @@ def render_generate_content(
             ack_warning, override_auth, override_reason = _render_topic_validation_feedback(
                 cached_verdict,
                 selected_biz_id=selected_biz_id,
-            )
-
-        st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
-        objective = st.text_input(
-            "Goal of This Video / Post",
-            placeholder="e.g., Educate buyers and generate genuine enquiries",
-            key="gen_objective_input",
-        )
-        a_col, t_col = st.columns(2, gap="large")
-        with a_col:
-            target_audience = st.text_input(
-                "Who Is Watching? (Target Viewer)",
-                placeholder="e.g., First-time homebuyers in India",
-                key="gen_audience_input",
-            )
-        with t_col:
-            tone_style = st.text_input(
-                "Speaking Style & Tone",
-                placeholder="e.g., Friendly, trustworthy expert",
-                key="gen_tone_input",
             )
 
         with st.expander("💾 Save This Setup as a Reusable Template", expanded=False):
@@ -514,21 +548,29 @@ def render_generate_content(
                         st.session_state["gen_save_template_reset"] = True
                         st.rerun()
 
-    # Card 3: Step 6 (Research & Strategy Grounding)
+    # Card 3: Step 6 (Creation Mode & Optional Web Research)
     with st.container(border=True):
-        st.markdown("#### Step 6 · Research & Strategy (Optional)")
-        st.caption(
-            "Pick whether to draft quickly from your prompt or pull real web articles and a viewer strategy first."
+        render_html(
+            """
+            <div class="step-header-row">
+                <div class="step-num-badge">6</div>
+                <div>
+                    <div class="step-header-title">Creation Mode</div>
+                    <div class="step-header-sub">Write quickly from your prompt or ground your script in live web research &amp; strategy.</div>
+                </div>
+            </div>
+            """
         )
 
         creation_mode = st.radio(
-            "How Would You Like to Create This?",
+            "6. Creation Mode",
             options=_MODE_OPTIONS,
             index=0,
             horizontal=True,
             key="gen_creation_mode",
+            label_visibility="collapsed",
         )
-        st.info(_MODE_EXPLANATIONS[creation_mode])
+        st.caption(_MODE_EXPLANATIONS[creation_mode])
 
         selected_campaign_id: Optional[str] = None
         selected_research_id: Optional[str] = None
@@ -735,19 +777,19 @@ def render_generate_content(
         <div class="action-anchor-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.45rem;">
                 <div>
-                    <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#C4B5FD;">
-                        Final Step · Generate
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.84rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#111111;">
+                        Step 7 · Generate
                     </div>
-                    <div style="font-size:1.18rem;font-weight:700;color:#F8FAFC;">
-                        Step 7 — Create Your Final Content
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#111111;">
+                        7. Generate Your Final Content
                     </div>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
                     {anchor_pills}
                 </div>
             </div>
-            <div style="font-size:0.86rem;color:#CBD5E1;">
-                Everything looks set for <strong style="color:#F8FAFC;">{html.escape(selected_format)}</strong> in <strong style="color:#F8FAFC;">{html.escape(selected_language)}</strong>. Click the button below and your full package will appear in the Output Screen right underneath.
+            <div style="font-size:16px;font-weight:600;color:#111111;">
+                Everything looks set for <strong>{html.escape(selected_format)}</strong> in <strong>{html.escape(selected_language)}</strong>. Click the button below and your full package will appear in the Output Screen right underneath.
             </div>
         </div>
         """
@@ -851,10 +893,10 @@ def render_generate_content(
             <div class="output-stage-live">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
                     <div>
-                        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6EE7B7;">
+                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.84rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#111111;">
                             ✦ Live Generated Output Screen
                         </div>
-                        <div style="font-size:1.05rem;font-weight:700;color:#F8FAFC;margin-top:0.15rem;">
+                        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:#111111;margin-top:0.15rem;">
                             {html.escape(str(preview_pkg.get("topic", "Generated Content Package")))}
                         </div>
                     </div>
@@ -908,31 +950,31 @@ def render_generate_content(
             f"""
             <div class="output-empty-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.65rem;">
-                    <div style="font-size:1.05rem;font-weight:700;color:#F8FAFC;">
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:#111111;">
                         Output Screen — Ready for Your Content
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
                         {ready_pills}
                     </div>
                 </div>
-                <div style="font-size:0.88rem;color:#67E8F9;font-weight:600;margin-bottom:0.55rem;">
+                <div style="font-size:16px;color:#111111;font-weight:700;margin-bottom:0.55rem;">
                     What You Will Get: {html.escape(deliverables_line)}
                 </div>
-                <div style="font-size:0.85rem;color:#94A3B8;margin-bottom:0.75rem;">
-                    Your complete, copy-ready <strong style="color:#E2E8F0;">{html.escape(selected_format)}</strong> script, captions, hashtags, and visual ideas will appear right here as soon as generation finishes above.
+                <div style="font-size:16px;color:#27272A;margin-bottom:0.85rem;">
+                    Your complete, copy-ready <strong>{html.escape(selected_format)}</strong> script, captions, hashtags, and visual ideas will appear right here as soon as generation finishes above.
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;">
                     <div>
-                        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#C4B5FD;margin-bottom:0.35rem;">
+                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#111111;margin-bottom:0.35rem;">
                             Included Sections
                         </div>
-                        <ul style="margin:0;padding-left:1.15rem;font-size:0.84rem;color:#CBD5E1;">{blueprint_items}</ul>
+                        <ul style="margin:0;padding-left:1.15rem;font-size:0.96rem;color:#111111;">{blueprint_items}</ul>
                     </div>
                     <div>
-                        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#94A3B8;margin-bottom:0.35rem;">
+                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#111111;margin-bottom:0.35rem;">
                             Brand Safety Rules Applied
                         </div>
-                        <ul style="margin:0;padding-left:1.15rem;font-size:0.84rem;color:#CBD5E1;">{guardrail_items}</ul>
+                        <ul style="margin:0;padding-left:1.15rem;font-size:0.96rem;color:#111111;">{guardrail_items}</ul>
                     </div>
                 </div>
             </div>

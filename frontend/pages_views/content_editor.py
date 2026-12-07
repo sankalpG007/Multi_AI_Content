@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import streamlit as st
 
 from api_client import ApiError, MarketingStudioApiClient
-from components.badges import approval_badge_html, qc_badge_html, render_api_error
+from components.badges import approval_badge_html, brutal_card, language_badge_html, qc_badge_html, render_api_error
 from components.content_preview import render_content_preview
 from components.media_gallery import render_media_asset_gallery
 from state import navigate_to
@@ -59,6 +59,12 @@ def render_content_editor(
     if st.button("← Back to Content Library", key="ed_back_lib"):
         navigate_to("Content Library")
 
+    brutal_card(
+        title="✎ Content Details, Visual Prompts & Editor",
+        subtitle="Preview your storyboard, generate copy-ready visual prompts, attach graphics, or refine individual sections.",
+        accent_color="blue",
+    )
+
     biz_filter = active_business["business_id"] if active_business else None
     try:
         available = list(
@@ -99,6 +105,7 @@ def render_content_editor(
     approval_status = str(package.get("approval_status", "draft"))
     status_badges = " ".join(
         [
+            language_badge_html(str(package.get("language", ""))),
             qc_badge_html(qc_status),
             approval_badge_html(approval_status),
         ]
@@ -419,12 +426,13 @@ def render_content_editor(
                 f"Keep Package Language ({package.get('language', 'English')})",
                 "English",
                 "Hindi",
+                "Hinglish",
             ],
             key="regen_lang_select",
         )
         instruction = st.text_input(
             "Optional Improvement Instruction",
-            placeholder="e.g., Make the hook punchier / Rewrite conversationally in Hindi",
+            placeholder="e.g., Make the hook punchier / Rewrite conversationally in Hindi or Hinglish",
             key="regen_instruction_input",
         )
 
@@ -442,7 +450,7 @@ def render_content_editor(
                 regen_payload["instruction"] = instruction.strip()
             if item_number is not None:
                 regen_payload["item_number"] = item_number
-            if target_lang_choice in ("English", "Hindi"):
+            if target_lang_choice in ("English", "Hindi", "Hinglish"):
                 regen_payload["target_language"] = target_lang_choice
 
             try:

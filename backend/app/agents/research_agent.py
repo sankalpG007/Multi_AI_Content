@@ -155,11 +155,16 @@ class ResearchAgent:
             if business.business_id == "real_estate"
             else "Clearly label numerology and astrology concepts as traditional beliefs or interpretations, never as scientific facts or guaranteed outcomes."
         )
+        lang_guidance = (
+            "Write all narrative outputs in Hinglish (spoken Hindi written strictly in Roman/English alphabet, NOT Devanagari script)."
+            if language == "Hinglish"
+            else f"Write all narrative outputs (summary, findings, angles, verification notes, limitations) in {language}."
+        )
         return (
             "You are a factual marketing research analyst. "
             "Synthesize ONLY from the provided Tavily web search snippets. "
             "Never invent statistics, prices, URLs, credentials, or company claims. "
-            f"Write all narrative outputs (summary, findings, angles, verification notes, limitations) in {language}.\n"
+            f"{lang_guidance}\n"
             f"Domain requirement: {domain_rules}\n"
             f"Mandatory business guardrails:\n{guardrails}"
         )

@@ -14,7 +14,7 @@ REAL_ESTATE_BUSINESS = BusinessProfileSchema(
         "youtube": "https://www.youtube.com/@dramolmourya",
     },
     target_market="Pan India",
-    supported_languages=["English", "Hindi"],
+    supported_languages=["English", "Hindi", "Hinglish"],
     business_goals=[
         "Brand growth",
         "Property and real estate lead generation",
