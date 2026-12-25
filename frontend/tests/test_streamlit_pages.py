@@ -1865,3 +1865,53 @@ def test_hinglish_selector_library_filter_and_safe_delete(monkeypatch) -> None:
     assert del_calls[0][2] == {"business_id": "real_estate"}
     assert all(p["id"] != "pkg-re-hinglish" for p in store)
     assert any("permanently deleted" in s.value for s in at.success)
+
+
+def test_optional_passcode_gate_and_root_entrypoint(monkeypatch) -> None:
+    packages = _make_sample_packages()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        params = dict(request.url.params)
+        if path == "/businesses":
+            return httpx.Response(200, json={"businesses": _BUSINESSES, "total": 2})
+        if path == "/channels":
+            biz = params.get("business_id")
+            chs = [c for c in _CHANNELS if not biz or c["business_id"] == biz]
+            return httpx.Response(200, json={"channels": chs, "total": len(chs)})
+        if path == "/content":
+            return httpx.Response(
+                200,
+                json={"packages": packages, "total": len(packages), "page": 1, "page_size": 20, "total_pages": 1},
+            )
+        return httpx.Response(200, json={})
+
+    monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
+    monkeypatch.setenv("APP_ACCESS_PASSCODE", "rgc-team-2026")
+    monkeypatch.delenv("AUTO_START_BACKEND", raising=False)
+    monkeypatch.delenv("EMBED_BACKEND", raising=False)
+
+    root_entry = str(Path(APP_PATH).resolve().parent.parent / "streamlit_app.py")
+    at = AppTest.from_file(root_entry, default_timeout=15)
+    at.run()
+    assert not at.exception
+
+    # Studio navigation blocked until passcode unlocked
+    assert len(at.sidebar.button) == 0
+    assert any("Team Access" in m.value for m in at.markdown)
+
+    # Wrong passcode shows error and stays locked
+    at.text_input(key="studio_passcode_input").set_value("wrong-pass")
+    at.button(key="studio_passcode_unlock_btn").click()
+    at.run()
+    assert not at.exception
+    assert any("Incorrect passcode" in e.value for e in at.error)
+    assert len(at.sidebar.button) == 0
+
+    # Correct passcode unlocks full Studio UI
+    at.text_input(key="studio_passcode_input").set_value("rgc-team-2026")
+    at.button(key="studio_passcode_unlock_btn").click()
+    at.run()
+    assert not at.exception
+    assert at.session_state["studio_passcode_unlocked"] is True
+    assert len(at.sidebar.button) >= 8

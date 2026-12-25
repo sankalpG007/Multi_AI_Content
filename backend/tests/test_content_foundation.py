@@ -9,7 +9,8 @@ from pydantic import ValidationError
 from sqlalchemy import inspect
 from sqlalchemy.orm import sessionmaker
 
-from app.config import BACKEND_DIR, Settings, resolve_database_url
+from app.config import BACKEND_DIR, Settings, normalize_database_url, resolve_database_url
+from app import database as db_module
 from app.database import create_db_engine, init_db
 from app.repositories import CampaignRepository, ContentRepository
 from app.schemas.content import (
@@ -380,3 +381,38 @@ def test_content_repository_crud_filtering_and_approval_lifecycle(db_session) ->
 
     with pytest.raises(ResourceNotFoundError):
         repo.submit_for_approval("missing-id")
+
+
+def test_postgresql_url_normalization_and_engine_args(monkeypatch) -> None:
+    assert (
+        normalize_database_url("postgres://user:pw@pooler.supabase.com:5432/postgres")
+        == "postgresql+psycopg://user:pw@pooler.supabase.com:5432/postgres"
+    )
+    assert (
+        normalize_database_url("postgresql://user:pw@pooler.supabase.com:5432/postgres")
+        == "postgresql+psycopg://user:pw@pooler.supabase.com:5432/postgres"
+    )
+    assert (
+        normalize_database_url("postgresql+psycopg://user:pw@pooler.supabase.com:5432/postgres")
+        == "postgresql+psycopg://user:pw@pooler.supabase.com:5432/postgres"
+    )
+
+    pg_settings = Settings(database_url="postgresql://user:pw@host:5432/postgres")
+    assert pg_settings.database_url == "postgresql+psycopg://user:pw@host:5432/postgres"
+
+    captured: dict = {}
+
+    class _DummyEngine:
+        pass
+
+    def _fake_create_engine(url: str, **kwargs):
+        captured["url"] = url
+        captured["kwargs"] = kwargs
+        return _DummyEngine()
+
+    monkeypatch.setattr(db_module, "create_engine", _fake_create_engine)
+    create_db_engine("postgresql://user:pw@pooler.supabase.com:6543/postgres")
+    assert captured["url"] == "postgresql+psycopg://user:pw@pooler.supabase.com:6543/postgres"
+    assert captured["kwargs"]["connect_args"] == {}
+    assert captured["kwargs"]["pool_pre_ping"] is True
+    assert "check_same_thread" not in captured["kwargs"]["connect_args"]

@@ -8,7 +8,7 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.businesses import list_business_profiles
 from app.channels import list_channel_profiles
-from app.config import get_settings
+from app.config import get_settings, normalize_database_url
 
 
 class Base(DeclarativeBase):
@@ -22,14 +22,16 @@ def _configure_sqlite_pragmas(dbapi_connection, _connection_record) -> None:
 
 
 def create_db_engine(database_url: str) -> Engine:
-    """Create a configured SQLAlchemy engine for SQLite or other backends."""
-    connect_args = {"check_same_thread": False} if database_url.startswith("sqlite") else {}
+    """Create a configured SQLAlchemy engine for SQLite or PostgreSQL (psycopg)."""
+    normalized_url = normalize_database_url(database_url)
+    is_sqlite = normalized_url.startswith("sqlite")
+    connect_args = {"check_same_thread": False} if is_sqlite else {}
     engine = create_engine(
-        database_url,
+        normalized_url,
         connect_args=connect_args,
         pool_pre_ping=True,
     )
-    if database_url.startswith("sqlite"):
+    if is_sqlite:
         event.listen(engine, "connect", _configure_sqlite_pragmas)
     return engine
 
@@ -224,6 +226,8 @@ _CONTENT_PACKAGE_COLUMN_MIGRATIONS = {
 
 def ensure_schema_migrations(target_engine: Engine) -> None:
     """Apply additive, non-destructive column migrations for existing SQLite databases."""
+    if target_engine.dialect.name != "sqlite":
+        return
     inspector = inspect(target_engine)
     if "content_packages" not in inspector.get_table_names():
         return

@@ -50,6 +50,16 @@ def resolve_database_url(database_url: str, base_dir: Path = BACKEND_DIR) -> str
     return f"{scheme}:///{resolved}"
 
 
+def normalize_database_url(database_url: str, base_dir: Path = BACKEND_DIR) -> str:
+    """Normalize SQLite relative paths and rewrite postgres:// or postgresql:// to postgresql+psycopg://."""
+    cleaned = database_url.strip()
+    if cleaned.startswith("postgres://"):
+        return "postgresql+psycopg://" + cleaned[len("postgres://") :]
+    if cleaned.startswith("postgresql://"):
+        return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+    return resolve_database_url(cleaned, base_dir=base_dir)
+
+
 class Settings(BaseSettings):
     """Centralized application settings backed by environment variables."""
 
@@ -75,7 +85,7 @@ class Settings(BaseSettings):
     def anchor_relative_sqlite_path(cls, value: str) -> str:
         if not isinstance(value, str):
             return value
-        return resolve_database_url(value)
+        return normalize_database_url(value)
 
     gemini_api_key: Optional[SecretStr] = Field(default=None)
     gemini_model: str = Field(default="gemini-2.5-flash")

@@ -1,12 +1,14 @@
 """Main Streamlit entrypoint for AI Marketing Studio."""
 
+import hmac
 import html
+import os
 from typing import Any, Dict, List, Optional
 
 import streamlit as st
 
 from api_client import ApiError
-from components.badges import pill_html, render_api_error, render_html, render_page_header
+from components.badges import brutal_card, pill_html, render_api_error, render_html, render_page_header
 from pages_views.analytics import render_analytics
 from pages_views.approval_center import render_approval_center
 from pages_views.content_calendar import render_content_calendar
@@ -44,9 +46,58 @@ def _domain_tag(business: Dict[str, Any]) -> str:
     return str(business.get("target_market") or "Pan India")
 
 
+def _get_configured_passcode() -> str:
+    env_passcode = str(os.getenv("APP_ACCESS_PASSCODE") or "").strip()
+    if env_passcode:
+        return env_passcode
+    try:
+        secret_passcode = st.secrets.get("APP_ACCESS_PASSCODE", "")
+        return str(secret_passcode or "").strip()
+    except Exception:
+        return ""
+
+
+def _enforce_passcode_gate() -> bool:
+    """Render Neo-Brutalist passcode unlock screen once per session if APP_ACCESS_PASSCODE is set."""
+    expected = _get_configured_passcode()
+    if not expected:
+        return True
+    if st.session_state.get("studio_passcode_unlocked") is True:
+        return True
+
+    _, center_col, _ = st.columns([1.1, 2.2, 1.1])
+    with center_col:
+        brutal_card(
+            title="🔒 AI Marketing Studio · Team Access",
+            subtitle="Enter your team passcode to unlock Brand Studio, Content Generator, and Scheduling.",
+            accent_color="yellow",
+        )
+        with st.container(border=True):
+            entered = st.text_input(
+                "Team Access Passcode",
+                type="password",
+                placeholder="Enter passcode...",
+                key="studio_passcode_input",
+            )
+            if st.button(
+                "🔓 Unlock Studio",
+                type="primary",
+                use_container_width=True,
+                key="studio_passcode_unlock_btn",
+            ):
+                if hmac.compare_digest(entered, expected):
+                    st.session_state["studio_passcode_unlocked"] = True
+                    st.rerun()
+                else:
+                    st.error("Incorrect passcode. Please verify and try again.")
+    return False
+
+
 def main() -> None:
     init_session_state()
     inject_custom_css()
+    if not _enforce_passcode_gate():
+        return
     client = get_api_client()
 
     catalog = load_reference_catalog(client)
