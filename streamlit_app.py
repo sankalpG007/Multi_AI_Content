@@ -141,6 +141,19 @@ class _BufferedErrorLogHandler(logging.Handler):
             pass
 
 
+def _attach_error_handler(
+    handler: logging.Handler, logger_names: tuple[str, ...]
+) -> List[logging.Logger]:
+    """Attach handler to every target logger if not already attached."""
+    attached: List[logging.Logger] = []
+    for logger_name in logger_names:
+        target = logging.getLogger(logger_name)
+        if handler not in target.handlers:
+            target.addHandler(handler)
+        attached.append(target)
+    return attached
+
+
 @st.cache_resource
 def _launch_embedded_uvicorn() -> Dict[str, Any]:
     """Start FastAPI (app.main:app) once per container on 127.0.0.1:8000 in a daemon thread."""
@@ -149,10 +162,8 @@ def _launch_embedded_uvicorn() -> Dict[str, Any]:
     def _run_server() -> None:
         captured_logs: List[str] = state["logs"]
         log_handler = _BufferedErrorLogHandler(captured_logs)
-        uvicorn_logger = logging.getLogger("uvicorn.error")
-        app_logger = logging.getLogger("app")
-        uvicorn_logger.addHandler(log_handler)
-        app_logger.addHandler(log_handler)
+        observed_logger_names = ("uvicorn.error", "uvicorn", "app", "sqlalchemy")
+        observed_loggers = _attach_error_handler(log_handler, observed_logger_names)
         try:
             existing_app = sys.modules.get("app")
             if existing_app is not None and not hasattr(existing_app, "__path__"):
@@ -161,17 +172,32 @@ def _launch_embedded_uvicorn() -> Dict[str, Any]:
                 sys.path.remove(str(BACKEND_DIR))
             sys.path.insert(0, str(BACKEND_DIR))
 
-            import uvicorn
-
             existing_cfg = sys.modules.get("app.config")
             if existing_cfg is not None and hasattr(existing_cfg, "get_settings"):
                 existing_cfg.get_settings.cache_clear()
+
+            # Explicitly preflight app.main import & database connectivity before uvicorn
+            # so PostgreSQL/Supabase/SQLAlchemy failures surface directly rather than only SystemExit: 3.
+            import app.main  # noqa: F401
+            from app.database import engine
+            from sqlalchemy import text
+
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+
+            import uvicorn
+
             config = uvicorn.Config(
                 "app.main:app",
                 host="127.0.0.1",
                 port=8000,
                 log_level="warning",
             )
+            # uvicorn.Config(...) resets uvicorn logger handlers via dictConfig; re-attach ours.
+            observed_loggers = _attach_error_handler(log_handler, observed_logger_names)
+            if hasattr(config, "load") and callable(config.load):
+                config.load()
+                observed_loggers = _attach_error_handler(log_handler, observed_logger_names)
             server = uvicorn.Server(config)
             # Signal handlers can only be registered on the main interpreter thread.
             server.install_signal_handlers = lambda: None
@@ -185,8 +211,8 @@ def _launch_embedded_uvicorn() -> Dict[str, Any]:
             state["error"] = redacted
             print(f"[EMBEDDED BACKEND STARTUP ERROR]\n{redacted}", flush=True)
         finally:
-            uvicorn_logger.removeHandler(log_handler)
-            app_logger.removeHandler(log_handler)
+            for target_logger in observed_loggers:
+                target_logger.removeHandler(log_handler)
             if state["error"] is None and captured_logs:
                 redacted = _redact_secrets("\n".join(captured_logs))
                 state["error"] = redacted

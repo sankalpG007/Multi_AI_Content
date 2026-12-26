@@ -1955,20 +1955,53 @@ def test_embedded_backend_diagnostics_sslmode_and_secret_redaction(monkeypatch) 
     assert "AIzaSyExampleSecretToken" not in redacted
     assert "[REDACTED]" in redacted
 
-    # 4. Failed embedded uvicorn thread captures redacted error & shows st.error + st.code in UI
+    # 4. Simulated SystemExit(3) after uvicorn.Config resets logger handlers still captures exc_info
+    import logging
+    from contextlib import contextmanager
+    from types import ModuleType
+
+    @contextmanager
+    def _ok_connect():
+        yield SimpleNamespace(execute=lambda _stmt: None)
+
+    app_pkg = ModuleType("app")
+    app_pkg.__path__ = []
+    app_main_mod = ModuleType("app.main")
+    app_db_mod = ModuleType("app.database")
+    app_db_mod.engine = SimpleNamespace(connect=_ok_connect)
+    sqlalchemy_mod = ModuleType("sqlalchemy")
+    sqlalchemy_mod.text = lambda sql: sql
+
+    monkeypatch.setitem(sys.modules, "app", app_pkg)
+    monkeypatch.setitem(sys.modules, "app.main", app_main_mod)
+    monkeypatch.setitem(sys.modules, "app.database", app_db_mod)
+    monkeypatch.setitem(sys.modules, "sqlalchemy", sqlalchemy_mod)
+
+    class _FakeConfig:
+        def __init__(self, *args, **kwargs) -> None:
+            # Mimic real uvicorn.Config dictConfig resetting uvicorn logger handlers.
+            logging.getLogger("uvicorn.error").handlers.clear()
+            logging.getLogger("uvicorn").handlers.clear()
+
+        def load(self) -> None:
+            return None
+
     class _FailingServer:
         def __init__(self, _config) -> None:
             self.install_signal_handlers = lambda: None
 
         def run(self) -> None:
-            raise RuntimeError(
-                f"Cannot connect to {supa_com}?sslmode=require using key AIzaSyExampleSecretToken"
-            )
+            try:
+                raise RuntimeError(
+                    f"Cannot connect to {supa_com}?sslmode=require using key AIzaSyExampleSecretToken"
+                )
+            except RuntimeError as err:
+                logging.getLogger("uvicorn.error").error(
+                    "Traceback during lifespan startup", exc_info=err
+                )
+                raise SystemExit(3) from err
 
-    fake_uvicorn = SimpleNamespace(
-        Config=lambda *a, **kw: SimpleNamespace(args=a, kwargs=kw),
-        Server=_FailingServer,
-    )
+    fake_uvicorn = SimpleNamespace(Config=_FakeConfig, Server=_FailingServer)
     monkeypatch.setitem(sys.modules, "uvicorn", fake_uvicorn)
     monkeypatch.setenv("AUTO_START_BACKEND", "true")
     monkeypatch.delenv("APP_ACCESS_PASSCODE", raising=False)
@@ -1987,10 +2020,35 @@ def test_embedded_backend_diagnostics_sslmode_and_secret_redaction(monkeypatch) 
         assert len(at.code) >= 1
         diag = at.code[0].value
         assert "Cannot connect to" in diag
+        assert "SystemExit: 3" in diag
         assert "pw123" not in diag
         assert "AIzaSyExampleSecretToken" not in diag
         assert "[REDACTED]" in diag
         # Did not silently fall through to render sidebar/studio
         assert len(at.sidebar.button) == 0
+    finally:
+        st.cache_resource.clear()
+
+    # 5. Preflight SELECT 1 DB error surfaces immediately before uvicorn starts
+    @contextmanager
+    def _failing_connect():
+        raise RuntimeError(
+            f"SQLAlchemy preflight failure for {supa_com}?sslmode=require key=AIzaSyExampleSecretToken"
+        )
+        yield
+
+    app_db_mod.engine = SimpleNamespace(connect=_failing_connect)
+    st.cache_resource.clear()
+    try:
+        at2 = AppTest.from_file(str(root_dir / "streamlit_app.py"), default_timeout=15)
+        at2.run()
+        assert not at2.exception
+        assert len(at2.error) == 1
+        assert len(at2.code) >= 1
+        preflight_diag = at2.code[0].value
+        assert "SQLAlchemy preflight failure" in preflight_diag
+        assert "pw123" not in preflight_diag
+        assert "AIzaSyExampleSecretToken" not in preflight_diag
+        assert "[REDACTED]" in preflight_diag
     finally:
         st.cache_resource.clear()
