@@ -1915,3 +1915,82 @@ def test_optional_passcode_gate_and_root_entrypoint(monkeypatch) -> None:
     assert not at.exception
     assert at.session_state["studio_passcode_unlocked"] is True
     assert len(at.sidebar.button) >= 8
+
+
+def test_embedded_backend_diagnostics_sslmode_and_secret_redaction(monkeypatch) -> None:
+    import os
+    import sys
+    from types import SimpleNamespace
+    import streamlit as st
+
+    root_dir = Path(APP_PATH).resolve().parent.parent
+    if str(root_dir) not in sys.path:
+        sys.path.insert(0, str(root_dir))
+    import streamlit_app as root_entry_mod
+
+    # 1. Supabase SSL mode normalization rules
+    supa_com = "postgresql://postgres.ref:pw123@aws-0-ap-south-1.pooler.supabase.com:5432/postgres"
+    assert root_entry_mod._ensure_supabase_sslmode(supa_com) == f"{supa_com}?sslmode=require"
+    supa_co = "postgres://postgres:pw123@db.xyz.supabase.co:5432/postgres?connect_timeout=10"
+    assert (
+        root_entry_mod._ensure_supabase_sslmode(supa_co)
+        == f"{supa_co}&sslmode=require"
+    )
+    explicit_ssl = f"{supa_com}?sslmode=verify-full"
+    assert root_entry_mod._ensure_supabase_sslmode(explicit_ssl) == explicit_ssl
+    assert root_entry_mod._ensure_supabase_sslmode("sqlite:///marketing.db") == "sqlite:///marketing.db"
+
+    # 2. _sync_secrets_to_env injects sslmode=require on Supabase DATABASE_URL
+    monkeypatch.setenv("DATABASE_URL", supa_com)
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyExampleSecretToken")
+    root_entry_mod._sync_secrets_to_env()
+    assert os.environ["DATABASE_URL"].endswith("?sslmode=require")
+
+    # 3. _redact_secrets hides DB password and API key
+    sample_tb = (
+        f"OperationalError connecting to {supa_com}?sslmode=require with key AIzaSyExampleSecretToken"
+    )
+    redacted = root_entry_mod._redact_secrets(sample_tb)
+    assert "pw123" not in redacted
+    assert "AIzaSyExampleSecretToken" not in redacted
+    assert "[REDACTED]" in redacted
+
+    # 4. Failed embedded uvicorn thread captures redacted error & shows st.error + st.code in UI
+    class _FailingServer:
+        def __init__(self, _config) -> None:
+            self.install_signal_handlers = lambda: None
+
+        def run(self) -> None:
+            raise RuntimeError(
+                f"Cannot connect to {supa_com}?sslmode=require using key AIzaSyExampleSecretToken"
+            )
+
+    fake_uvicorn = SimpleNamespace(
+        Config=lambda *a, **kw: SimpleNamespace(args=a, kwargs=kw),
+        Server=_FailingServer,
+    )
+    monkeypatch.setitem(sys.modules, "uvicorn", fake_uvicorn)
+    monkeypatch.setenv("AUTO_START_BACKEND", "true")
+    monkeypatch.delenv("APP_ACCESS_PASSCODE", raising=False)
+    monkeypatch.setattr(
+        httpx,
+        "get",
+        lambda *_a, **_kw: (_ for _ in ()).throw(httpx.ConnectError("connection refused")),
+    )
+    st.cache_resource.clear()
+    try:
+        at = AppTest.from_file(str(root_dir / "streamlit_app.py"), default_timeout=15)
+        at.run()
+        assert not at.exception
+        assert len(at.error) == 1
+        assert "Embedded FastAPI backend failed to start" in at.error[0].value
+        assert len(at.code) >= 1
+        diag = at.code[0].value
+        assert "Cannot connect to" in diag
+        assert "pw123" not in diag
+        assert "AIzaSyExampleSecretToken" not in diag
+        assert "[REDACTED]" in diag
+        # Did not silently fall through to render sidebar/studio
+        assert len(at.sidebar.button) == 0
+    finally:
+        st.cache_resource.clear()
