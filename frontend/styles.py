@@ -1236,6 +1236,119 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     font-size: 16px !important;
     font-weight: 600 !important;
 }
+
+/* Mobile-Friendly Responsive Layout (<= 768px) */
+@media (max-width: 768px) {
+    html, body, .stApp {
+        overflow-x: hidden !important;
+    }
+
+    section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+    div[data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    .main .block-container,
+    .block-container {
+        padding: 0.75rem 0.65rem 2.5rem 0.65rem !important;
+        max-width: 100% !important;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+    }
+
+    [data-testid="column"] {
+        width: 100% !important;
+        min-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    h1 { font-size: 1.65rem !important; }
+    h2 { font-size: 1.38rem !important; }
+    h3 { font-size: 1.18rem !important; }
+
+    .studio-header,
+    .brutal-hero-main,
+    .brutal-hero-cta,
+    .brutal-kpi,
+    .brutal-card,
+    .surface-card,
+    .brand-card,
+    .scene-card,
+    .quick-idea-card,
+    .brand-identity-banner,
+    .output-stage-live,
+    .output-empty-card,
+    .action-anchor-card,
+    .qc-action-card,
+    .qc-action-card-fail,
+    .sb-brand,
+    .sb-cta-card {
+        box-shadow: 2px 2px 0px #111111 !important;
+        max-width: 100% !important;
+    }
+
+    .studio-header,
+    .brutal-hero-main,
+    .brutal-hero-cta,
+    .surface-card,
+    .brand-card,
+    .scene-card {
+        padding: 0.85rem 0.9rem !important;
+    }
+
+    .brutal-kpi {
+        padding: 0.85rem 0.95rem !important;
+        min-height: auto !important;
+    }
+
+    .brutal-kpi-value {
+        font-size: 30px !important;
+    }
+
+    .brutal-hero-title {
+        font-size: 26px !important;
+    }
+
+    .studio-page-title {
+        font-size: 1.45rem !important;
+    }
+
+    .brutal-card-body {
+        padding: 0.8rem 0.9rem !important;
+    }
+
+    .brand-stats-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    div[data-testid="stVerticalBlockBorderWrapper"],
+    [data-testid="stExpander"],
+    [data-testid="stMetric"],
+    [data-testid="stStatusWidget"] {
+        box-shadow: 2px 2px 0px #111111 !important;
+        max-width: 100% !important;
+    }
+
+    .stApp .stButton > button,
+    .stApp .stDownloadButton > button,
+    .stApp .stFormSubmitButton > button,
+    .stApp .stLinkButton > a {
+        min-height: 44px !important;
+        width: 100% !important;
+    }
+
+    pre,
+    code,
+    table,
+    [data-testid="stCodeBlock"],
+    [data-testid="stCodeBlock"] pre,
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+        overflow-x: auto !important;
+        max-width: 100% !important;
+    }
+}
 </style>
 """
 
