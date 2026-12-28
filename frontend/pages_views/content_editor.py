@@ -1,5 +1,6 @@
 """Content Details, Editor & Selective Regeneration connected to GET/PATCH and /regenerate-section."""
 
+import base64
 import json
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -18,9 +19,9 @@ _VISUAL_TYPE_OPTIONS: Dict[str, str] = {
 
 _ASPECT_RATIO_OPTIONS: Dict[str, Optional[str]] = {
     "Auto (Recommended)": None,
-    "9:16 Vertical": "9:16",
-    "16:9 Widescreen": "16:9",
-    "1:1 Square": "1:1",
+    "Portrait 3:4 (Post / Carousel)": "3:4",
+    "Vertical 9:16 (Story / Reel)": "9:16",
+    "Widescreen 16:9 (YouTube)": "16:9",
 }
 
 
@@ -118,8 +119,7 @@ def render_content_editor(
 
     if qc_status == "NOT_RUN" and int(package.get("version", 1)) > 1:
         st.info(
-            "This package has unsaved/re-edited changes at a new version (`qc_status = NOT_RUN`). "
-            "You must **re-run Quality Control** before submitting it for approval."
+            "You have updated this package to a newer version. Click **🚀 Push to AIR** when you're ready to schedule or post it."
         )
 
     tab_preview, tab_edit, tab_regen = st.tabs(
@@ -128,10 +128,15 @@ def render_content_editor(
 
     with tab_preview:
         a1, a2 = st.columns(2)
-        if a1.button("✓ Run Quality Control", type="primary", use_container_width=True, key="ed_go_qc"):
-            navigate_to("Quality Control", content_id=selected_id)
-        if a2.button("⚑ Open Approval Center", use_container_width=True, key="ed_go_app"):
-            navigate_to("Approval Center", content_id=selected_id)
+        if a1.button("🚀 Push to AIR", type="primary", use_container_width=True, key="ed_push_to_air"):
+            try:
+                client.push_to_air(selected_id)
+                st.success("Ready to AIR! You can now schedule or publish this post from Content Calendar.")
+                st.rerun()
+            except ApiError as exc:
+                render_api_error(exc, context="Failed to push content to AIR")
+        if a2.button("📅 Content Calendar", use_container_width=True, key="ed_go_cal"):
+            navigate_to("Content Calendar", content_id=selected_id)
 
         vis_flash = st.session_state.pop("editor_visual_flash", None)
         if vis_flash:
@@ -162,6 +167,14 @@ def render_content_editor(
                 key="ed_visual_prompt_override",
             )
 
+            ref_img_file = st.file_uploader(
+                "Reference Image (Optional — match its style, colors & layout)",
+                type=["png", "jpg", "jpeg", "webp"],
+                key="ed_visual_ref_image",
+            )
+            if ref_img_file is not None:
+                st.image(ref_img_file.getvalue(), caption="Reference image attached", width=180)
+
             if st.button(
                 "✨ Generate Ready-to-Use Image Prompt",
                 type="primary",
@@ -175,6 +188,13 @@ def render_content_editor(
                     prompt_payload["aspect_ratio"] = chosen_ratio
                 if custom_note.strip():
                     prompt_payload["custom_note"] = custom_note.strip()
+                if ref_img_file is not None:
+                    prompt_payload["reference_image_base64"] = base64.b64encode(
+                        ref_img_file.getvalue()
+                    ).decode("ascii")
+                    prompt_payload["reference_image_mime_type"] = (
+                        ref_img_file.type or "image/png"
+                    )
 
                 try:
                     with st.status("Crafting Ready-to-Use Image Prompt...", expanded=True) as prompt_status:
@@ -372,10 +392,7 @@ def render_content_editor(
                             render_api_error(exc, context="Failed to save edits")
                     else:
                         st.success(
-                            f"Saved! Version **v{updated['version']}** · "
-                            f"QC reset to **{updated['qc_status']}** · "
-                            f"Approval reset to **{updated['approval_status']}**. "
-                            "Re-run Quality Control before submitting."
+                            f"Saved! Version **v{updated['version']}**."
                         )
                         st.rerun()
 

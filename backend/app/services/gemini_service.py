@@ -75,6 +75,8 @@ class GeminiService:
         response_model: Type[T],
         system_instruction: str,
         temperature: float = 0.2,
+        image_bytes: Optional[bytes] = None,
+        image_mime_type: Optional[str] = None,
     ) -> T:
         """Generate structured JSON validated against a Pydantic response_model with model fallback."""
         client = self._get_client()
@@ -84,6 +86,15 @@ class GeminiService:
             response_mime_type="application/json",
             response_schema=response_model,
         )
+        request_contents: Any = prompt
+        if image_bytes:
+            request_contents = [
+                prompt,
+                types.Part.from_bytes(
+                    data=image_bytes,
+                    mime_type=image_mime_type or "image/png",
+                ),
+            ]
 
         response: Any = None
         last_error: Optional[Tuple[Optional[int], str, str]] = None
@@ -96,7 +107,7 @@ class GeminiService:
                 )
                 response = client.models.generate_content(
                     model=candidate_model,
-                    contents=prompt,
+                    contents=request_contents,
                     config=config,
                 )
                 break

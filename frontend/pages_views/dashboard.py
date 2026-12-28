@@ -115,11 +115,11 @@ def render_dashboard(
     # 1. Top Neo-Brutalist Hero Banner (Charcoal Left + Sunshine Yellow Right CTA)
     brutal_hero_banner(
         title="Your Creator Studio Command Center",
-        subtitle=f"Active Workspace: {active_name} ({active_market}) · Clear scripts, human QC, and IST scheduling.",
+        subtitle=f"Active Workspace: {active_name} ({active_market}) · Fast generation, editable slides, and IST scheduling.",
         eyebrow="✦ NEO-BRUTALIST CREATOR STUDIO",
         cta_kicker="END-TO-END STUDIO FLOW",
-        cta_title="CREATE · REVIEW · SCHEDULE · AIR →",
-        cta_subtitle="Generate platform-ready Reels, Carousels, Shorts & Videos with zero technical clutter.",
+        cta_title="CREATE · EDIT · PUSH TO AIR →",
+        cta_subtitle="Generate platform-ready Reels, Carousels, Stories & Posts with zero technical clutter.",
     )
 
     # 2. Scope Switcher
@@ -239,13 +239,11 @@ def render_dashboard(
                         </div>
                         """
                     )
-                    b1, b2, b3 = st.columns(3, gap="small")
-                    if b1.button("Open", key=f"rec_edit_{pid}", type="primary", use_container_width=True):
+                    b1, b2 = st.columns(2, gap="small")
+                    if b1.button("Open & Edit", key=f"rec_edit_{pid}", type="primary", use_container_width=True):
                         navigate_to("Content Details / Editor", content_id=pid)
-                    if b2.button("Run QC", key=f"rec_qc_{pid}", use_container_width=True):
-                        navigate_to("Quality Control", content_id=pid)
-                    if b3.button("Review", key=f"rec_app_{pid}", use_container_width=True):
-                        navigate_to("Approval Center", content_id=pid)
+                    if b2.button("📅 Schedule", key=f"rec_cal_{pid}", use_container_width=True):
+                        navigate_to("Content Calendar", content_id=pid)
 
         # Channel Performance Snapshot
         brutal_card(
@@ -330,14 +328,12 @@ def render_dashboard(
         with st.container(border=True):
             if st.button("✨ Create New Content", type="primary", use_container_width=True, key="hero_create_btn"):
                 navigate_to("Create Content")
-            if st.button("🚀 Ready to Push & Approvals", use_container_width=True, key="dash_quick_approvals"):
-                navigate_to("Approval Center")
+            if st.button("▤ Open Content Library", use_container_width=True, key="hero_lib_btn"):
+                navigate_to("Content Library")
             if st.button("📅 Content Calendar", use_container_width=True, key="dash_quick_calendar"):
                 navigate_to("Content Calendar")
             if st.button("📊 Analytics & Insights", use_container_width=True, key="dash_quick_analytics"):
                 navigate_to("Analytics & Insights")
-            if st.button("▤ Open Content Library", use_container_width=True, key="hero_lib_btn"):
-                navigate_to("Content Library")
 
         # Brand Safety & Accuracy Guardrails Card
         guardrails = list((active_business or {}).get("accuracy_guardrails") or [])

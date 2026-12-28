@@ -96,9 +96,9 @@ _FORMAT_DEFAULT_ASPECT_RATIOS: Dict[str, str] = {
     "YouTube Shorts": "9:16",
     "Stories": "9:16",
     "Long-form videos": "16:9",
-    "Static posts": "1:1",
-    "Carousel posts": "1:1",
-    "Community posts": "1:1",
+    "Static posts": "3:4",
+    "Carousel posts": "3:4",
+    "Community posts": "3:4",
 }
 
 _MAX_UPLOAD_BYTES = 10 * 1024 * 1024
@@ -1015,6 +1015,12 @@ class OrchestratorAgent:
             reviewer_notes=request.reviewer_notes,
         )
 
+    def push_to_air(self, content_id: str) -> ContentPackageResponse:
+        """Directly mark content as ready to air without requiring QC or Approval Center."""
+        if self._content_repo is None:
+            raise RuntimeError("Content repository is not configured on OrchestratorAgent.")
+        return self._content_repo.push_to_air(content_id)
+
     def reject_content(
         self,
         content_id: str,
@@ -1310,9 +1316,32 @@ class OrchestratorAgent:
                 error_code="profile_not_found",
             )
 
-        default_ratio = _FORMAT_DEFAULT_ASPECT_RATIOS.get(package.content_format, "1:1")
+        default_ratio = _FORMAT_DEFAULT_ASPECT_RATIOS.get(package.content_format, "3:4")
         aspect_ratio = request.aspect_ratio or default_ratio
         guardrails = "\n".join(f"- {rule}" for rule in business.accuracy_guardrails)
+
+        ref_image_bytes: Optional[bytes] = None
+        ref_mime_type: Optional[str] = None
+        if request.reference_image_base64:
+            import base64
+            import binascii
+
+            raw_b64 = request.reference_image_base64
+            if "," in raw_b64 and raw_b64.startswith("data:"):
+                raw_b64 = raw_b64.split(",", 1)[1]
+            try:
+                ref_image_bytes = base64.b64decode(raw_b64, validate=True)
+            except (binascii.Error, ValueError) as exc:
+                raise BusinessRuleError(
+                    "Invalid base64 encoding for reference image.",
+                    error_code="invalid_reference_image",
+                ) from exc
+            if len(ref_image_bytes) > _MAX_UPLOAD_BYTES:
+                raise BusinessRuleError(
+                    "Reference image exceeds the 10 MB maximum size.",
+                    error_code="reference_image_too_large",
+                )
+            ref_mime_type = request.reference_image_mime_type or "image/png"
 
         domain_safety = (
             "NEVER include fabricated property prices, rupee figures, RERA registration numbers, or guaranteed ROI badges."
@@ -1354,6 +1383,12 @@ class OrchestratorAgent:
             prompt_parts.append(f"Existing Visual Cue: {package.visual_prompts[0]}")
         if request.custom_note:
             prompt_parts.append(f"User Custom Note: {request.custom_note}")
+        if ref_image_bytes:
+            prompt_parts.append(
+                "REFERENCE IMAGE ATTACHED: Carefully analyze the attached reference image and ensure the generated "
+                "image_prompt explicitly matches its visual style, composition, color palette, mood, lighting, and layout "
+                f"while adapting it for the {aspect_ratio} aspect ratio and this post's topic."
+            )
         prompt_parts.append(
             "Return JSON with: image_prompt (detailed scene, lighting, framing, style, aspect ratio ready to paste), "
             "text_overlay_suggestion (short 3-6 word headline), composition_notes (colors, lighting, safe text area), "
@@ -1365,6 +1400,8 @@ class OrchestratorAgent:
             response_model=_GeminiImagePromptSpec,
             system_instruction=system_instruction,
             temperature=0.3,
+            image_bytes=ref_image_bytes,
+            image_mime_type=ref_mime_type,
         )
 
         saved_prompt = spec.image_prompt.strip()
@@ -1383,6 +1420,7 @@ class OrchestratorAgent:
             text_overlay_suggestion=spec.text_overlay_suggestion.strip(),
             composition_notes=spec.composition_notes.strip(),
             avoid_elements=spec.avoid_elements.strip(),
+            used_reference_image=bool(ref_image_bytes),
         )
 
     def list_content_assets(self, content_id: str) -> MediaAssetListResponse:

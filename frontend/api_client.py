@@ -335,6 +335,14 @@ class MarketingStudioApiClient:
             timeout=20.0,
         )
 
+    def push_to_air(self, content_id: str) -> Dict[str, Any]:
+        """Directly mark a content package as ready to air without QC/Approval gates."""
+        return self._request(
+            "POST",
+            f"/content/{content_id}/push-to-air",
+            timeout=20.0,
+        )
+
     def reject_content(
         self,
         content_id: str,

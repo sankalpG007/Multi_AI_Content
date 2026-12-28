@@ -12,8 +12,6 @@ PRIMARY_NAV_ITEMS: List[Dict[str, str]] = [
     {"id": "Overview", "icon": "◈", "label": "Overview"},
     {"id": "Create Content", "icon": "✦", "label": "Create Content"},
     {"id": "Content Library", "icon": "▤", "label": "Content Library"},
-    {"id": "Quality Control", "icon": "✓", "label": "Quality Control"},
-    {"id": "Approval Center", "icon": "⚑", "label": "Approval Center"},
     {"id": "Content Calendar", "icon": "📅", "label": "Content Calendar"},
     {"id": "Analytics & Insights", "icon": "📈", "label": "Analytics & Insights"},
     {"id": "Settings", "icon": "⚙", "label": "Settings"},
@@ -27,6 +25,8 @@ _PAGE_ALIASES: Dict[str, str] = {
     "Dashboard": "Overview",
     "Generate Content": "Create Content",
     "Research & Strategy": "Create Content",
+    "Quality Control": "Content Library",
+    "Approval Center": "Content Library",
 }
 
 

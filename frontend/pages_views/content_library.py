@@ -103,13 +103,16 @@ def _render_package_card(
         if not compact:
             st.write(hook_txt[:150] + ("..." if len(hook_txt) > 150 else ""))
 
-        b1, b2, b3 = st.columns(3, gap="small")
+        b1, b2 = st.columns(2, gap="small")
         if b1.button("Open / Edit", key=f"lib_open_{pid}", type="primary", use_container_width=True):
             navigate_to("Content Details / Editor", content_id=pid)
-        if b2.button("Run QC", key=f"lib_qc_{pid}", use_container_width=True):
-            navigate_to("Quality Control", content_id=pid)
-        if b3.button("Approval", key=f"lib_app_{pid}", use_container_width=True):
-            navigate_to("Approval Center", content_id=pid)
+        if b2.button("🚀 Push to AIR", key=f"lib_air_{pid}", use_container_width=True):
+            try:
+                client.push_to_air(pid)
+                st.session_state["library_flash_msg"] = f"Pushed **{pkg.get('topic', 'Untitled')}** to AIR!"
+                st.rerun()
+            except ApiError as exc:
+                render_api_error(exc, context="Failed to push content to AIR")
 
         _render_library_delete_control(pid=pid, biz_id=biz_id, client=client)
 

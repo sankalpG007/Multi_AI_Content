@@ -70,19 +70,25 @@ def _render_instagram_carousel(payload: Dict[str, Any]) -> None:
             if idx + offset >= len(slides):
                 continue
             slide = slides[idx + offset]
+            s_num = slide.get("slide_number", idx + offset + 1)
+            s_head = str(slide.get("headline", ""))
+            s_body = str(slide.get("body_text", ""))
+            s_vis = str(slide.get("visual_direction", ""))
+            slide_copy_txt = f"Slide {s_num}: {s_head}\n{s_body}".strip()
             with cols[offset]:
                 render_html(
                     f"""
                     <div class="scene-card">
-                        <div class="scene-label">Slide {html.escape(str(slide.get('slide_number', '?')))}</div>
-                        <div style="font-size:1.04rem;font-weight:700;margin-bottom:0.35rem;color:#111111;">{html.escape(str(slide.get('headline', '')))}</div>
-                        <div style="margin-bottom:0.45rem;color:#111111;">{html.escape(str(slide.get('body_text', '')))}</div>
-                        <div style="font-size:0.92rem;color:#27272A;"><strong>Visual / Camera Idea:</strong> {html.escape(str(slide.get('visual_direction', '')))}</div>
+                        <div class="scene-label">Slide {html.escape(str(s_num))}</div>
+                        <div style="font-size:1.04rem;font-weight:700;margin-bottom:0.35rem;color:#111111;">{html.escape(s_head)}</div>
+                        <div style="margin-bottom:0.45rem;color:#111111;">{html.escape(s_body)}</div>
+                        <div style="font-size:0.92rem;color:#27272A;"><strong>Visual / Camera Idea:</strong> {html.escape(s_vis)}</div>
                     </div>
                     """
                 )
+                _copy_block(f"Copy Slide {s_num}", slide_copy_txt)
 
-    with st.expander("📋 Copy Slide Text & Caption"):
+    with st.expander("📋 Copy All Slides & Caption", expanded=False):
         _copy_block("Cover Slide Headline", cover)
         slides_txt = "\n\n".join(
             f"Slide {s.get('slide_number')} — {s.get('headline', '')}\n{s.get('body_text', '')}"

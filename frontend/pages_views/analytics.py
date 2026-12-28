@@ -247,7 +247,7 @@ def render_analytics(
     with st.expander("Log or update metrics for an approved post", expanded=bool(preselected_cid)):
         if not approved_posts:
             st.info(
-                "No approved posts found for this brand yet. Approve a post in Approval Center first."
+                "No ready-to-air posts found for this brand yet. Push a post to AIR from Create Content or Content Library first."
             )
         else:
             post_map: Dict[str, Dict[str, Any]] = {str(p["id"]): p for p in approved_posts if p.get("id")}

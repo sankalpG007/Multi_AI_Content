@@ -121,14 +121,14 @@ def render_content_calendar(
     with st.container(border=True):
         st.markdown("##### ➕ Schedule an Approved Post")
         st.caption(
-            "Only human-approved content packages can be added to the publishing calendar (IST)."
+            "Only ready-to-air content packages can be added to the publishing calendar (IST)."
         )
         if not approved_pkgs:
             st.info(
-                "No approved posts are waiting right now. Approve a draft in Approval Center first, then add it here."
+                "No ready-to-air posts yet. Create content and click **Push to AIR** first, then schedule it here."
             )
-            if st.button("⚑ Open Approval Center", key="cal_goto_approval_empty"):
-                navigate_to("Approval Center")
+            if st.button("✦ Create Content", key="cal_goto_create_empty"):
+                navigate_to("Create Content")
         else:
             pkg_ids = [p["id"] for p in approved_pkgs]
             pkg_map = {p["id"]: p for p in approved_pkgs}
@@ -279,13 +279,12 @@ def render_content_calendar(
                 act_cols = st.columns([1.4, 1.2, 1.1, 0.9], gap="medium")
                 with act_cols[0]:
                     if st.button(
-                        "🚀 Open in Launchpad",
+                        "Open & Edit",
                         type="primary",
                         use_container_width=True,
                         key=f"cal_launch_{sid}",
                     ):
-                        st.session_state["air_launchpad_content_id"] = cid
-                        navigate_to("Approval Center", content_id=cid)
+                        navigate_to("Content Details / Editor", content_id=cid)
                 with act_cols[1]:
                     if status != "aired":
                         if st.button(

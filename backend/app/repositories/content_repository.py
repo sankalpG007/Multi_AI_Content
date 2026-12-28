@@ -396,6 +396,19 @@ class ContentRepository:
         self._db.refresh(entity)
         return self.to_response(entity)
 
+    def push_to_air(self, content_id: str, *, actor: str = "Studio User") -> ContentPackageResponse:
+        """Directly mark a content package as ready to air (approved) without QC/approval gates."""
+        entity = self._require_entity(content_id)
+        entity.approval_status = "approved"
+        entity.reviewed_by = actor.strip() or "Studio User"
+        entity.reviewer_notes = "Pushed directly to AIR from simplified Studio flow."
+        entity.reviewed_at = _utc_now()
+        entity.updated_at = _utc_now()
+
+        self._db.commit()
+        self._db.refresh(entity)
+        return self.to_response(entity)
+
     def reject_content(
         self,
         content_id: str,

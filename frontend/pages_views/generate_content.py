@@ -911,20 +911,41 @@ def render_generate_content(
             """
         )
 
-        st.success("✓ Your Content Package Is Ready — Read & Copy Below")
-
-        b1, b2, b3, b4 = st.columns(4, gap="medium")
-        if b1.button("✓ Review Quality", type="primary", use_container_width=True, key="gen_goto_qc"):
-            navigate_to("Quality Control", content_id=preview_pkg["id"])
-        if b2.button("🎨 Generate Visual / Thumbnail", use_container_width=True, key="gen_goto_visual"):
-            navigate_to("Content Details / Editor", content_id=preview_pkg["id"])
-        if b3.button("✎ Edit / Refine", use_container_width=True, key="gen_goto_edit"):
-            navigate_to("Content Details / Editor", content_id=preview_pkg["id"])
-        if b4.button("⚑ Send for Approval", use_container_width=True, key="gen_goto_app"):
-            navigate_to("Approval Center", content_id=preview_pkg["id"])
+        st.success("✓ Your Content Package Is Ready — Edit, Copy, Push to AIR, or Save as Draft Below")
 
         with st.container(border=True):
             render_content_preview(preview_pkg, show_header=True)
+
+        action_col1, action_col2 = st.columns(2, gap="medium")
+        if action_col1.button(
+            "🚀 Push to AIR",
+            type="primary",
+            use_container_width=True,
+            key="gen_push_to_air",
+        ):
+            try:
+                updated_air = client.push_to_air(preview_pkg["id"])
+                st.session_state["last_generated_content"] = updated_air
+                st.success("✓ Pushed to AIR! This post is now ready to post or schedule on Content Calendar.")
+                navigate_to("Content Details / Editor", content_id=preview_pkg["id"])
+            except ApiError as exc:
+                render_api_error(exc, context="Failed to push content to AIR")
+        if action_col2.button(
+            "💾 Add to Draft",
+            type="primary",
+            use_container_width=True,
+            key="gen_add_to_draft",
+        ):
+            st.session_state["library_flash_msg"] = (
+                f"Saved **{preview_pkg.get('topic', 'Untitled')}** as a Draft in Content Library."
+            )
+            navigate_to("Content Library", content_id=preview_pkg["id"])
+
+        e1, e2 = st.columns(2, gap="medium")
+        if e1.button("🎨 Image Prompt & Visuals", use_container_width=True, key="gen_goto_visual"):
+            navigate_to("Content Details / Editor", content_id=preview_pkg["id"])
+        if e2.button("✎ Edit Hooks / Slides / Caption", use_container_width=True, key="gen_goto_edit"):
+            navigate_to("Content Details / Editor", content_id=preview_pkg["id"])
     else:
         deliverables_line = _FORMAT_DELIVERABLES.get(
             selected_format,

@@ -10,13 +10,11 @@ import streamlit as st
 from api_client import ApiError
 from components.badges import brutal_card, pill_html, render_api_error, render_html, render_page_header
 from pages_views.analytics import render_analytics
-from pages_views.approval_center import render_approval_center
 from pages_views.content_calendar import render_content_calendar
 from pages_views.content_editor import render_content_editor
 from pages_views.content_library import render_content_library
 from pages_views.dashboard import render_dashboard
 from pages_views.generate_content import render_generate_content
-from pages_views.quality_control import render_quality_control
 from pages_views.settings import render_settings
 from state import (
     PRIMARY_NAV_ITEMS,
@@ -243,17 +241,6 @@ def main() -> None:
         render_content_editor(
             client=client,
             active_business=active_business,
-        )
-    elif current_page == "Quality Control":
-        render_quality_control(
-            client=client,
-            active_business=active_business,
-        )
-    elif current_page == "Approval Center":
-        render_approval_center(
-            client=client,
-            active_business=active_business,
-            channels=channels,
         )
     elif current_page == "Content Calendar":
         render_content_calendar(

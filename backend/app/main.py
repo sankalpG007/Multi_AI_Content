@@ -559,6 +559,18 @@ def create_app() -> FastAPI:
         return orchestrator.approve_content(content_id, payload)
 
     @application.post(
+        "/content/{content_id}/push-to-air",
+        response_model=ContentPackageResponse,
+        tags=["Content"],
+    )
+    def push_to_air(
+        content_id: str,
+        orchestrator: OrchestratorAgent = Depends(get_orchestrator),
+    ) -> ContentPackageResponse:
+        """Directly mark a content package as ready to air (bypassing QC/Approval gates)."""
+        return orchestrator.push_to_air(content_id)
+
+    @application.post(
         "/content/{content_id}/reject",
         response_model=ContentPackageResponse,
         tags=["Approval"],

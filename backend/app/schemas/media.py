@@ -43,8 +43,10 @@ class GenerateImagePromptRequest(BaseModel):
     visual_type: VisualTypeLiteral = "generated_visual"
     aspect_ratio: Optional[str] = Field(default=None, max_length=32)
     custom_note: Optional[str] = Field(default=None, max_length=1500)
+    reference_image_base64: Optional[str] = Field(default=None, max_length=15_000_000)
+    reference_image_mime_type: Optional[str] = Field(default=None, max_length=64)
 
-    @field_validator("aspect_ratio", "custom_note")
+    @field_validator("aspect_ratio", "custom_note", "reference_image_base64", "reference_image_mime_type")
     @classmethod
     def strip_optional_fields(cls, value: Optional[str]) -> Optional[str]:
         if value is None:
@@ -64,6 +66,7 @@ class GeneratedImagePromptResponse(BaseModel):
     text_overlay_suggestion: str
     composition_notes: str
     avoid_elements: str
+    used_reference_image: bool = False
 
 
 class MediaAssetResponse(BaseModel):
