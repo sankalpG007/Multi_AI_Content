@@ -227,6 +227,14 @@ class MarketingStudioApiClient:
     def get_campaign_detail(self, campaign_id: str) -> Dict[str, Any]:
         return self._request("GET", f"/campaigns/{campaign_id}", timeout=15.0)
 
+    def delete_campaign(self, campaign_id: str, business_id: str) -> Dict[str, Any]:
+        return self._request(
+            "DELETE",
+            f"/campaigns/{campaign_id}",
+            params={"business_id": business_id},
+            timeout=15.0,
+        )
+
     def validate_topic(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         return self._request("POST", "/topics/validate", json_body=payload, timeout=30.0)
 

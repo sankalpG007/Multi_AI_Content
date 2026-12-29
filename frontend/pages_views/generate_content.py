@@ -575,6 +575,20 @@ def render_generate_content(
         selected_campaign_id: Optional[str] = None
         selected_research_id: Optional[str] = None
         selected_strategy_id: Optional[str] = None
+        research_topic_mismatch = False
+        _NEW_RESEARCH_LABEL = "— Run new research for current topic —"
+
+        current_topic_norm = topic.strip().lower()
+        prev_topic_norm = st.session_state.get("gen_last_synced_topic")
+        if prev_topic_norm is not None and prev_topic_norm != current_topic_norm:
+            st.session_state["gen_research_query_input"] = topic.strip()
+            # Clear stale research/strategy selections when Step 5 topic changes
+            st.session_state["selected_campaign_id_pref"] = None
+            st.session_state["selected_research_id_pref"] = None
+            st.session_state["gen_campaign_select"] = _NEW_RESEARCH_LABEL
+            st.session_state.pop("gen_research_select", None)
+            st.session_state.pop("gen_strategy_select", None)
+        st.session_state["gen_last_synced_topic"] = current_topic_norm
 
         if creation_mode != "Standalone (No Research)":
             campaigns: List[Dict[str, Any]] = []
@@ -586,22 +600,35 @@ def render_generate_content(
             except ApiError as exc:
                 render_api_error(exc, context="Could not load saved research topics")
 
-            with st.expander("🔍 Search Web & Summarize Findings", expanded=not bool(campaigns)):
+            has_matching_research = bool(current_topic_norm) and any(
+                str(c.get("topic") or "").strip().lower() == current_topic_norm
+                for c in campaigns
+            )
+            if "gen_research_query_input" not in st.session_state:
+                st.session_state["gen_research_query_input"] = topic.strip()
+
+            with st.expander("🔍 Search Web & Summarize Findings", expanded=not has_matching_research):
                 st.caption(
                     "Finds recent web articles for your topic above and summarizes key points cleanly."
+                )
+                search_query = st.text_input(
+                    "Search Query",
+                    key="gen_research_query_input",
+                    placeholder="Enter topic to search the web for...",
                 )
                 if st.button(
                     "Run Research for Current Topic",
                     use_container_width=True,
                     key="gen_run_research_btn",
                 ):
-                    if not topic.strip():
+                    effective_topic = (search_query or topic).strip()
+                    if not effective_topic:
                         st.warning("Enter your topic in Step 5 before running web research.")
                     else:
                         res_payload: Dict[str, Any] = {
                             "business_id": selected_biz_id,
                             "channel_id": selected_ch_id,
-                            "topic": topic.strip(),
+                            "topic": effective_topic,
                             "language": selected_language,
                         }
                         if objective.strip():
@@ -636,29 +663,53 @@ def render_generate_content(
                         except ApiError as exc:
                             render_api_error(exc, context="Research run failed")
 
-            campaign_options = ["(Choose Saved Topic)"] + [c["id"] for c in campaigns]
+            campaign_options = [_NEW_RESEARCH_LABEL] + [c["id"] for c in campaigns]
             campaign_map = {c["id"]: c for c in campaigns}
             if st.session_state.get("gen_campaign_select") not in campaign_options:
                 pref_camp = st.session_state.get("selected_campaign_id_pref")
                 st.session_state["gen_campaign_select"] = (
-                    pref_camp
-                    if pref_camp in campaign_options
-                    else (campaigns[0]["id"] if campaigns else "(Choose Saved Topic)")
+                    pref_camp if pref_camp in campaign_options else _NEW_RESEARCH_LABEL
                 )
 
-            selected_camp_choice = st.selectbox(
-                "Saved Topic Research",
-                options=campaign_options,
-                format_func=lambda cid: (
-                    cid
-                    if cid not in campaign_map
-                    else f"{campaign_map[cid]['topic'][:65]} [{campaign_map[cid]['language']}]"
-                ),
-                key="gen_campaign_select",
-            )
+            rc_col1, rc_col2 = st.columns([4.2, 1.3], gap="small")
+            with rc_col1:
+                selected_camp_choice = st.selectbox(
+                    "Saved Topic Research",
+                    options=campaign_options,
+                    format_func=lambda cid: (
+                        cid
+                        if cid not in campaign_map
+                        else f"{campaign_map[cid]['topic'][:65]} [{campaign_map[cid]['language']}]"
+                    ),
+                    key="gen_campaign_select",
+                )
             selected_campaign_id = (
-                None if selected_camp_choice.startswith("(") else selected_camp_choice
+                None if selected_camp_choice == _NEW_RESEARCH_LABEL else selected_camp_choice
             )
+            with rc_col2:
+                st.markdown("<div style='height: 1.75rem;'></div>", unsafe_allow_html=True)
+                if st.button(
+                    "🗑 Delete Research",
+                    disabled=selected_campaign_id is None,
+                    use_container_width=True,
+                    key="gen_delete_campaign_btn",
+                ):
+                    try:
+                        client.delete_campaign(selected_campaign_id, selected_biz_id)
+                        st.session_state["selected_campaign_id_pref"] = None
+                        st.session_state["selected_research_id_pref"] = None
+                        st.session_state["gen_campaign_select"] = _NEW_RESEARCH_LABEL
+                        st.success("Deleted saved research run.")
+                        st.rerun()
+                    except ApiError as exc:
+                        render_api_error(exc, context="Failed to delete saved research")
+
+            if selected_campaign_id and current_topic_norm:
+                selected_camp_topic = str(
+                    campaign_map.get(selected_campaign_id, {}).get("topic") or ""
+                ).strip().lower()
+                if selected_camp_topic and selected_camp_topic != current_topic_norm:
+                    research_topic_mismatch = True
 
             research_list: List[Dict[str, Any]] = []
             strategy_list: List[Dict[str, Any]] = []
@@ -794,6 +845,11 @@ def render_generate_content(
         </div>
         """
     )
+
+    if research_topic_mismatch:
+        st.warning(
+            "Selected research is for a different topic. Run web search for your current topic or switch to Standalone."
+        )
 
     generate_clicked = st.button(
         "✦ Generate Content Package",

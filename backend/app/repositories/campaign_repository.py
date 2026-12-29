@@ -153,6 +153,15 @@ class CampaignRepository:
             ],
         )
 
+    def delete_campaign(self, campaign_id: str, *, business_id: str) -> bool:
+        """Delete a campaign (and its cascaded research/strategy rows) only if owned by business_id."""
+        campaign = self._db.get(Campaign, campaign_id)
+        if campaign is None or campaign.business_id != business_id:
+            return False
+        self._db.delete(campaign)
+        self._db.commit()
+        return True
+
     @staticmethod
     def to_campaign_summary(campaign: Campaign) -> CampaignSummarySchema:
         return CampaignSummarySchema(

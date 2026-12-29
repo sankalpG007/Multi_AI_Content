@@ -422,6 +422,24 @@ def create_app() -> FastAPI:
             )
         return detail
 
+    @application.delete(
+        "/campaigns/{campaign_id}",
+        tags=["Campaigns"],
+    )
+    def delete_campaign(
+        campaign_id: str,
+        business_id: str = Query(..., min_length=1),
+        db: Session = Depends(get_db),
+    ) -> dict:
+        """Safely delete a saved campaign and its research/strategy rows for its owning business."""
+        deleted = CampaignRepository(db).delete_campaign(campaign_id, business_id=business_id)
+        if not deleted:
+            raise ResourceNotFoundError(
+                f"Campaign '{campaign_id}' was not found for business '{business_id}'.",
+                error_code="campaign_not_found",
+            )
+        return {"status": "deleted", "campaign_id": campaign_id}
+
     @application.post(
         "/content/generate",
         response_model=ContentPackageResponse,
