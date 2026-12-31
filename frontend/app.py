@@ -97,6 +97,17 @@ def _enforce_passcode_gate() -> bool:
 
 def _enforce_workspace_gate() -> bool:
     """Require users to explicitly choose a workspace before entering the studio."""
+    qp_ws = st.query_params.get("workspace")
+    if qp_ws in WORKSPACE_LABELS:
+        clear_workspace_stale_state()
+        st.session_state["selected_workspace_id"] = qp_ws
+        st.session_state["active_business_id"] = qp_ws
+        st.session_state["selected_workspace_label"] = WORKSPACE_LABELS[qp_ws]
+        st.session_state["current_page"] = "Overview"
+        st.session_state["nav_history"] = []
+        st.query_params.pop("workspace", None)
+        st.rerun()
+
     selected_ws = st.session_state.get("selected_workspace_id")
     if selected_ws in WORKSPACE_LABELS:
         st.session_state["active_business_id"] = selected_ws
@@ -114,36 +125,34 @@ def _enforce_workspace_gate() -> bool:
     for col, ws in zip(cols, WORKSPACE_OPTIONS):
         portrait_uri = get_workspace_portrait_data_uri(ws["id"])
         portrait_html = (
-            f"<img src='{portrait_uri}' alt='{html.escape(ws['label'])}' "
-            "style='width:100%;height:220px;object-fit:cover;object-position:top;"
-            "border-radius:12px;border:2px solid #111111;background:#FAF8F2;margin-bottom:0.75rem;display:block;' />"
+            f"<div class='workspace-portrait-box'>"
+            f"<img src='{portrait_uri}' alt='{html.escape(ws['label'])}' class='workspace-portrait-img' />"
+            f"</div>"
             if portrait_uri
             else ""
         )
+        bar_cls = f"brutal-bar-{ws['color']}"
         with col:
-            brutal_card(
-                title=f"{ws['icon']} {ws['label']}",
-                subtitle=ws["subtitle"],
-                body_html=(
-                    f"{portrait_html}"
-                    f"<div style='margin-bottom:0.5rem;'>{pill_html('pill-brand', ws['badge'])}</div>"
-                    f"<div style='font-size:16px;color:#111111;line-height:1.45;'>{html.escape(ws['description'])}</div>"
-                ),
-                accent_color=ws["color"],
+            render_html(
+                f"""
+                <a href="?workspace={html.escape(ws['id'])}" target="_self" class="workspace-card-link">
+                    <div class="brutal-card" style="transition:transform 0.14s ease, box-shadow 0.14s ease;margin-bottom:0;">
+                        <div class="brutal-card-bar {bar_cls}">
+                            <div>
+                                <div class="brutal-card-title">{html.escape(ws['icon'])} {html.escape(ws['label'])}</div>
+                                <div class="brutal-card-sub">{html.escape(ws['subtitle'])}</div>
+                            </div>
+                        </div>
+                        <div class="brutal-card-body">
+                            {portrait_html}
+                            <div style="margin-bottom:0.5rem;">{pill_html('pill-brand', ws['badge'])}</div>
+                            <div style="font-size:16px;color:#111111;line-height:1.45;">{html.escape(ws['description'])}</div>
+                            <div class="workspace-enter-btn">Enter {html.escape(ws['label'])} →</div>
+                        </div>
+                    </div>
+                </a>
+                """
             )
-            if st.button(
-                f"Enter {ws['label']} →",
-                key=f"ws_select_{ws['id']}",
-                type="primary",
-                use_container_width=True,
-            ):
-                clear_workspace_stale_state()
-                st.session_state["selected_workspace_id"] = ws["id"]
-                st.session_state["active_business_id"] = ws["id"]
-                st.session_state["selected_workspace_label"] = ws["label"]
-                st.session_state["current_page"] = "Overview"
-                st.session_state["nav_history"] = []
-                st.rerun()
 
     st.stop()
     return False

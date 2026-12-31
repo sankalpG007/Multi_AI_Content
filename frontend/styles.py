@@ -1237,6 +1237,55 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     font-weight: 600 !important;
 }
 
+/* Clickable Post-Login Workspace Selector Cards */
+.workspace-card-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: block !important;
+    cursor: pointer !important;
+    margin-bottom: 1rem !important;
+}
+
+.workspace-card-link:hover .brutal-card {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px #111111 !important;
+}
+
+.workspace-portrait-box {
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    border: 2px solid #111111;
+    background: #FAF8F2;
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.workspace-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+}
+
+.workspace-enter-btn {
+    margin-top: 0.9rem;
+    background: #F04438;
+    color: #FFFFFF !important;
+    border: 2.5px solid #111111;
+    border-radius: 12px;
+    padding: 0.72rem 1rem;
+    text-align: center;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 3px 3px 0px #111111;
+}
+
 /* Mobile-Friendly Responsive Layout (<= 768px) */
 @media (max-width: 768px) {
     html, body, .stApp {
@@ -1312,6 +1361,10 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
     .studio-page-title {
         font-size: 1.45rem !important;
+    }
+
+    .workspace-portrait-box {
+        height: 300px !important;
     }
 
     .brutal-card-body {

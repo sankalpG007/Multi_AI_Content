@@ -298,8 +298,8 @@ def test_all_seven_pages_and_business_separation(monkeypatch) -> None:
 
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     assert not at.exception
 
@@ -390,8 +390,8 @@ def test_app_renders_friendly_error_when_backend_disconnected(monkeypatch) -> No
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(failing_handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     assert not at.exception
     assert len(at.error) >= 1
@@ -565,8 +565,8 @@ def test_phase9_guided_workflow_research_strategy_and_regeneration(monkeypatch) 
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     at.sidebar.button(key="nav_Create Content").click()
     at.run()
@@ -654,8 +654,8 @@ def test_qc_auto_push_ready_to_push_and_air_launchpad(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
 
     # 1. Open Quality Control on draft package and run QC -> auto-submits to Ready to Push
@@ -751,8 +751,8 @@ def test_settings_brand_studio_voice_and_verified_knowledge(monkeypatch) -> None
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     at.sidebar.button(key="nav_Settings").click()
     at.run()
@@ -844,8 +844,8 @@ def test_create_content_quick_start_and_save_template(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     at.sidebar.button(key="nav_Create Content").click()
     at.run()
@@ -974,8 +974,8 @@ def test_content_editor_visual_generation_and_launchpad_display(monkeypatch) -> 
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
 
     # 1. Generate on Create Content -> jump to Visual / Thumbnail studio
@@ -1092,8 +1092,8 @@ def test_settings_brand_media_upload_listing_and_deletion(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     at.sidebar.button(key="nav_Settings").click()
     at.run()
@@ -1183,8 +1183,8 @@ def test_content_editor_image_prompt_error_handling_and_manual_upload(monkeypatc
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
 
     at.sidebar.button(key="nav_Content Library").click()
@@ -1254,8 +1254,8 @@ def test_approval_center_safe_delete_ready_and_draft_tabs(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     at.sidebar.button(key="nav_Approval Center").click()
     at.run()
@@ -1381,8 +1381,8 @@ def test_approval_center_schedule_and_content_calendar_workflow(monkeypatch) -> 
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
 
     # 1. Schedule approved post directly inside Approval Center
@@ -1599,8 +1599,8 @@ def test_phase14_analytics_dashboard_and_metric_logging(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
 
     # 1. Open Air Launchpad in Approval Center and log post results directly
@@ -1751,8 +1751,8 @@ def test_neo_brutalist_creator_studio_theme_and_layout(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
     assert not at.exception
 
@@ -1860,8 +1860,8 @@ def test_hinglish_selector_library_filter_and_safe_delete(monkeypatch) -> None:
     monkeypatch.setattr(api_client, "_DEFAULT_TRANSPORT", httpx.MockTransport(handler))
     at = AppTest.from_file(APP_PATH, default_timeout=15)
     at.run()
-    if not at.sidebar.button and len(at.button) >= 2:
-        at.button(key="ws_select_real_estate").click()
+    if not at.sidebar.button:
+        at.query_params["workspace"] = "real_estate"
         at.run()
 
     # 1. Create Content shows Hinglish option + helper note and posts language="Hinglish"
@@ -1959,8 +1959,8 @@ def test_optional_passcode_gate_and_root_entrypoint(monkeypatch) -> None:
     assert len(at.sidebar.button) == 0
     assert any("Choose Your Workspace" in m.value for m in at.markdown)
 
-    # Selecting Dr. Amol Mourya unlocks the main studio locked to real_estate
-    at.button(key="ws_select_real_estate").click()
+    # Selecting Dr. Amol Mourya card (?workspace=real_estate) unlocks the main studio
+    at.query_params["workspace"] = "real_estate"
     at.run()
     assert not at.exception
     assert at.session_state["selected_workspace_id"] == "real_estate"
@@ -1977,8 +1977,8 @@ def test_optional_passcode_gate_and_root_entrypoint(monkeypatch) -> None:
     assert len(at.sidebar.button) == 0
     assert any("Choose Your Workspace" in m.value for m in at.markdown)
 
-    # Entering Megha Mourya locks studio to numerology with stale state cleared
-    at.button(key="ws_select_numerology").click()
+    # Entering Megha Mourya card (?workspace=numerology) locks studio to numerology with stale state cleared
+    at.query_params["workspace"] = "numerology"
     at.run()
     assert not at.exception
     assert at.session_state["selected_workspace_id"] == "numerology"
