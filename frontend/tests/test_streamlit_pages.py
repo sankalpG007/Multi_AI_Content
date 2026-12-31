@@ -999,11 +999,11 @@ def test_content_editor_visual_generation_and_launchpad_display(monkeypatch) -> 
 
     prompt_calls = [c for c in seen_calls if c[1] == "/content/pkg-re-1/generate-image-prompt"]
     assert len(prompt_calls) == 1
-    assert prompt_calls[0][2] == {
-        "visual_type": "thumbnail",
-        "aspect_ratio": "16:9",
-        "custom_note": "Modern twilight apartment facade",
-    }
+    assert prompt_calls[0][2]["visual_type"] == "thumbnail"
+    assert prompt_calls[0][2]["aspect_ratio"] == "16:9"
+    assert prompt_calls[0][2]["custom_note"] == "Modern twilight apartment facade"
+    assert prompt_calls[0][2]["reference_image_mime_type"] == "image/webp"
+    assert len(prompt_calls[0][2]["reference_image_base64"]) > 100
     assert any("Generated YouTube Thumbnail prompt" in s.value for s in at.success)
     assert any("Warm architectural twilight apartment cover" in c.value for c in at.code)
     assert any("Check RERA First" in c.value for c in at.code)

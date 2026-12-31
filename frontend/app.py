@@ -23,6 +23,7 @@ from state import (
     clear_workspace_stale_state,
     get_api_client,
     get_channels_for_business,
+    get_workspace_portrait_data_uri,
     init_session_state,
     load_reference_catalog,
     navigate_back,
@@ -111,11 +112,20 @@ def _enforce_workspace_gate() -> bool:
 
     cols = st.columns(2, gap="large")
     for col, ws in zip(cols, WORKSPACE_OPTIONS):
+        portrait_uri = get_workspace_portrait_data_uri(ws["id"])
+        portrait_html = (
+            f"<img src='{portrait_uri}' alt='{html.escape(ws['label'])}' "
+            "style='width:100%;height:220px;object-fit:cover;object-position:top;"
+            "border-radius:12px;border:2px solid #111111;background:#FAF8F2;margin-bottom:0.75rem;display:block;' />"
+            if portrait_uri
+            else ""
+        )
         with col:
             brutal_card(
                 title=f"{ws['icon']} {ws['label']}",
                 subtitle=ws["subtitle"],
                 body_html=(
+                    f"{portrait_html}"
                     f"<div style='margin-bottom:0.5rem;'>{pill_html('pill-brand', ws['badge'])}</div>"
                     f"<div style='font-size:16px;color:#111111;line-height:1.45;'>{html.escape(ws['description'])}</div>"
                 ),
@@ -198,11 +208,22 @@ def main() -> None:
             biz_map = {b["business_id"]: b for b in businesses}
             active_business = biz_map.get(locked_ws_id) or businesses[0]
             st.session_state["active_business_id"] = active_business["business_id"]
+            sb_avatar_uri = get_workspace_portrait_data_uri(active_business["business_id"])
+            sb_avatar_html = (
+                f"<img src='{sb_avatar_uri}' alt='{html.escape(locked_ws_label)}' "
+                "style='width:44px;height:44px;object-fit:cover;object-position:top;"
+                "border-radius:10px;border:2px solid #111111;background:#FAF8F2;flex-shrink:0;' />"
+                if sb_avatar_uri
+                else ""
+            )
             render_html(
                 f"""
-                <div class="sb-biz-card sb-biz-card-active">
-                    <div class="sb-biz-name">Active Workspace: {html.escape(locked_ws_label)}</div>
-                    <div class="sb-biz-meta">{html.escape(_domain_tag(active_business))} · LOCKED</div>
+                <div class="sb-biz-card sb-biz-card-active" style="display:flex;align-items:center;gap:0.65rem;">
+                    {sb_avatar_html}
+                    <div>
+                        <div class="sb-biz-name">Active Workspace: {html.escape(locked_ws_label)}</div>
+                        <div class="sb-biz-meta">{html.escape(_domain_tag(active_business))} · LOCKED</div>
+                    </div>
                 </div>
                 """
             )

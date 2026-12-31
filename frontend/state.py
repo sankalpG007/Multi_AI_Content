@@ -1,5 +1,7 @@
 """Streamlit session state management and navigation helpers."""
 
+import base64
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import streamlit as st
@@ -52,6 +54,34 @@ WORKSPACE_OPTIONS: List[Dict[str, str]] = [
 ]
 
 WORKSPACE_LABELS: Dict[str, str] = {w["id"]: w["label"] for w in WORKSPACE_OPTIONS}
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE_PORTRAITS: Dict[str, Path] = {
+    "real_estate": _REPO_ROOT / "media" / "amol-portrait-Bq_bqw1e.webp",
+    "numerology": _REPO_ROOT / "media" / "megha-hero-cutout-trimmed.webp",
+}
+
+
+def get_workspace_portrait_bytes(business_id: Optional[str]) -> Optional[bytes]:
+    """Load the saved founder portrait .webp bytes for a workspace, or None if unavailable."""
+    if not business_id:
+        return None
+    portrait_path = WORKSPACE_PORTRAITS.get(business_id)
+    if portrait_path is None or not portrait_path.is_file():
+        return None
+    try:
+        return portrait_path.read_bytes()
+    except OSError:
+        return None
+
+
+def get_workspace_portrait_data_uri(business_id: Optional[str]) -> Optional[str]:
+    """Return a base64 data URI for the workspace founder portrait for crisp HTML card framing."""
+    raw = get_workspace_portrait_bytes(business_id)
+    if not raw:
+        return None
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:image/webp;base64,{b64}"
 
 _STALE_WORKSPACE_KEYS: List[str] = [
     "selected_campaign_id_pref",

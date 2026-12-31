@@ -10,7 +10,7 @@ from api_client import ApiError, MarketingStudioApiClient
 from components.badges import approval_badge_html, brutal_card, language_badge_html, qc_badge_html, render_api_error
 from components.content_preview import render_content_preview
 from components.media_gallery import render_media_asset_gallery
-from state import navigate_to
+from state import WORKSPACE_LABELS, get_workspace_portrait_bytes, navigate_to
 
 _VISUAL_TYPE_OPTIONS: Dict[str, str] = {
     "Cover / Social Graphic": "generated_visual",
@@ -167,13 +167,38 @@ def render_content_editor(
                 key="ed_visual_prompt_override",
             )
 
+            ws_biz_id = str(package.get("business_id") or "")
+            ws_label = WORKSPACE_LABELS.get(ws_biz_id, ws_biz_id.replace("_", " ").title())
+            saved_portrait_bytes = get_workspace_portrait_bytes(ws_biz_id)
+
             ref_img_file = st.file_uploader(
-                "Reference Image (Optional — match its style, colors & layout)",
+                "Reference Image (Optional — overrides saved workspace portrait)",
                 type=["png", "jpg", "jpeg", "webp"],
                 key="ed_visual_ref_image",
             )
+            use_saved_portrait = False
+            if saved_portrait_bytes is not None:
+                use_saved_portrait = st.checkbox(
+                    f"Use saved workspace portrait ({ws_label}) as reference image",
+                    value=(ref_img_file is None),
+                    disabled=(ref_img_file is not None),
+                    key=f"ed_use_saved_portrait_{selected_id}",
+                )
+
+            active_ref_bytes: Optional[bytes] = None
+            active_ref_mime: str = "image/png"
+            active_ref_caption: str = ""
             if ref_img_file is not None:
-                st.image(ref_img_file.getvalue(), caption="Reference image attached", width=180)
+                active_ref_bytes = ref_img_file.getvalue()
+                active_ref_mime = ref_img_file.type or "image/png"
+                active_ref_caption = "Custom reference image attached"
+            elif use_saved_portrait and saved_portrait_bytes is not None:
+                active_ref_bytes = saved_portrait_bytes
+                active_ref_mime = "image/webp"
+                active_ref_caption = f"Using saved portrait: {ws_label}"
+
+            if active_ref_bytes is not None:
+                st.image(active_ref_bytes, caption=active_ref_caption, width=160)
 
             if st.button(
                 "✨ Generate Ready-to-Use Image Prompt",
@@ -188,13 +213,11 @@ def render_content_editor(
                     prompt_payload["aspect_ratio"] = chosen_ratio
                 if custom_note.strip():
                     prompt_payload["custom_note"] = custom_note.strip()
-                if ref_img_file is not None:
+                if active_ref_bytes is not None:
                     prompt_payload["reference_image_base64"] = base64.b64encode(
-                        ref_img_file.getvalue()
+                        active_ref_bytes
                     ).decode("ascii")
-                    prompt_payload["reference_image_mime_type"] = (
-                        ref_img_file.type or "image/png"
-                    )
+                    prompt_payload["reference_image_mime_type"] = active_ref_mime
 
                 try:
                     with st.status("Crafting Ready-to-Use Image Prompt...", expanded=True) as prompt_status:
