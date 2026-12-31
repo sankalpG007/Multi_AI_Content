@@ -1702,6 +1702,75 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
 .brutal-hero-main p, .brutal-hero-main .brutal-hero-subtitle {
     color: #E0F2FE !important;
 }
+.brutal-hero-eyebrow {
+    background: rgba(186, 230, 253, 0.16) !important;
+    color: #BAE6FD !important;
+    border: 1px solid rgba(186, 230, 253, 0.4) !important;
+    border-radius: 999px !important;
+    padding: 4px 12px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    display: inline-block !important;
+    margin-bottom: 0.55rem !important;
+}
+
+@keyframes flowPulse {
+    0%, 100% { opacity: 0.45; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(3px); }
+}
+
+.flow-steps-row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 10px 0 !important;
+}
+.flow-step-chip {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #BFDBFE !important;
+    border-radius: 10px !important;
+    padding: 7px 11px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.08) !important;
+}
+.flow-step-final {
+    background: #1D4ED8 !important;
+    color: #FFFFFF !important;
+    border-color: #1D4ED8 !important;
+}
+.flow-arrow {
+    color: #1D4ED8 !important;
+    font-weight: 800 !important;
+    font-size: 1rem !important;
+    display: inline-block !important;
+    animation: flowPulse 1.8s ease-in-out infinite !important;
+}
+.flow-arrow-delay { animation-delay: 0.45s !important; }
+
+.guardrail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+}
+.guardrail-chip {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    padding: 9px 10px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.35 !important;
+    color: #334155 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+}
+.guardrail-chip-icon { flex-shrink: 0 !important; }
+.guardrail-footer { margin-top: 10px !important; }
+.bw-pill-amber { background: #FFFBEB !important; color: #B45309 !important; border: 1px solid #FDE68A !important; }
 
 .brutal-hero-cta {
     background: #EFF6FF !important;
@@ -1718,11 +1787,19 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
     border: 1px solid #E2E8F0 !important;
     border-radius: 14px !important;
     padding: 16px 18px !important;
-    min-height: 125px !important;
+    min-height: 120px !important;
     height: 100% !important;
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
     color: #0F172A !important;
 }
+.brutal-kpi-yellow { background: #EFF6FF !important; border: 1px solid #BFDBFE !important; border-top: 4px solid #1D4ED8 !important; }
+.brutal-kpi-yellow .brutal-kpi-icon { background: #DBEAFE !important; color: #1D4ED8 !important; border-color: #93C5FD !important; }
+.brutal-kpi-blue { background: #FFFBEB !important; border: 1px solid #FDE68A !important; border-top: 4px solid #D97706 !important; }
+.brutal-kpi-blue .brutal-kpi-icon { background: #FEF3C7 !important; color: #D97706 !important; border-color: #FCD34D !important; }
+.brutal-kpi-green { background: #ECFDF5 !important; border: 1px solid #A7F3D0 !important; border-top: 4px solid #059669 !important; }
+.brutal-kpi-green .brutal-kpi-icon { background: #D1FAE5 !important; color: #059669 !important; border-color: #6EE7B7 !important; }
+.brutal-kpi-red { background: #FFF1F2 !important; border: 1px solid #FECDD3 !important; border-top: 4px solid #E11D48 !important; }
+.brutal-kpi-red .brutal-kpi-icon { background: #FFE4E6 !important; color: #E11D48 !important; border-color: #FDA4AF !important; }
 .brutal-kpi-label, .brutal-kpi-value, .brutal-kpi-delta { color: #0F172A !important; }
 .brutal-kpi-icon { background: #EFF6FF !important; color: #1D4ED8 !important; border: 1px solid #BFDBFE !important; box-shadow: none !important; }
 
@@ -1954,6 +2031,15 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
     color: #120B07 !important;
 }
 .brutal-hero-cta-kicker, .brutal-hero-cta-title, .brutal-hero-cta-sub { color: #120B07 !important; }
+.flow-steps-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; margin: 10px 0 !important; }
+.flow-step-chip { background: rgba(18, 11, 7, 0.14) !important; color: #120B07 !important; border: 1px solid rgba(18, 11, 7, 0.28) !important; border-radius: 10px !important; padding: 6px 10px !important; font-size: 0.82rem !important; font-weight: 700 !important; }
+.flow-step-final { background: #120B07 !important; color: #FEF3C7 !important; }
+.flow-arrow { color: #120B07 !important; font-weight: 800 !important; }
+.guardrail-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+.guardrail-chip { background: #26180F !important; border: 1px solid rgba(245, 158, 11, 0.2) !important; border-radius: 10px !important; padding: 9px 10px !important; font-size: 0.82rem !important; line-height: 1.35 !important; color: #D6C7B2 !important; display: flex !important; align-items: flex-start !important; gap: 6px !important; }
+.guardrail-chip-icon { flex-shrink: 0 !important; }
+.guardrail-footer { margin-top: 10px !important; }
+.bw-pill-amber { background: rgba(245, 158, 11, 0.16) !important; color: #FCD34D !important; border: 1px solid rgba(245, 158, 11, 0.35) !important; }
 
 .brutal-kpi {
     background: #1C120B !important;
@@ -2116,6 +2202,7 @@ MOBILE_RESPONSIVE_CSS = """
     [data-testid="column"] { width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }
     .brutal-hero-grid { grid-template-columns: 1fr !important; }
     .brand-stats-row { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+    .guardrail-grid { grid-template-columns: 1fr !important; }
     .workspace-portrait-box { height: 300px !important; }
     .stApp .stButton > button,
     .stApp .stDownloadButton > button,

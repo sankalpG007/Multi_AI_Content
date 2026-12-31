@@ -112,31 +112,25 @@ def render_dashboard(
         else "Pan India"
     )
 
-    # 1. Top Neo-Brutalist Hero Banner (Charcoal Left + Sunshine Yellow Right CTA)
+    active_biz_id = str(active_business.get("business_id", "")) if active_business else ""
+    studio_eyebrow = (
+        "Real Estate Creator Studio"
+        if active_biz_id == "real_estate"
+        else ("Numerology Creator Studio" if active_biz_id == "numerology" else "Creator Studio")
+    )
+
+    # 1. Top Brand Hero Banner + Animated 3-Step Flow
     brutal_hero_banner(
         title="Your Creator Studio Command Center",
         subtitle=f"Active Workspace: {active_name} ({active_market}) · Fast generation, editable slides, and IST scheduling.",
-        eyebrow="✦ NEO-BRUTALIST CREATOR STUDIO",
+        eyebrow=studio_eyebrow,
         cta_kicker="END-TO-END STUDIO FLOW",
         cta_title="CREATE · EDIT · PUSH TO AIR →",
         cta_subtitle="Generate platform-ready Reels, Carousels, Stories & Posts with zero technical clutter.",
     )
 
-    # 2. Scope Switcher
-    scope_col, _ = st.columns([3.2, 2.8])
-    with scope_col:
-        scope = st.radio(
-            "Metrics Scope",
-            options=["All Brands Overview", "Active Workspace Only"],
-            horizontal=True,
-            label_visibility="collapsed",
-        )
-
-    filter_biz_id = (
-        active_business["business_id"]
-        if (scope == "Active Workspace Only" and active_business is not None)
-        else None
-    )
+    # Strict workspace isolation: always scope Overview metrics & Latest Content to active workspace
+    filter_biz_id = active_biz_id or None
 
     try:
         with st.spinner("Loading live studio telemetry..."):
@@ -335,19 +329,23 @@ def render_dashboard(
             if st.button("📊 Analytics & Insights", use_container_width=True, key="dash_quick_analytics"):
                 navigate_to("Analytics & Insights")
 
-        # Brand Safety & Accuracy Guardrails Card
+        # Brand Safety & Accuracy Guardrails Card (compact 2x2 icon-chip grid)
         guardrails = list((active_business or {}).get("accuracy_guardrails") or [])
-        guardrail_items = "".join(
-            f"<li style='margin-bottom:0.35rem;'><strong>✓</strong> {html.escape(str(g))}</li>"
-            for g in guardrails[:4]
-        ) or "<li><strong>✓</strong> Verify all claims and pricing against approved company facts.</li>"
+        if not guardrails:
+            guardrails = ["Verify all claims and pricing against approved company facts."]
+        chip_icons = ("🛡", "✓", "📋", "🔒")
+        guardrail_chips = "".join(
+            f"<div class='guardrail-chip'><span class='guardrail-chip-icon'>{chip_icons[i % 4]}</span>"
+            f"<span>{html.escape(str(g))}</span></div>"
+            for i, g in enumerate(guardrails[:4])
+        )
         knowledge_status = str((active_business or {}).get("verified_knowledge_status") or "Active Brand Rules")
         brutal_card(
             title="🛡️ Brand Safety & Accuracy Guardrails",
-            subtitle=f"Protected pipeline for {active_name}",
+            subtitle=f"Verified Rules · {active_name}",
             body_html=(
-                f"<div style='margin-bottom:0.6rem;'>{pill_html('pill-pass', knowledge_status)}</div>"
-                f"<ul style='margin:0;padding-left:1.1rem;'>{guardrail_items}</ul>"
+                f"<div class='guardrail-grid'>{guardrail_chips}</div>"
+                f"<div class='guardrail-footer'><span class='bw-pill bw-pill-amber'>⏳ {html.escape(knowledge_status)}</span></div>"
             ),
             accent_color="green",
         )

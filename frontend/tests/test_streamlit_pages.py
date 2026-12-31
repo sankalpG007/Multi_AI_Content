@@ -1765,7 +1765,7 @@ def test_neo_brutalist_creator_studio_theme_and_layout(monkeypatch) -> None:
         "brutal-hero-grid",
         "brutal-hero-main",
         "brutal-hero-cta",
-        "CREATE · EDIT · PUSH TO AIR →",
+        "flow-steps-row",
         "brutal-kpi-yellow",
         "brutal-kpi-blue",
         "brutal-kpi-green",

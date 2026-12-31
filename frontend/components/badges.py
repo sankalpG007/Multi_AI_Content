@@ -1,8 +1,12 @@
 """Neo-Brutalist UI pills, hero banners, color-blocked KPI cards, and error banners."""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import html
 from typing import Any, Dict, Optional
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None  # type: ignore[assignment]
 
 import streamlit as st
 
@@ -101,7 +105,7 @@ def brutal_hero_banner(
     cta_title: str = "CREATE · REVIEW · SCHEDULE · AIR →",
     cta_subtitle: str = "Write brand-safe scripts, run QC checks, schedule in IST, and track live wins.",
 ) -> None:
-    """Render the Neo-Brutalist Charcoal + Sunshine Yellow hero banner pair."""
+    """Render the brand hero banner paired with an animated 3-step End-to-End Studio Flow card."""
     render_html(
         f"""
         <div class="brutal-hero-grid">
@@ -112,7 +116,13 @@ def brutal_hero_banner(
             </div>
             <div class="brutal-hero-cta">
                 <div class="brutal-hero-cta-kicker">{html.escape(cta_kicker)}</div>
-                <div class="brutal-hero-cta-title">{html.escape(cta_title)}</div>
+                <div class="flow-steps-row">
+                    <span class="flow-step-chip"><strong>1.</strong> CREATE</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="flow-step-chip"><strong>2.</strong> EDIT</span>
+                    <span class="flow-arrow flow-arrow-delay">→</span>
+                    <span class="flow-step-chip flow-step-final"><strong>3.</strong> PUSH TO AIR</span>
+                </div>
                 <div class="brutal-hero-cta-sub">{html.escape(cta_subtitle)}</div>
             </div>
         </div>
@@ -191,13 +201,25 @@ def render_kpi_card(
     )
 
 
-def _time_greeting() -> str:
-    hour = datetime.now().hour
-    if hour < 12:
+def _now_ist() -> datetime:
+    """Return current datetime in India Standard Time (UTC+05:30)."""
+    if ZoneInfo is not None:
+        try:
+            return datetime.now(ZoneInfo("Asia/Kolkata"))
+        except Exception:
+            pass
+    return datetime.now(timezone(timedelta(hours=5, minutes=30)))
+
+
+def _time_greeting(now: Optional[datetime] = None) -> str:
+    hour = (now or _now_ist()).hour
+    if 5 <= hour < 12:
         return "Good morning"
-    if hour < 17:
+    if 12 <= hour < 17:
         return "Good afternoon"
-    return "Good evening"
+    if 17 <= hour < 21:
+        return "Good evening"
+    return "Good night"
 
 
 def render_page_header(
@@ -207,9 +229,10 @@ def render_page_header(
     backend_online: bool,
     key_prefix: str = "hdr",
 ) -> None:
-    """Render Neo-Brutalist studio top bar with workspace badge, API status, and refresh."""
-    now_str = datetime.now().strftime("%A, %b %d, %Y")
-    greeting = f"{_time_greeting()} · {now_str}"
+    """Render studio top bar with IST greeting, workspace badge, API status, and refresh."""
+    now_ist = _now_ist()
+    now_str = now_ist.strftime("%A, %b %d, %Y")
+    greeting = f"{_time_greeting(now_ist)} · {now_str} IST"
 
     ws_pill = (
         pill_html("pill-brand", f"Workspace: {active_business.get('company_name')}")
