@@ -60,31 +60,36 @@ def _brand_meta(biz: Dict[str, Any]) -> Dict[str, str]:
     return {"code": bid[:2].upper(), "avatar": "brand-avatar-re", "domain": "Brand"}
 
 
-def _apply_brutal_chart_theme(chart: alt.TopLevelMixin) -> alt.TopLevelMixin:
-    """Style Altair charts with crisp black #111111 typography for white Neo-Brutalist cards."""
+def _apply_brutal_chart_theme(chart: alt.TopLevelMixin, *, is_dark: bool = False) -> alt.TopLevelMixin:
+    """Style Altair charts for either Royal Blue light cards or Espresso/Gold dark cards."""
+    text_color = "#E5D5C0" if is_dark else "#111111"
+    grid_color = "rgba(245, 158, 11, 0.14)" if is_dark else "rgba(17, 17, 17, 0.14)"
+    domain_color = "rgba(245, 158, 11, 0.35)" if is_dark else "#111111"
+    bg_color = "#1C120B" if is_dark else "transparent"
     return (
-        chart.configure(background="transparent")
+        chart.configure(background=bg_color)
         .configure_view(strokeWidth=0, fill="transparent")
         .configure_axis(
-            labelColor="#111111",
-            titleColor="#111111",
-            gridColor="rgba(17, 17, 17, 0.14)",
-            domainColor="#111111",
-            domainWidth=2,
-            tickColor="#111111",
-            tickWidth=2,
+            labelColor=text_color,
+            titleColor=text_color,
+            gridColor=grid_color,
+            domainColor=domain_color,
+            domainWidth=1.5,
+            tickColor=domain_color,
+            tickWidth=1.5,
             labelFont="Plus Jakarta Sans, sans-serif",
-            titleFont="Space Grotesk, sans-serif",
+            titleFont="Plus Jakarta Sans, sans-serif",
             labelFontSize=13,
             titleFontSize=13,
             labelFontWeight=600,
             titleFontWeight=700,
+            labelLimit=160,
         )
         .configure_legend(
-            labelColor="#111111",
-            titleColor="#111111",
+            labelColor=text_color,
+            titleColor=text_color,
             labelFont="Plus Jakarta Sans, sans-serif",
-            titleFont="Space Grotesk, sans-serif",
+            titleFont="Plus Jakarta Sans, sans-serif",
             labelFontSize=13,
             orient="bottom",
             columns=2,
@@ -219,17 +224,11 @@ def render_dashboard(
                     )
                     render_html(
                         f"""
-                        <div>
-                            <div style="margin-bottom:0.45rem;">{pills}</div>
-                            <div style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#111111;line-height:1.25;">
-                                {html.escape(str(pkg.get('topic', 'Untitled')))}
-                            </div>
-                            <div style="font-size:0.92rem;font-weight:600;color:#27272A;margin-top:0.2rem;">
-                                {html.escape(str(pkg.get('language', '')))} · v{int(pkg.get('version', 1))} · {html.escape(str(pkg.get('created_at', ''))[:10])}
-                            </div>
-                            <div style="font-size:1rem;color:#111111;margin-top:0.45rem;">
-                                {html.escape(hook_short)}
-                            </div>
+                        <div class="lc-body">
+                            <div class="lc-pills">{pills}</div>
+                            <div class="lc-title">{html.escape(str(pkg.get('topic', 'Untitled')))}</div>
+                            <div class="lc-meta">{html.escape(str(pkg.get('language', '')))} · v{int(pkg.get('version', 1))} · {html.escape(str(pkg.get('created_at', ''))[:10])}</div>
+                            <div class="lc-snippet">{html.escape(hook_short)}</div>
                         </div>
                         """
                     )
@@ -291,16 +290,27 @@ def render_dashboard(
                 fmt_df = pd.DataFrame(fmt_rows)
                 fmt_order = [item[1] for item in _FORMAT_DISPLAY_SPECS]
                 fmt_colors = [item[3] for item in _FORMAT_DISPLAY_SPECS]
+                is_num_dark = active_biz_id == "numerology"
                 hbar = (
                     alt.Chart(fmt_df)
-                    .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4, height=22, stroke="#111111", strokeWidth=1.5)
+                    .mark_bar(
+                        cornerRadiusTopRight=4,
+                        cornerRadiusBottomRight=4,
+                        height=22,
+                        stroke="rgba(245, 158, 11, 0.35)" if is_num_dark else "#111111",
+                        strokeWidth=1.0 if is_num_dark else 1.5,
+                    )
                     .encode(
                         y=alt.Y("Format:N", sort=fmt_order, title=None),
                         x=alt.X("Packages:Q", title="Packages", axis=alt.Axis(tickMinStep=1)),
-                        color=alt.Color(
-                            "Format:N",
-                            scale=alt.Scale(domain=fmt_order, range=fmt_colors),
-                            legend=None,
+                        color=(
+                            alt.value("#F59E0B")
+                            if is_num_dark
+                            else alt.Color(
+                                "Format:N",
+                                scale=alt.Scale(domain=fmt_order, range=fmt_colors),
+                                legend=None,
+                            )
                         ),
                         tooltip=[
                             alt.Tooltip("Format:N", title="Format"),
@@ -310,7 +320,7 @@ def render_dashboard(
                     )
                     .properties(height=250)
                 )
-                st.altair_chart(_apply_brutal_chart_theme(hbar), use_container_width=True)
+                st.altair_chart(_apply_brutal_chart_theme(hbar, is_dark=is_num_dark), use_container_width=True)
 
     with col_right:
         # Creator Quick Tools Panel

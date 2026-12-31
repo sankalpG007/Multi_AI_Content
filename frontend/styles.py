@@ -1868,6 +1868,11 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
 .brand-stat-num { font-size: 1.25rem !important; font-weight: 700 !important; color: #0F172A !important; line-height: 1.2 !important; }
 .brand-stat-lbl { font-size: 0.75rem !important; font-weight: 600 !important; color: #64748B !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; margin-top: 2px !important; }
 
+.lc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.lc-title { font-size: 1.08rem; font-weight: 700; color: #0F172A; line-height: 1.25; }
+.lc-meta { font-size: 0.85rem; font-weight: 600; color: #475569; margin-top: 3px; }
+.lc-snippet { font-size: 0.96rem; color: #334155; margin-top: 6px; line-height: 1.45; }
+
 .pill { border: 1px solid #BFDBFE !important; background: #EFF6FF !important; color: #1D4ED8 !important; }
 .stApp .stButton > button[kind="secondary"],
 .stApp .stDownloadButton > button {
@@ -2021,16 +2026,36 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
 .brutal-card-body, .brand-title, .chart-title { color: #F8FAFC !important; }
 
 .brutal-hero-main {
-    background: linear-gradient(135deg, #1C120B 0%, #2C1B0F 100%) !important;
-    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    background: linear-gradient(135deg, #1A1008 0%, #2D1B0C 55%, #4A2B0E 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.40) !important;
+    border-radius: 14px !important;
+    padding: 1.4rem 1.6rem !important;
     box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5) !important;
 }
-.brutal-hero-cta {
-    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
-    border: none !important;
-    color: #120B07 !important;
+.brutal-hero-eyebrow {
+    background: rgba(245, 158, 11, 0.14) !important;
+    color: #FBBF24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    border-radius: 999px !important;
+    padding: 4px 12px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    display: inline-block !important;
+    margin-bottom: 0.55rem !important;
 }
-.brutal-hero-cta-kicker, .brutal-hero-cta-title, .brutal-hero-cta-sub { color: #120B07 !important; }
+.brutal-hero-main .brutal-hero-title { color: #FEF3C7 !important; }
+.brutal-hero-main .brutal-hero-subtitle { color: #E5D5C0 !important; }
+.brutal-hero-cta {
+    background: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.30) !important;
+    border-top: 3px solid #F59E0B !important;
+    border-radius: 14px !important;
+    padding: 1.3rem 1.4rem !important;
+    color: #FEF3C7 !important;
+}
+.brutal-hero-cta-kicker { color: #FBBF24 !important; }
+.brutal-hero-cta-title { color: #FEF3C7 !important; }
+.brutal-hero-cta-sub { color: #D6C7B2 !important; }
 .flow-steps-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; margin: 10px 0 !important; }
 .flow-step-chip { background: rgba(18, 11, 7, 0.14) !important; color: #120B07 !important; border: 1px solid rgba(18, 11, 7, 0.28) !important; border-radius: 10px !important; padding: 6px 10px !important; font-size: 0.82rem !important; font-weight: 700 !important; }
 .flow-step-final { background: #120B07 !important; color: #FEF3C7 !important; }
@@ -2042,17 +2067,33 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
 .bw-pill-amber { background: rgba(245, 158, 11, 0.16) !important; color: #FCD34D !important; border: 1px solid rgba(245, 158, 11, 0.35) !important; }
 
 .brutal-kpi {
-    background: #1C120B !important;
-    border: 1px solid rgba(245, 158, 11, 0.32) !important;
+    background: #1E160E !important;
+    border: 1px solid rgba(245, 158, 11, 0.28) !important;
     border-radius: 14px !important;
     padding: 16px 18px !important;
-    min-height: 125px !important;
+    min-height: 122px !important;
     height: 100% !important;
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
     color: #FEF3C7 !important;
 }
-.brutal-kpi-label, .brutal-kpi-value, .brutal-kpi-delta { color: #FEF3C7 !important; }
+.brutal-kpi-yellow { background: #1E160E !important; border-top: 4px solid #F59E0B !important; }
+.brutal-kpi-blue { background: #1F1810 !important; border-top: 4px solid #EAB308 !important; }
+.brutal-kpi-green { background: #101E17 !important; border-top: 4px solid #10B981 !important; }
+.brutal-kpi-red { background: #231214 !important; border-top: 4px solid #F43F5E !important; }
+.brutal-kpi-label { color: #D6C7B2 !important; }
+.brutal-kpi-value { color: #FEF3C7 !important; font-size: 1.8rem !important; font-weight: 700 !important; }
+.brutal-kpi-delta { color: #D6C7B2 !important; }
 .brutal-kpi-icon { background: rgba(245, 158, 11, 0.14) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.45) !important; box-shadow: none !important; }
+
+.lc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.lc-title { font-family: 'Playfair Display', Georgia, serif !important; font-size: 1.05rem; font-weight: 700; color: #FEF3C7 !important; line-height: 1.25; }
+.lc-meta { font-size: 0.85rem; font-weight: 600; color: #D6C7B2 !important; margin-top: 3px; }
+.lc-snippet { font-size: 0.96rem; color: #E5D5C0 !important; margin-top: 6px; line-height: 1.45; }
+
+.quick-idea-card { background: #1C120B !important; border: 1px solid rgba(245, 158, 11, 0.35) !important; color: #FEF3C7 !important; }
+.quick-idea-title { color: #FEF3C7 !important; }
+.quick-idea-hint { color: #D6C7B2 !important; }
+.quick-idea-tag { background: rgba(245, 158, 11, 0.16) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.4) !important; }
 
 .brand-stats-row {
     display: grid !important;
@@ -2121,16 +2162,28 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
 .brand-stat-lbl { font-size: 0.75rem !important; font-weight: 600 !important; color: #D6C7B2 !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; margin-top: 2px !important; }
 
 .pill { background: rgba(245, 158, 11, 0.12) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.5) !important; }
+.stApp .stButton > button:not([kind="primary"]),
 .stApp .stButton > button[kind="secondary"],
 .stApp .stDownloadButton > button {
-    background: #24170E !important;
+    background: #2A1B10 !important;
     color: #FEF3C7 !important;
-    border: 1px solid rgba(245, 158, 11, 0.38) !important;
-    border-radius: 999px !important;
+    border: 1px solid rgba(245, 158, 11, 0.55) !important;
+    border-radius: 10px !important;
     box-shadow: none !important;
 }
+.stApp .stButton > button:not([kind="primary"]):hover,
+.stApp .stButton > button[kind="secondary"]:hover,
+.stApp .stDownloadButton > button:hover {
+    background: #F59E0B !important;
+    color: #120B07 !important;
+    border-color: #F59E0B !important;
+}
+.stApp .stButton > button:not([kind="primary"]) *,
 .stApp .stButton > button[kind="secondary"] *,
 .stApp .stDownloadButton > button * { color: #FEF3C7 !important; }
+.stApp .stButton > button:not([kind="primary"]):hover *,
+.stApp .stButton > button[kind="secondary"]:hover *,
+.stApp .stDownloadButton > button:hover * { color: #120B07 !important; }
 
 [data-testid="stWidgetLabel"] p, .stTextInput label, .stTextArea label,
 .stSelectbox label, .stMultiSelect label, .stNumberInput label,
