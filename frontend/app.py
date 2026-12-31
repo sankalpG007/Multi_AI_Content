@@ -18,6 +18,9 @@ from pages_views.generate_content import render_generate_content
 from pages_views.settings import render_settings
 from state import (
     PRIMARY_NAV_ITEMS,
+    WORKSPACE_LABELS,
+    WORKSPACE_OPTIONS,
+    clear_workspace_stale_state,
     get_api_client,
     get_channels_for_business,
     init_session_state,
@@ -91,10 +94,57 @@ def _enforce_passcode_gate() -> bool:
     return False
 
 
+def _enforce_workspace_gate() -> bool:
+    """Require users to explicitly choose a workspace before entering the studio."""
+    selected_ws = st.session_state.get("selected_workspace_id")
+    if selected_ws in WORKSPACE_LABELS:
+        st.session_state["active_business_id"] = selected_ws
+        st.session_state["selected_workspace_label"] = WORKSPACE_LABELS[selected_ws]
+        return True
+
+    brutal_card(
+        title="Choose Your Workspace",
+        subtitle="Select a brand workspace to continue into the AI Marketing Studio.",
+        accent_color="yellow",
+    )
+    st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
+
+    cols = st.columns(2, gap="large")
+    for col, ws in zip(cols, WORKSPACE_OPTIONS):
+        with col:
+            brutal_card(
+                title=f"{ws['icon']} {ws['label']}",
+                subtitle=ws["subtitle"],
+                body_html=(
+                    f"<div style='margin-bottom:0.5rem;'>{pill_html('pill-brand', ws['badge'])}</div>"
+                    f"<div style='font-size:16px;color:#111111;line-height:1.45;'>{html.escape(ws['description'])}</div>"
+                ),
+                accent_color=ws["color"],
+            )
+            if st.button(
+                f"Enter {ws['label']} →",
+                key=f"ws_select_{ws['id']}",
+                type="primary",
+                use_container_width=True,
+            ):
+                clear_workspace_stale_state()
+                st.session_state["selected_workspace_id"] = ws["id"]
+                st.session_state["active_business_id"] = ws["id"]
+                st.session_state["selected_workspace_label"] = ws["label"]
+                st.session_state["current_page"] = "Overview"
+                st.session_state["nav_history"] = []
+                st.rerun()
+
+    st.stop()
+    return False
+
+
 def main() -> None:
     init_session_state()
     inject_custom_css()
     if not _enforce_passcode_gate():
+        return
+    if not _enforce_workspace_gate():
         return
     client = get_api_client()
 
@@ -141,42 +191,35 @@ def main() -> None:
                 if current_page != item["id"]:
                     navigate_to(item["id"])
 
-        st.markdown('<div class="sb-section-label">Business Workspace</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-section-label">Active Workspace</div>', unsafe_allow_html=True)
+        locked_ws_id = str(st.session_state.get("selected_workspace_id") or "")
+        locked_ws_label = WORKSPACE_LABELS.get(locked_ws_id, locked_ws_id)
         if businesses:
-            biz_ids = [b["business_id"] for b in businesses]
             biz_map = {b["business_id"]: b for b in businesses}
-            current_biz_id = st.session_state.get("active_business_id")
-            if current_biz_id not in biz_ids:
-                current_biz_id = biz_ids[0]
-                st.session_state["active_business_id"] = current_biz_id
-            active_business = biz_map[current_biz_id]
-
-            for biz in businesses:
-                bid = biz["business_id"]
-                is_selected = bid == current_biz_id
-                biz_ch_count = len(get_channels_for_business(channels, bid))
-                card_cls = "sb-biz-card sb-biz-card-active" if is_selected else "sb-biz-card"
-                badge_txt = "ACTIVE WORKSPACE" if is_selected else f"{biz_ch_count} Channels"
-                render_html(
-                    f"""
-                    <div class="{card_cls}">
-                        <div class="sb-biz-name">{html.escape(biz['company_name'])}</div>
-                        <div class="sb-biz-meta">{html.escape(_domain_tag(biz))} · {html.escape(badge_txt)}</div>
-                    </div>
-                    """
-                )
-                if not is_selected:
-                    if st.button(
-                        f"Switch to {bid.replace('_', ' ').title()}",
-                        key=f"sb_switch_{bid}",
-                        type="secondary",
-                        use_container_width=True,
-                    ):
-                        st.session_state["active_business_id"] = bid
-                        st.session_state["library_page"] = 1
-                        st.rerun()
+            active_business = biz_map.get(locked_ws_id) or businesses[0]
+            st.session_state["active_business_id"] = active_business["business_id"]
+            render_html(
+                f"""
+                <div class="sb-biz-card sb-biz-card-active">
+                    <div class="sb-biz-name">Active Workspace: {html.escape(locked_ws_label)}</div>
+                    <div class="sb-biz-meta">{html.escape(_domain_tag(active_business))} · LOCKED</div>
+                </div>
+                """
+            )
         else:
             st.warning("Backend offline — workspaces unavailable.")
+
+        if st.button(
+            "⇄ Switch Workspace",
+            key="sb_switch_workspace_btn",
+            type="secondary",
+            use_container_width=True,
+        ):
+            clear_workspace_stale_state()
+            st.session_state["selected_workspace_id"] = None
+            st.session_state["selected_workspace_label"] = None
+            st.session_state["active_business_id"] = None
+            st.rerun()
 
         st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
         status_pill = (

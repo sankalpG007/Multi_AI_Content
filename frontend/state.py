@@ -30,12 +30,61 @@ _PAGE_ALIASES: Dict[str, str] = {
 }
 
 
+WORKSPACE_OPTIONS: List[Dict[str, str]] = [
+    {
+        "id": "real_estate",
+        "label": "Dr. Amol Mourya",
+        "subtitle": "Real Estate Game Changers",
+        "description": "Property insights, market updates, Reels, Carousels & YouTube videos.",
+        "badge": "REAL ESTATE",
+        "color": "blue",
+        "icon": "🏢",
+    },
+    {
+        "id": "numerology",
+        "label": "Megha Mourya",
+        "subtitle": "Numerology",
+        "description": "Life Path numbers, compatibility, spiritual tips & daily guidance.",
+        "badge": "NUMEROLOGY",
+        "color": "yellow",
+        "icon": "✨",
+    },
+]
+
+WORKSPACE_LABELS: Dict[str, str] = {w["id"]: w["label"] for w in WORKSPACE_OPTIONS}
+
+_STALE_WORKSPACE_KEYS: List[str] = [
+    "selected_campaign_id_pref",
+    "selected_research_id_pref",
+    "gen_campaign_select",
+    "gen_research_select",
+    "gen_strategy_select",
+    "gen_last_synced_topic",
+    "gen_research_query_input",
+    "gen_topic_input",
+    "gen_topic_prefill",
+    "active_research_preview",
+    "last_generated_content",
+    "selected_content_id",
+    "ed_generated_image_prompt",
+]
+
+
+def clear_workspace_stale_state() -> None:
+    """Clear workspace-scoped draft/research/editor keys so data never bleeds across workspaces."""
+    for key in _STALE_WORKSPACE_KEYS:
+        st.session_state.pop(key, None)
+    st.session_state["library_page"] = 1
+
+
 def init_session_state() -> None:
     """Initialize required Streamlit session state keys cleanly."""
     defaults: Dict[str, Any] = {
         "backend_base_url": DEFAULT_BACKEND_URL,
         "current_page": "Overview",
         "nav_history": [],
+        "selected_workspace_id": None,
+        "selected_workspace_label": None,
         "active_business_id": None,
         "selected_content_id": None,
         "last_generated_content": None,
