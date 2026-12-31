@@ -123,31 +123,31 @@ def _enforce_workspace_gate() -> bool:
 
     cols = st.columns(2, gap="large")
     for col, ws in zip(cols, WORKSPACE_OPTIONS):
+        is_re = ws["id"] == "real_estate"
+        card_theme_cls = "ws-card-re" if is_re else "ws-card-num"
+        img_scale_cls = "workspace-portrait-img workspace-portrait-img-re" if is_re else "workspace-portrait-img"
         portrait_uri = get_workspace_portrait_data_uri(ws["id"])
         portrait_html = (
-            f"<div class='workspace-portrait-box'>"
-            f"<img src='{portrait_uri}' alt='{html.escape(ws['label'])}' class='workspace-portrait-img' />"
+            f"<div class='workspace-portrait-box ws-portrait-wrap'>"
+            f"<img src='{portrait_uri}' alt='{html.escape(ws['label'])}' class='{img_scale_cls}' />"
             f"</div>"
             if portrait_uri
             else ""
         )
-        bar_cls = f"brutal-bar-{ws['color']}"
         with col:
             render_html(
                 f"""
                 <a href="?workspace={html.escape(ws['id'])}" target="_self" class="workspace-card-link">
-                    <div class="brutal-card" style="transition:transform 0.14s ease, box-shadow 0.14s ease;margin-bottom:0;">
-                        <div class="brutal-card-bar {bar_cls}">
-                            <div>
-                                <div class="brutal-card-title">{html.escape(ws['icon'])} {html.escape(ws['label'])}</div>
-                                <div class="brutal-card-sub">{html.escape(ws['subtitle'])}</div>
-                            </div>
+                    <div class="{card_theme_cls}">
+                        <div class="ws-bar">
+                            <div class="ws-title">{html.escape(ws['icon'])} {html.escape(ws['label'])}</div>
+                            <div class="ws-sub">{html.escape(ws['subtitle'])}</div>
                         </div>
                         <div class="brutal-card-body">
                             {portrait_html}
-                            <div style="margin-bottom:0.5rem;">{pill_html('pill-brand', ws['badge'])}</div>
-                            <div style="font-size:16px;color:#111111;line-height:1.45;">{html.escape(ws['description'])}</div>
-                            <div class="workspace-enter-btn">Enter {html.escape(ws['label'])} →</div>
+                            <div style="margin-bottom:0.5rem;"><span class="ws-pill">{html.escape(ws['badge'])}</span></div>
+                            <div class="ws-desc">{html.escape(ws['description'])}</div>
+                            <div class="ws-enter-cta">Enter {html.escape(ws['label'])} →</div>
                         </div>
                     </div>
                 </a>
@@ -160,7 +160,7 @@ def _enforce_workspace_gate() -> bool:
 
 def main() -> None:
     init_session_state()
-    inject_custom_css()
+    inject_custom_css(st.session_state.get("selected_workspace_id"))
     if not _enforce_passcode_gate():
         return
     if not _enforce_workspace_gate():

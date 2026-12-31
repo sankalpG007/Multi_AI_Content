@@ -1272,6 +1272,149 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     display: block;
 }
 
+.workspace-portrait-img-re {
+    transform: scale(1.18);
+    transform-origin: center bottom;
+}
+
+.ws-card-re {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08) !important;
+    overflow: hidden;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.workspace-card-link:hover .ws-card-re {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(29, 78, 216, 0.18) !important;
+}
+
+.ws-card-re .ws-bar {
+    background: linear-gradient(135deg, #0F2942 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.ws-card-re .ws-title {
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+}
+
+.ws-card-re .ws-sub {
+    font-size: 0.9rem;
+    color: #DBEAFE !important;
+    font-weight: 500;
+}
+
+.ws-card-re .ws-portrait-wrap {
+    background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+    border: 1px solid #BFDBFE;
+}
+
+.ws-card-re .ws-pill {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 0.22rem 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.ws-card-re .ws-desc {
+    color: #334155 !important;
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+.ws-card-re .ws-enter-cta {
+    margin-top: 0.95rem;
+    background: #1D4ED8;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 10px;
+    padding: 0.76rem 1rem;
+    text-align: center;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700;
+    font-size: 0.98rem;
+}
+
+.ws-card-num {
+    background: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48) !important;
+    overflow: hidden;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.workspace-card-link:hover .ws-card-num {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 38px rgba(245, 158, 11, 0.26) !important;
+}
+
+.ws-card-num .ws-bar {
+    background: linear-gradient(135deg, #0D0805 0%, #2B1A0E 100%);
+    color: #FEF3C7;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.ws-card-num .ws-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #FEF3C7 !important;
+}
+
+.ws-card-num .ws-sub {
+    font-size: 0.9rem;
+    color: #FCD34D !important;
+    font-weight: 500;
+}
+
+.ws-card-num .ws-portrait-wrap {
+    background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.22) 0%, #120B07 78%);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.ws-card-num .ws-pill {
+    background: rgba(245, 158, 11, 0.12);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 999px;
+    padding: 0.22rem 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.ws-card-num .ws-desc {
+    color: #D6C7B2 !important;
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+.ws-card-num .ws-enter-cta {
+    margin-top: 0.95rem;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: #120B07 !important;
+    border: none;
+    border-radius: 999px;
+    padding: 0.76rem 1rem;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 800;
+    font-size: 0.98rem;
+}
+
 .workspace-enter-btn {
     margin-top: 0.9rem;
     background: #F04438;
@@ -1406,7 +1549,380 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 """
 
 
-def inject_custom_css() -> None:
-    """Inject the AI Marketing Studio Neo-Brutalist Creator Studio CSS."""
-    compact = "\n".join(line.strip() for line in DESIGN_SYSTEM_CSS.splitlines() if line.strip())
-    st.markdown(compact, unsafe_allow_html=True)
+REAL_ESTATE_THEME_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-canvas: #F8FAFC;
+    --bg-sidebar: #0F2942;
+    --bg-card: #FFFFFF;
+    --bg-input: #FFFFFF;
+    --ink: #0F172A;
+    --ink-muted: #334155;
+    --border-ink: #E2E8F0;
+    --shadow-hard: 0 4px 18px rgba(15, 23, 42, 0.06);
+    --shadow-hard-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+html, body, .stApp {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Inter', system-ui, sans-serif !important;
+    color: #0F172A !important;
+}
+
+.stMarkdown p, .stMarkdown li, [data-testid="stText"] {
+    color: #334155 !important;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #0F2942 !important;
+    border-right: 1px solid #1E3A5F !important;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+.sb-section-label {
+    color: #F8FAFC !important;
+}
+
+.sb-brand, .sb-biz-card, .sb-biz-card-active {
+    background: #1E3A5F !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+}
+
+.sb-brand-title, .sb-biz-name { color: #FFFFFF !important; }
+.sb-brand-sub, .sb-biz-meta { color: #DBEAFE !important; }
+.sb-brand-icon { background: #1D4ED8 !important; color: #FFFFFF !important; border: none !important; box-shadow: none !important; }
+.sb-cta-card { background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important; border: none !important; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35) !important; }
+.sb-cta-eyebrow { color: #DBEAFE !important; }
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"] *,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] * {
+    color: #F8FAFC !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"]:hover {
+    background: #1E3A5F !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"],
+.stApp .stButton > button[kind="primary"],
+.stApp .stButton > button[data-testid="stBaseButton-primary"],
+.stApp .stFormSubmitButton > button[kind="primary"],
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: #1D4ED8 !important;
+    background-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #1E40AF !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25) !important;
+}
+
+.stApp .stButton > button[kind="primary"]:hover,
+.stApp .stFormSubmitButton > button[kind="primary"]:hover {
+    background: #1E40AF !important;
+    background-color: #1E40AF !important;
+}
+
+.studio-header, .brutal-card, .surface-card, .brand-card, .scene-card,
+.quick-idea-card, .output-empty-card, div[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stExpander"], [data-testid="stMetric"], [data-testid="stStatusWidget"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+.brutal-card-bar { border-bottom: 1px solid #E2E8F0 !important; }
+.brutal-bar-yellow, .brutal-bar-blue, .brutal-bar-green, .brutal-bar-charcoal {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+}
+.brutal-bar-yellow .brutal-card-title, .brutal-bar-blue .brutal-card-title,
+.brutal-bar-green .brutal-card-title, .brutal-bar-charcoal .brutal-card-title { color: #0F2942 !important; }
+.brutal-bar-yellow .brutal-card-sub, .brutal-bar-blue .brutal-card-sub,
+.brutal-bar-green .brutal-card-sub, .brutal-bar-charcoal .brutal-card-sub { color: #1D4ED8 !important; }
+
+.brutal-hero-main {
+    background: linear-gradient(135deg, #0F2942 0%, #1D4ED8 100%) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 26px rgba(15, 41, 66, 0.18) !important;
+}
+
+.brutal-hero-cta {
+    background: #EFF6FF !important;
+    border: 1px solid #BFDBFE !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 18px rgba(29, 78, 216, 0.08) !important;
+}
+
+.brutal-kpi {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+    color: #0F172A !important;
+}
+.brutal-kpi-label, .brutal-kpi-value, .brutal-kpi-delta { color: #0F172A !important; }
+.brutal-kpi-icon { background: #EFF6FF !important; color: #1D4ED8 !important; border: 1px solid #BFDBFE !important; box-shadow: none !important; }
+
+.pill { border: 1px solid #BFDBFE !important; background: #EFF6FF !important; color: #1D4ED8 !important; }
+.stApp .stButton > button[kind="secondary"],
+.stApp .stDownloadButton > button {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.stTextInput input, .stTextArea textarea, .stNumberInput input,
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    color: #0F172A !important;
+}
+
+[data-baseweb="tab-list"] { border-bottom: 1px solid #E2E8F0 !important; }
+[data-baseweb="tab-list"] button[data-baseweb="tab"] {
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+}
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: none !important;
+}
+</style>
+"""
+
+NUMEROLOGY_THEME_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-canvas: #120B07;
+    --bg-sidebar: #0D0805;
+    --bg-card: #1C120B;
+    --bg-input: #24170E;
+    --ink: #F8FAFC;
+    --ink-muted: #D6C7B2;
+    --border-ink: rgba(245, 158, 11, 0.28);
+}
+
+html, body, .stApp {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    background-color: #120B07 !important;
+    background-image: radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.14) 0%, transparent 45%) !important;
+    color: #F8FAFC !important;
+}
+
+h1, h2, h3, h4, h5, .studio-page-title, .brutal-hero-title, .brutal-card-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: #FEF3C7 !important;
+}
+
+.stMarkdown p, .stMarkdown li, [data-testid="stText"], [data-testid="stCaptionContainer"] p {
+    color: #D6C7B2 !important;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #0D0805 !important;
+    border-right: 1px solid rgba(245, 158, 11, 0.24) !important;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+.sb-section-label {
+    color: #FEF3C7 !important;
+}
+
+.sb-brand, .sb-biz-card, .sb-biz-card-active {
+    background: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.32) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+    border-radius: 14px !important;
+}
+.sb-brand-title, .sb-biz-name { color: #FEF3C7 !important; }
+.sb-brand-sub, .sb-biz-meta { color: #D6C7B2 !important; }
+.sb-brand-icon { background: linear-gradient(135deg, #F59E0B, #D97706) !important; color: #120B07 !important; border: none !important; box-shadow: none !important; }
+.sb-cta-card { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important; border: none !important; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28) !important; }
+.sb-cta-eyebrow, .sb-cta-title { color: #120B07 !important; }
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] {
+    background: #1C120B !important;
+    color: #FEF3C7 !important;
+    border: 1px solid rgba(245, 158, 11, 0.28) !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+}
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"] *,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] * { color: #FEF3C7 !important; }
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"],
+.stApp .stButton > button[kind="primary"],
+.stApp .stButton > button[data-testid="stBaseButton-primary"],
+.stApp .stFormSubmitButton > button[kind="primary"],
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    color: #120B07 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3) !important;
+}
+.stApp .stButton > button[kind="primary"] *,
+.stApp .stFormSubmitButton > button[kind="primary"] *,
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
+    color: #120B07 !important;
+}
+
+.studio-header, .brutal-card, .surface-card, .brand-card, .scene-card,
+.quick-idea-card, .output-empty-card, div[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stExpander"], [data-testid="stMetric"], [data-testid="stStatusWidget"] {
+    background: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.28) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45) !important;
+    color: #F8FAFC !important;
+}
+
+.brutal-card-bar {
+    background: #24170E !important;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.25) !important;
+}
+.brutal-card-sub, .chart-subtitle, .brand-stat-lbl, .brand-stat-num { color: #D6C7B2 !important; }
+.brutal-card-body, .brand-title, .chart-title { color: #F8FAFC !important; }
+
+.brutal-hero-main {
+    background: linear-gradient(135deg, #1C120B 0%, #2C1B0F 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5) !important;
+}
+.brutal-hero-cta {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border: none !important;
+    color: #120B07 !important;
+}
+.brutal-hero-cta-kicker, .brutal-hero-cta-title, .brutal-hero-cta-sub { color: #120B07 !important; }
+
+.brutal-kpi {
+    background: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.32) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
+    color: #FEF3C7 !important;
+}
+.brutal-kpi-label, .brutal-kpi-value, .brutal-kpi-delta { color: #FEF3C7 !important; }
+.brutal-kpi-icon { background: rgba(245, 158, 11, 0.14) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.45) !important; box-shadow: none !important; }
+
+.pill { background: rgba(245, 158, 11, 0.12) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.5) !important; }
+.stApp .stButton > button[kind="secondary"],
+.stApp .stDownloadButton > button {
+    background: #24170E !important;
+    color: #FEF3C7 !important;
+    border: 1px solid rgba(245, 158, 11, 0.38) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+.stApp .stButton > button[kind="secondary"] *,
+.stApp .stDownloadButton > button * { color: #FEF3C7 !important; }
+
+[data-testid="stWidgetLabel"] p, .stTextInput label, .stTextArea label,
+.stSelectbox label, .stMultiSelect label, .stNumberInput label,
+.stDateInput label, .stTimeInput label, .stRadio > label,
+.stCheckbox label span, [data-testid="stExpander"] summary, [data-testid="stExpander"] summary p {
+    color: #FEF3C7 !important;
+}
+
+.stTextInput input, .stTextArea textarea, .stNumberInput input,
+.stDateInput input, .stTimeInput input,
+.stSelectbox div[data-baseweb="select"] > div,
+.stMultiSelect div[data-baseweb="select"] > div,
+[data-testid="stFileUploader"] section {
+    background-color: #24170E !important;
+    border: 1px solid rgba(245, 158, 11, 0.38) !important;
+    color: #F8FAFC !important;
+}
+.stSelectbox div[data-baseweb="select"] span,
+.stSelectbox div[data-baseweb="select"] input,
+[data-testid="stFileUploader"] section * { color: #F8FAFC !important; }
+
+div[data-baseweb="popover"], ul[role="listbox"] {
+    background-color: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+ul[role="listbox"] li[role="option"] { color: #FEF3C7 !important; }
+ul[role="listbox"] li[role="option"]:hover, ul[role="listbox"] li[aria-selected="true"] {
+    background-color: rgba(245, 158, 11, 0.22) !important;
+    color: #FEF3C7 !important;
+}
+
+[data-baseweb="tab-list"] { border-bottom: 1px solid rgba(245, 158, 11, 0.3) !important; }
+[data-baseweb="tab-list"] button[data-baseweb="tab"] {
+    background: #24170E !important;
+    color: #D6C7B2 !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    box-shadow: none !important;
+}
+[data-baseweb="tab-list"] button[data-baseweb="tab"] * { color: #D6C7B2 !important; }
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border-color: #F59E0B !important;
+    box-shadow: none !important;
+}
+[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] * { color: #120B07 !important; }
+
+[data-testid="stCodeBlock"] pre {
+    background-color: #24170E !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    color: #FEF3C7 !important;
+}
+</style>
+"""
+
+
+def inject_custom_css(workspace_id: str | None = None) -> None:
+    """Inject base responsive styles plus the active workspace's dedicated brand theme."""
+    compact_base = "\n".join(line.strip() for line in DESIGN_SYSTEM_CSS.splitlines() if line.strip())
+    st.markdown(compact_base, unsafe_allow_html=True)
+    if workspace_id == "real_estate":
+        compact_re = "\n".join(line.strip() for line in REAL_ESTATE_THEME_CSS.splitlines() if line.strip())
+        st.markdown(compact_re, unsafe_allow_html=True)
+    elif workspace_id == "numerology":
+        compact_num = "\n".join(line.strip() for line in NUMEROLOGY_THEME_CSS.splitlines() if line.strip())
+        st.markdown(compact_num, unsafe_allow_html=True)
