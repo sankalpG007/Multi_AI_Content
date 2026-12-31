@@ -59,12 +59,29 @@ def _get_configured_passcode() -> str:
         return ""
 
 
+def _make_auth_token(passcode: str) -> str:
+    """Compute a non-reversible HMAC token so full-page workspace links keep auth active."""
+    return hmac.new(passcode.encode("utf-8"), b"rgc-studio-auth-v1", "sha256").hexdigest()[:24]
+
+
 def _enforce_passcode_gate() -> bool:
-    """Render Neo-Brutalist passcode unlock screen once per session if APP_ACCESS_PASSCODE is set."""
+    """Render passcode unlock screen once per session if APP_ACCESS_PASSCODE is set."""
     expected = _get_configured_passcode()
     if not expected:
         return True
-    if st.session_state.get("studio_passcode_unlocked") is True:
+    if (
+        st.session_state.get("passcode_authenticated") is True
+        or st.session_state.get("studio_passcode_unlocked") is True
+    ):
+        st.session_state["passcode_authenticated"] = True
+        st.session_state["studio_passcode_unlocked"] = True
+        return True
+
+    token = _make_auth_token(expected)
+    qp_auth = str(st.query_params.get("auth") or "")
+    if qp_auth and hmac.compare_digest(qp_auth, token):
+        st.session_state["passcode_authenticated"] = True
+        st.session_state["studio_passcode_unlocked"] = True
         return True
 
     _, center_col, _ = st.columns([1.1, 2.2, 1.1])
@@ -88,7 +105,9 @@ def _enforce_passcode_gate() -> bool:
                 key="studio_passcode_unlock_btn",
             ):
                 if hmac.compare_digest(entered, expected):
+                    st.session_state["passcode_authenticated"] = True
                     st.session_state["studio_passcode_unlocked"] = True
+                    st.query_params["auth"] = token
                     st.rerun()
                 else:
                     st.error("Incorrect passcode. Please verify and try again.")
@@ -121,6 +140,9 @@ def _enforce_workspace_gate() -> bool:
     )
     st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
 
+    expected_passcode = _get_configured_passcode()
+    auth_suffix = f"&auth={_make_auth_token(expected_passcode)}" if expected_passcode else ""
+
     cols = st.columns(2, gap="large")
     for col, ws in zip(cols, WORKSPACE_OPTIONS):
         is_re = ws["id"] == "real_estate"
@@ -134,10 +156,11 @@ def _enforce_workspace_gate() -> bool:
             if portrait_uri
             else ""
         )
+        card_href = f"?workspace={html.escape(ws['id'])}{auth_suffix}"
         with col:
             render_html(
                 f"""
-                <a href="?workspace={html.escape(ws['id'])}" target="_self" class="workspace-card-link">
+                <a href="{card_href}" target="_self" class="workspace-card-link">
                     <div class="{card_theme_cls}">
                         <div class="ws-bar">
                             <div class="ws-title">{html.escape(ws['icon'])} {html.escape(ws['label'])}</div>

@@ -1916,13 +1916,44 @@ ul[role="listbox"] li[role="option"]:hover, ul[role="listbox"] li[aria-selected=
 """
 
 
+MOBILE_RESPONSIVE_CSS = """
+<style>
+@media (max-width: 768px) {
+    html, body, .stApp { overflow-x: hidden !important; }
+    section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+    div[data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    .main .block-container,
+    .block-container {
+        padding: 0.75rem 0.65rem 2.5rem 0.65rem !important;
+        max-width: 100% !important;
+    }
+    [data-testid="stHorizontalBlock"] { flex-direction: column !important; gap: 0.65rem !important; }
+    [data-testid="column"] { width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }
+    .brutal-hero-grid { grid-template-columns: 1fr !important; }
+    .brand-stats-row { grid-template-columns: 1fr !important; }
+    .workspace-portrait-box { height: 300px !important; }
+    .stApp .stButton > button,
+    .stApp .stDownloadButton > button,
+    .stApp .stFormSubmitButton > button,
+    .stApp .stLinkButton > a { min-height: 44px !important; width: 100% !important; }
+    pre, code, table, [data-testid="stCodeBlock"], [data-testid="stCodeBlock"] pre,
+    [data-testid="stDataFrame"], [data-testid="stTable"] { overflow-x: auto !important; max-width: 100% !important; }
+}
+</style>
+"""
+
+
 def inject_custom_css(workspace_id: str | None = None) -> None:
-    """Inject base responsive styles plus the active workspace's dedicated brand theme."""
-    compact_base = "\n".join(line.strip() for line in DESIGN_SYSTEM_CSS.splitlines() if line.strip())
-    st.markdown(compact_base, unsafe_allow_html=True)
+    """Inject ONLY the active workspace's dedicated brand theme (plus mobile responsiveness)."""
     if workspace_id == "real_estate":
-        compact_re = "\n".join(line.strip() for line in REAL_ESTATE_THEME_CSS.splitlines() if line.strip())
-        st.markdown(compact_re, unsafe_allow_html=True)
+        raw_css = REAL_ESTATE_THEME_CSS
     elif workspace_id == "numerology":
-        compact_num = "\n".join(line.strip() for line in NUMEROLOGY_THEME_CSS.splitlines() if line.strip())
-        st.markdown(compact_num, unsafe_allow_html=True)
+        raw_css = NUMEROLOGY_THEME_CSS
+    else:
+        raw_css = DESIGN_SYSTEM_CSS
+    compact = "\n".join(line.strip() for line in raw_css.splitlines() if line.strip())
+    st.markdown(compact, unsafe_allow_html=True)
+    if workspace_id in ("real_estate", "numerology"):
+        compact_mobile = "\n".join(line.strip() for line in MOBILE_RESPONSIVE_CSS.splitlines() if line.strip())
+        st.markdown(compact_mobile, unsafe_allow_html=True)
