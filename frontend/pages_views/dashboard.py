@@ -372,33 +372,34 @@ def render_dashboard(
                 ) or "Instagram + YouTube"
                 is_curr = bid == active_id
                 card_cls = "brand-card brand-card-active" if is_curr else "brand-card"
-                status_pill = (
-                    pill_html("pill-pass", "✓ Active")
-                    if is_curr
-                    else pill_html("pill-neutral", "Inactive")
-                )
+                status_pill_cls = "bw-pill bw-pill-active" if is_curr else "bw-pill bw-pill-inactive"
+                status_pill_txt = "✓ Active" if is_curr else "Inactive"
                 render_html(
                     f"""
                     <div class="{card_cls}">
                         <div class="brand-card-top">
-                            <div style="display:flex;gap:0.75rem;align-items:center;">
+                            <div class="brand-card-head-left">
                                 <div class="brand-avatar {meta['avatar']}">{html.escape(meta['code'])}</div>
                                 <div>
                                     <div class="brand-title">{html.escape(biz.get('company_name', bid))}</div>
-                                    <div style="font-size:0.86rem;font-weight:600;color:#27272A;">{html.escape(meta['domain'])} · {html.escape(platforms_label)}</div>
+                                    <div class="brand-subtitle">{html.escape(meta['domain'])} · {html.escape(platforms_label)}</div>
                                 </div>
                             </div>
-                            {status_pill}
+                            <span class="{status_pill_cls}">{status_pill_txt}</span>
                         </div>
                         <div class="brand-stats-row">
-                            <div><div class="brand-stat-num">{len(biz_pkgs)}</div><div class="brand-stat-lbl">Posts</div></div>
-                            <div><div class="brand-stat-num">{biz_pending}</div><div class="brand-stat-lbl">In Review</div></div>
-                            <div><div class="brand-stat-num">{biz_approved}</div><div class="brand-stat-lbl">Approved</div></div>
+                            <div class="brand-stat-box"><div class="brand-stat-num">{len(biz_pkgs)}</div><div class="brand-stat-lbl">Posts</div></div>
+                            <div class="brand-stat-box"><div class="brand-stat-num">{biz_pending}</div><div class="brand-stat-lbl">In Review</div></div>
+                            <div class="brand-stat-box"><div class="brand-stat-num">{biz_approved}</div><div class="brand-stat-lbl">Approved</div></div>
                         </div>
                     </div>
                     """
                 )
                 if not is_curr:
                     if st.button("Switch Workspace →", key=f"dash_switch_{bid}", use_container_width=True):
+                        from state import WORKSPACE_LABELS, clear_workspace_stale_state
+                        clear_workspace_stale_state()
+                        st.session_state["selected_workspace_id"] = bid
                         st.session_state["active_business_id"] = bid
+                        st.session_state["selected_workspace_label"] = WORKSPACE_LABELS.get(bid, bid)
                         st.rerun()

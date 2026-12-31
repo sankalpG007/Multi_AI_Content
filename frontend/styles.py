@@ -1726,6 +1726,71 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
 .brutal-kpi-label, .brutal-kpi-value, .brutal-kpi-delta { color: #0F172A !important; }
 .brutal-kpi-icon { background: #EFF6FF !important; color: #1D4ED8 !important; border: 1px solid #BFDBFE !important; box-shadow: none !important; }
 
+.brand-stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+}
+
+.brand-stat-box {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+}
+
+.brand-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    padding: 16px 18px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+}
+
+.brand-card-active {
+    border: 1.5px solid #1D4ED8 !important;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.08) !important;
+}
+
+.brand-card-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+.brand-card-head-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0;
+}
+
+.brand-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    flex-shrink: 0 !important;
+}
+
+.brand-title { font-size: 0.98rem !important; font-weight: 700 !important; color: #0F172A !important; line-height: 1.25 !important; }
+.brand-subtitle { font-size: 0.80rem !important; font-weight: 500 !important; color: #475569 !important; margin-top: 2px !important; }
+.bw-pill { border-radius: 999px !important; padding: 4px 12px !important; font-size: 0.78rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+.bw-pill-active { background: #DCFCE7 !important; color: #15803D !important; }
+.bw-pill-inactive { background: #F1F5F9 !important; color: #475569 !important; }
+.brand-stat-num { font-size: 1.25rem !important; font-weight: 700 !important; color: #0F172A !important; line-height: 1.2 !important; }
+.brand-stat-lbl { font-size: 0.75rem !important; font-weight: 600 !important; color: #64748B !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; margin-top: 2px !important; }
+
 .pill { border: 1px solid #BFDBFE !important; background: #EFF6FF !important; color: #1D4ED8 !important; }
 .stApp .stButton > button[kind="secondary"],
 .stApp .stDownloadButton > button {
@@ -1903,6 +1968,72 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
 .brutal-kpi-label, .brutal-kpi-value, .brutal-kpi-delta { color: #FEF3C7 !important; }
 .brutal-kpi-icon { background: rgba(245, 158, 11, 0.14) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.45) !important; box-shadow: none !important; }
 
+.brand-stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+}
+
+.brand-stat-box {
+    background: #26180F !important;
+    border: 1px solid rgba(245, 158, 11, 0.18) !important;
+    border-radius: 10px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+}
+
+.brand-card {
+    background: #1C120B !important;
+    border: 1px solid rgba(245, 158, 11, 0.28) !important;
+    border-radius: 14px !important;
+    padding: 16px 18px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+.brand-card-active {
+    border: 1.5px solid #F59E0B !important;
+    box-shadow: 0 4px 18px rgba(245, 158, 11, 0.12) !important;
+}
+
+.brand-card-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+.brand-card-head-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0;
+}
+
+.brand-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    background: rgba(245, 158, 11, 0.16) !important;
+    color: #FBBF24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    flex-shrink: 0 !important;
+}
+
+.brand-title { font-size: 0.98rem !important; font-weight: 700 !important; color: #FEF3C7 !important; line-height: 1.25 !important; }
+.brand-subtitle { font-size: 0.80rem !important; font-weight: 500 !important; color: #D6C7B2 !important; margin-top: 2px !important; }
+.bw-pill { border-radius: 999px !important; padding: 4px 12px !important; font-size: 0.78rem !important; font-weight: 600 !important; white-space: nowrap !important; }
+.bw-pill-active { background: rgba(34, 197, 94, 0.18) !important; color: #86EFAC !important; border: 1px solid rgba(34, 197, 94, 0.35) !important; }
+.bw-pill-inactive { background: rgba(255, 255, 255, 0.08) !important; color: #D6C7B2 !important; }
+.brand-stat-num { font-size: 1.25rem !important; font-weight: 700 !important; color: #FEF3C7 !important; line-height: 1.2 !important; }
+.brand-stat-lbl { font-size: 0.75rem !important; font-weight: 600 !important; color: #D6C7B2 !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; margin-top: 2px !important; }
+
 .pill { background: rgba(245, 158, 11, 0.12) !important; color: #FBBF24 !important; border: 1px solid rgba(245, 158, 11, 0.5) !important; }
 .stApp .stButton > button[kind="secondary"],
 .stApp .stDownloadButton > button {
@@ -1984,7 +2115,7 @@ MOBILE_RESPONSIVE_CSS = """
     [data-testid="stHorizontalBlock"] { flex-direction: column !important; gap: 0.65rem !important; }
     [data-testid="column"] { width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }
     .brutal-hero-grid { grid-template-columns: 1fr !important; }
-    .brand-stats-row { grid-template-columns: 1fr !important; }
+    .brand-stats-row { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
     .workspace-portrait-box { height: 300px !important; }
     .stApp .stButton > button,
     .stApp .stDownloadButton > button,
