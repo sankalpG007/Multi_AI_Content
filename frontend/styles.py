@@ -1272,9 +1272,17 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     display: block;
 }
 
+a.workspace-card-link,
+a.workspace-card-link:hover,
+a.workspace-card-link:focus,
+a.workspace-card-link * {
+    text-decoration: none !important;
+}
+
 .workspace-portrait-img-re {
-    transform: scale(1.18);
+    transform: scale(1.04);
     transform-origin: center bottom;
+    padding-top: 12px;
 }
 
 .ws-card-re {
@@ -1580,6 +1588,20 @@ h1, h2, h3, h4, h5 {
     color: #334155 !important;
 }
 
+section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+div[data-testid="stMainBlockContainer"],
+.stMainBlockContainer,
+.main .block-container,
+.block-container {
+    max-width: 1280px !important;
+    padding: 1.5rem 2rem 3rem 2rem !important;
+}
+
+header[data-testid="stHeader"] {
+    background: #F8FAFC !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
 section[data-testid="stSidebar"] {
     background-color: #0F2942 !important;
     border-right: 1px solid #1E3A5F !important;
@@ -1669,21 +1691,35 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
 .brutal-hero-main {
     background: linear-gradient(135deg, #0F2942 0%, #1D4ED8 100%) !important;
     border: none !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
+    padding: 1.4rem 1.6rem !important;
     box-shadow: 0 8px 26px rgba(15, 41, 66, 0.18) !important;
+}
+.brutal-hero-main h1, .brutal-hero-main h2, .brutal-hero-main h3,
+.brutal-hero-main .brutal-hero-title {
+    color: #FFFFFF !important;
+}
+.brutal-hero-main p, .brutal-hero-main .brutal-hero-subtitle {
+    color: #E0F2FE !important;
 }
 
 .brutal-hero-cta {
     background: #EFF6FF !important;
     border: 1px solid #BFDBFE !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
+    padding: 1.4rem 1.5rem !important;
     box-shadow: 0 4px 18px rgba(29, 78, 216, 0.08) !important;
 }
+.brutal-hero-cta-kicker, .brutal-hero-cta-title { color: #0F172A !important; }
+.brutal-hero-cta-sub { color: #334155 !important; }
 
 .brutal-kpi {
     background: #FFFFFF !important;
     border: 1px solid #E2E8F0 !important;
     border-radius: 14px !important;
+    padding: 16px 18px !important;
+    min-height: 125px !important;
+    height: 100% !important;
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
     color: #0F172A !important;
 }
@@ -1752,6 +1788,20 @@ h1, h2, h3, h4, h5, .studio-page-title, .brutal-hero-title, .brutal-card-title {
 
 .stMarkdown p, .stMarkdown li, [data-testid="stText"], [data-testid="stCaptionContainer"] p {
     color: #D6C7B2 !important;
+}
+
+section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+div[data-testid="stMainBlockContainer"],
+.stMainBlockContainer,
+.main .block-container,
+.block-container {
+    max-width: 1280px !important;
+    padding: 1.5rem 2rem 3rem 2rem !important;
+}
+
+header[data-testid="stHeader"] {
+    background: #0D0805 !important;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.18) !important;
 }
 
 section[data-testid="stSidebar"] {
@@ -1843,7 +1893,10 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {
 .brutal-kpi {
     background: #1C120B !important;
     border: 1px solid rgba(245, 158, 11, 0.32) !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
+    padding: 16px 18px !important;
+    min-height: 125px !important;
+    height: 100% !important;
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
     color: #FEF3C7 !important;
 }
