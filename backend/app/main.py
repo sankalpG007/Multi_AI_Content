@@ -3,9 +3,11 @@
 from contextlib import asynccontextmanager
 from datetime import datetime
 import logging
+import os
 from typing import Literal, Optional
 
 from fastapi import Body, Depends, FastAPI, File, Form, Query, Request, UploadFile, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -153,6 +155,29 @@ def create_app() -> FastAPI:
             "four social media channels, and English/Hindi research & strategy."
         ),
         lifespan=lifespan,
+    )
+
+    env_origins = [
+        origin.strip()
+        for origin in os.getenv("CORS_ORIGINS", "").split(",")
+        if origin.strip()
+    ]
+    allow_origins = list(
+        dict.fromkeys(
+            [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                *env_origins,
+            ]
+        )
+    )
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=allow_origins,
+        allow_origin_regex=r"^https://.*\.vercel\.app$",
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
 
     @application.exception_handler(ExternalServiceError)
