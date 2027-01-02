@@ -48,6 +48,19 @@ export default function App() {
     setWorkspaceId(null);
   };
 
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(WS_KEY);
+      sessionStorage.removeItem(AUTH_KEY);
+      sessionStorage.removeItem(WS_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setWorkspaceId(null);
+    setAuthenticated(false);
+  };
+
   const activeWorkspace = workspaceId ? WORKSPACE_MAP[workspaceId] : null;
 
   return (
@@ -62,7 +75,7 @@ export default function App() {
           !authenticated ? (
             <Navigate to="/login" replace />
           ) : (
-            <WorkspacesPage onSelect={handleSelectWorkspace} />
+            <WorkspacesPage onSelect={handleSelectWorkspace} onLogout={handleLogout} />
           )
         }
       />

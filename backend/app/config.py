@@ -10,7 +10,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = BACKEND_DIR.parent
-DATA_DIR = PROJECT_ROOT / "data"
+_BACKEND_DATA_DIR = BACKEND_DIR / "data"
+DATA_DIR = _BACKEND_DATA_DIR if _BACKEND_DATA_DIR.exists() else (PROJECT_ROOT / "data")
 ENV_FILE = BACKEND_DIR / ".env"
 
 # Load .env into process environment only if present; never fail when absent.

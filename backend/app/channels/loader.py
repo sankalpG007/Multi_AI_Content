@@ -1,12 +1,25 @@
 """Shared loader for channel profile JSON files."""
 
 import json
+from pathlib import Path
 from typing import Dict, Iterable, Literal
 
-from app.config import DATA_DIR
+from app.config import BACKEND_DIR, DATA_DIR, PROJECT_ROOT
 from app.schemas.channel import ChannelProfileSchema
 
-CHANNEL_PROFILES_DIR = DATA_DIR / "channel_profiles"
+
+def _resolve_channel_profiles_dir() -> Path:
+    for candidate in (
+        BACKEND_DIR / "data" / "channel_profiles",
+        DATA_DIR / "channel_profiles",
+        PROJECT_ROOT / "data" / "channel_profiles",
+    ):
+        if candidate.is_dir():
+            return candidate
+    return BACKEND_DIR / "data" / "channel_profiles"
+
+
+CHANNEL_PROFILES_DIR = _resolve_channel_profiles_dir()
 
 
 def load_channel_profiles(
