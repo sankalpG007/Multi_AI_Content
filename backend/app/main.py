@@ -226,22 +226,40 @@ def create_app() -> FastAPI:
             },
         )
 
+    @application.middleware("http")
+    async def strip_api_prefix_middleware(request: Request, call_next):
+        path = request.scope.get("path", "")
+        if path == "/api":
+            request.scope["path"] = "/"
+        elif path.startswith("/api/"):
+            request.scope["path"] = path[4:]
+        return await call_next(request)
+
     @application.get("/health", tags=["System"])
     def health_check(
         db: Session = Depends(get_db),
         app_settings: Settings = Depends(get_settings),
     ) -> dict:
         """Verify backend health, database connectivity, and integration readiness."""
-        db.execute(text("SELECT 1"))
-        return {
-            "status": "ok",
+        db_status = "connected"
+        db_error: Optional[str] = None
+        try:
+            db.execute(text("SELECT 1"))
+        except Exception as exc:
+            db_status = "error"
+            db_error = str(exc)
+        payload = {
+            "status": "ok" if db_status == "connected" else "degraded",
             "app_name": app_settings.app_name,
             "version": app_settings.app_version,
-            "database": "connected",
+            "database": db_status,
             "gemini_configured": app_settings.is_gemini_configured,
             "gemini_model": app_settings.gemini_model,
             "tavily_configured": app_settings.is_tavily_configured,
         }
+        if db_error:
+            payload["database_error"] = db_error
+        return payload
 
     @application.get("/businesses", response_model=BusinessListResponse, tags=["Profiles"])
     def list_businesses(db: Session = Depends(get_db)) -> BusinessListResponse:

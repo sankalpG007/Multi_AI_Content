@@ -25,7 +25,7 @@ def create_db_engine(database_url: str) -> Engine:
     """Create a configured SQLAlchemy engine for SQLite or PostgreSQL (psycopg)."""
     normalized_url = normalize_database_url(database_url)
     is_sqlite = normalized_url.startswith("sqlite")
-    connect_args = {"check_same_thread": False} if is_sqlite else {}
+    connect_args = {"check_same_thread": False} if is_sqlite else {"connect_timeout": 5}
     engine = create_engine(
         normalized_url,
         connect_args=connect_args,

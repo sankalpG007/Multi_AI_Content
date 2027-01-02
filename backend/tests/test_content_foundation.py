@@ -413,6 +413,6 @@ def test_postgresql_url_normalization_and_engine_args(monkeypatch) -> None:
     monkeypatch.setattr(db_module, "create_engine", _fake_create_engine)
     create_db_engine("postgresql://user:pw@pooler.supabase.com:6543/postgres")
     assert captured["url"] == "postgresql+psycopg://user:pw@pooler.supabase.com:6543/postgres"
-    assert captured["kwargs"]["connect_args"] == {}
+    assert captured["kwargs"]["connect_args"] == {"connect_timeout": 5}
     assert captured["kwargs"]["pool_pre_ping"] is True
     assert "check_same_thread" not in captured["kwargs"]["connect_args"]
