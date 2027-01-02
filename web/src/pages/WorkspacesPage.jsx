@@ -1,8 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
 import { WORKSPACES } from '../lib/workspaces';
 
-export default function WorkspacesPage({ onSelect }) {
+const AUTH_KEY = 'rgc_studio_auth_v1';
+const WS_KEY = 'rgc_studio_workspace_v1';
+
+export default function WorkspacesPage({ onSelect, onLogout }) {
   const navigate = useNavigate();
 
   const handleChoose = (id) => {
@@ -10,18 +14,43 @@ export default function WorkspacesPage({ onSelect }) {
     navigate('/overview');
   };
 
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(WS_KEY);
+      sessionStorage.removeItem(AUTH_KEY);
+      sessionStorage.removeItem(WS_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    if (onLogout) onLogout();
+    navigate('/login', { replace: true });
+  };
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] p-4 sm:p-8">
-      <div className="mb-8 text-center">
-        <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
-          AI Marketing Studio
-        </span>
-        <h1 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-          Choose Your Workspace
-        </h1>
-        <p className="mt-2 text-sm text-slate-600 sm:text-base">
-          Select a brand workspace to enter its dedicated creator studio.
-        </p>
+      <div className="mb-8 flex w-full max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="text-center sm:text-left">
+          <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+            AI Marketing Studio
+          </span>
+          <h1 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Choose Your Workspace
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            Select a brand workspace to enter its dedicated creator studio.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          aria-label="Logout"
+          className="inline-flex shrink-0 items-center justify-center gap-2 self-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 sm:self-start"
+        >
+          <LogOut className="h-4 w-4" />
+          <span>Logout</span>
+        </button>
       </div>
 
       <div className="grid w-full max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
